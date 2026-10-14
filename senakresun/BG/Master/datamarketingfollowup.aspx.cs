@@ -1,4 +1,5 @@
 ﻿using CrystalDecisions.CrystalReports.Engine;
+using CrystalDecisions.Shared.Json;
 using DefaultClass;
 using EntitiesClass;
 using System;
@@ -6,10 +7,10 @@ using System.Collections.Generic;
 using System.Data;
 using System.IO;
 using System.Text.RegularExpressions;
+using System.Text.RegularExpressions;
 using System.Web.Script.Serialization;
 using System.Web.UI;
 using System.Web.UI.WebControls;
-using System.Text.RegularExpressions;
 public partial class Report_datamarketingfollowup : System.Web.UI.Page
 {
 
@@ -156,6 +157,8 @@ public partial class Report_datamarketingfollowup : System.Web.UI.Page
                     gb.CreateSPParameter("@session_koperasi_id", ParameterDirection.Input, SqlDbType.VarChar, 9, SessKoperasiID, typeof(string)),
                     gb.CreateSPParameter("@nama_nasabah", ParameterDirection.Input, SqlDbType.VarChar, 100, namaNasabah, typeof(string)),
                     gb.CreateSPParameter("@alamat_nasabah", ParameterDirection.Input, SqlDbType.VarChar, 500, alamatNasabah, typeof(string)),
+                    gb.CreateSPParameter("@selected_koperasi", ParameterDirection.Input, SqlDbType.Int, 0, ddlKoperasiPenawaran.SelectedValue, typeof(string)),
+                    gb.CreateSPParameter("@selected_kantor_bayar", ParameterDirection.Input, SqlDbType.VarChar, 10, ddlKantorBayarPenawaran.SelectedValue, typeof(string))
                 };
 
                 ge.ListDataTable = gb.GetDataJustOutPut("BG_CETAK_SURAT_PENAWARAN", paramList.ToArray(), "constrmf").Tables[0];
@@ -163,7 +166,15 @@ public partial class Report_datamarketingfollowup : System.Web.UI.Page
                 if (ge.ListDataTable.Rows.Count == 0)
                     throw new Exception("Data Not Found.");
 
-                rprt.Load(Server.MapPath("~/BG/Report/SURAT_PENAWARAN.rpt"));
+                if (ddlKoperasiPenawaran.SelectedValue.ToString() == "2")
+                {
+                    rprt.Load(Server.MapPath("~/BG/Report/SURAT_PENAWARAN.rpt"));
+                }
+                else
+                {
+                    rprt.Load(Server.MapPath("~/BG/Report/SURAT_PENAWARAN_SERAMBI_DANA.rpt"));
+                }
+
                 rprt.SetDataSource(ge.ListDataTable);
 
                 Response.ClearContent();
@@ -343,7 +354,6 @@ public partial class Report_datamarketingfollowup : System.Web.UI.Page
         Grdtagihan.DataBind();
 
         Grdtagihan.UseAccessibleHeader = true;
-
         Grdtagihan.HeaderRow.TableSection = TableRowSection.TableHeader;
     }
 
@@ -884,6 +894,13 @@ public partial class Report_datamarketingfollowup : System.Web.UI.Page
                 txtalamat.Text = ((Label)Grdtagihan.Rows[Convert.ToInt32(e.CommandArgument)].FindControl("lblalamat")).Text;
                 Txtnamakunjungan.Text = ((Label)Grdtagihan.Rows[Convert.ToInt32(e.CommandArgument)].FindControl("lblnama")).Text;
                 TxtAlamatKunjungan.Text = ((Label)Grdtagihan.Rows[Convert.ToInt32(e.CommandArgument)].FindControl("lblalamat")).Text;
+                txtusia.Text = ((Label)Grdtagihan.Rows[Convert.ToInt32(e.CommandArgument)].FindControl("lblusia")).Text;
+                string tgllahir = ((Label)Grdtagihan.Rows[Convert.ToInt32(e.CommandArgument)].FindControl("lbltgllahirpsn")).Text;
+                DateTime tgl;
+                if (DateTime.TryParse(tgllahir, out tgl))
+                {
+                    txttgllahirkunjungan.Text = tgl.ToString("dd-MM-yyyy");
+                }
                 ScriptManager.RegisterStartupScript(this, this.GetType(), "Javascript", "javascript:jv_openModal_root();", true);
 
                 break;
@@ -941,6 +958,8 @@ public partial class Report_datamarketingfollowup : System.Web.UI.Page
 
     private void OpenFormCetakPenawaran()
     {
+        BindDdlKantorBayarPenawaran();
+
         pnlData.Visible = false;
         Pnlsearch.Visible = false;
         Pnltagihan.Visible = false;
@@ -952,9 +971,24 @@ public partial class Report_datamarketingfollowup : System.Web.UI.Page
         Pnlhistory.Visible = false;
         pnlformattaspen.Visible = false;
         pnlformatasabri.Visible = false;
-        PanelSuratPenawaran.Visible = false;
+        //PanelSuratPenawaran.Visible = false;
 
         PanelSuratPenawaran.Visible = true;
+    }
+
+    private void BindDdlKantorBayarPenawaran() {
+
+        DefaultClass.Global.SqlHelper []
+        var = new DefaultClass.Global.SqlHelper[0];
+        ge.ListDataset = gb.GetDataJustOutPut("BG_KANTOR_BAYAR_PENAWARAN", var, "constrmf");
+
+        ge.ListDataset.Tables[0].DefaultView.Sort = "NamaBank2 asc";
+
+        ddlKantorBayarPenawaran.DataSource = ge.ListDataset.Tables[0].DefaultView.ToTable();
+        ddlKantorBayarPenawaran.DataTextField = "NamaBank2";
+        ddlKantorBayarPenawaran.DataValueField = "KodeBank";
+        ddlKantorBayarPenawaran.DataBind();
+        ddlKantorBayarPenawaran.Items.Insert(0, new ListItem("Pilih Kantor Bayar", "-"));
     }
 
     private void CloseFormCetakPenawaran()

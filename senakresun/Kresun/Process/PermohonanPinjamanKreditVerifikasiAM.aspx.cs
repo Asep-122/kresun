@@ -2186,27 +2186,24 @@ public partial class AR_Process_PermohonanPinjamanKreditVerifikasiAM: System.Web
     public void BindGridEntity()
     {
 
-
-        DefaultClass.Global.SqlHelper[] x = new DefaultClass.Global.SqlHelper[6];
+        DefaultClass.Global.SqlHelper[] x = new DefaultClass.Global.SqlHelper[7];
         x[0] = gb.CreateSPParameter("@KodeCabang", ParameterDirection.Input, SqlDbType.VarChar, 50, SessBranchID, typeof(string));
         x[1] = gb.CreateSPParameter("@kdpersh", ParameterDirection.Input, SqlDbType.VarChar, 50, SessKdpersh, typeof(string));
         x[2] = gb.CreateSPParameter("@STATE", ParameterDirection.Input, SqlDbType.VarChar, 50, "VIEWVERIFIKASIAREA", typeof(string));
         x[3] = gb.CreateSPParameter("@ErrMsg", ParameterDirection.Output, SqlDbType.VarChar, 8000, ParameterDirection.Output, typeof(string));
         x[4] = gb.CreateSPParameter("@inisial", ParameterDirection.Input, SqlDbType.VarChar, 4, '3', typeof(string));
         x[5] = gb.CreateSPParameter("@tolak", ParameterDirection.Input, SqlDbType.Int,0,0, typeof(int));
+		x[6] = gb.CreateSPParameter("@userlogin", ParameterDirection.Input, SqlDbType.VarChar, 50, SessLoginID, typeof(string));
+		
         ge.ListDataset = gb.GetDataJustOutPut("KP_MASTER_PERMOHONAN_NEW", x, "constrmf");
 
         ge.ListDataset.Tables[0].DefaultView.Sort = "idpermohonan desc";
-
 
         GRData.DataSource = ge.ListDataset.Tables[0].DefaultView.ToTable();
         GRData.DataBind();
 
         GRData.UseAccessibleHeader = true;
-
         GRData.HeaderRow.TableSection = TableRowSection.TableHeader;
-
-      
 
     }
 
@@ -2928,8 +2925,8 @@ public partial class AR_Process_PermohonanPinjamanKreditVerifikasiAM: System.Web
 
                             ddlmutasikantorbayar.SelectedValue = "1";
                         }
-                        ddlAO.SelectedValue = ge.ListDataset.Tables[0].Rows[0]["kodeao"].ToString();
-                        ddlnonao.SelectedValue = ge.ListDataset.Tables[0].Rows[0]["kodenonao"].ToString();
+                        ddlAO.Items.Insert(0,ge.ListDataset.Tables[0].Rows[0]["kodeao"].ToString());
+                        ddlnonao.Items.Insert(0,ge.ListDataset.Tables[0].Rows[0]["kodenonao"].ToString());
                         //InsertCombo();
                         //output
                         txtnama.Text = ge.ListDataset.Tables[0].Rows[0]["namaoutput"].ToString();
@@ -2938,6 +2935,8 @@ public partial class AR_Process_PermohonanPinjamanKreditVerifikasiAM: System.Web
                         txtusiaasuransi.Text = ge.ListDataset.Tables[0].Rows[0]["usiaasuransi"].ToString();
                         txtusiaanak1.Text = ge.ListDataset.Tables[0].Rows[0]["usiaanak1"].ToString();
                         txtusiaanak2.Text = ge.ListDataset.Tables[0].Rows[0]["usiaanak2"].ToString();
+                        txtusia1.Text = ge.ListDataset.Tables[0].Rows[0]["usiaanak1"].ToString();
+                        txtusia2.Text = ge.ListDataset.Tables[0].Rows[0]["usiaanak2"].ToString();
                         txtusia3.Text = ge.ListDataset.Tables[0].Rows[0]["usiaanak3"].ToString();
                         ddljeniskelaminanak1.SelectedValue = ge.ListDataset.Tables[0].Rows[0]["jeniskelaminanak1"].ToString();
                         ddljeniskelaminanak2.SelectedValue = ge.ListDataset.Tables[0].Rows[0]["jeniskelaminanak2"].ToString();
@@ -2945,6 +2944,10 @@ public partial class AR_Process_PermohonanPinjamanKreditVerifikasiAM: System.Web
                         ddlstatusnikahanak1.SelectedValue = ge.ListDataset.Tables[0].Rows[0]["statusnikahanak1"].ToString();
                         ddlstatusnikahanak2.SelectedValue = ge.ListDataset.Tables[0].Rows[0]["statusnikahanak2"].ToString();
                         ddlstatusnikahanak3.SelectedValue = ge.ListDataset.Tables[0].Rows[0]["statusnikahanak3"].ToString();
+
+                        txtnamaanak1.Text = ge.ListDataset.Tables[0].Rows[0]["namaanak1"].ToString();
+                        txtnamaanak2.Text = ge.ListDataset.Tables[0].Rows[0]["namaanak2"].ToString();
+                        txtnamaanak3.Text = ge.ListDataset.Tables[0].Rows[0]["namaanak3"].ToString();
 
                         txtplafonmax.Text = string.Format("{0:N0}", decimal.Parse(ge.ListDataset.Tables[0].Rows[0]["plafonmax"].ToString()));// string.Format("{0:N2}", Convert.ToInt32((ge.ListDataset.Tables[0].Rows[0]["PlafondMax"].ToString()).ToString().Replace(".00", "").Replace(",0000", "").Replace(",00", "")));
                         txtjangkawaktumax.Text = ge.ListDataset.Tables[0].Rows[0]["jangkawaktumax"].ToString();
@@ -3024,13 +3027,12 @@ public partial class AR_Process_PermohonanPinjamanKreditVerifikasiAM: System.Web
 
 
 
-                        ddlkodeasuransi.SelectedValue = ge.ListDataset.Tables[0].Rows[0]["kodeasuransi"].ToString();
+
                         txtnamaasuransi.Text = ge.ListDataset.Tables[0].Rows[0]["namaasuransi"].ToString();
                         txtrateasuransipanggil.Text = string.Format("{0:N2}", decimal.Parse(ge.ListDataset.Tables[0].Rows[0]["rateasuransivrf"].ToString()));
                         txtpremiasuransi.Text = string.Format("{0:N2}", decimal.Parse(ge.ListDataset.Tables[0].Rows[0]["premigrossasuransi"].ToString()));
                         txtselisihasuransi.Text = string.Format("{0:N2}", decimal.Parse(ge.ListDataset.Tables[0].Rows[0]["selisihasuransivrf"].ToString()));
 
-                        ddlkodeasuransi.Enabled = false;
                         txtnamaasuransi.Enabled = false;
                         txtrateasuransipanggil.Enabled = false;
                         txtpremiasuransi.Enabled = false;

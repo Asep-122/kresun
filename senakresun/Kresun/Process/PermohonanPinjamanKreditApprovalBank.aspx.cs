@@ -2966,6 +2966,8 @@ public partial class AR_Process_PermohonanPinjamanKreditApprovalBank: System.Web
                         txtusiaasuransi.Text = ge.ListDataset.Tables[0].Rows[0]["usiaasuransi"].ToString();
                         txtusiaanak1.Text = ge.ListDataset.Tables[0].Rows[0]["usiaanak1"].ToString();
                         txtusiaanak2.Text = ge.ListDataset.Tables[0].Rows[0]["usiaanak2"].ToString();
+                        txtusia2.Text = ge.ListDataset.Tables[0].Rows[0]["usiaanak2"].ToString();
+                        txtusia3.Text = ge.ListDataset.Tables[0].Rows[0]["usiaanak3"].ToString();
                         txtusia3.Text = ge.ListDataset.Tables[0].Rows[0]["usiaanak3"].ToString();
                         ddljeniskelaminanak1.SelectedValue = ge.ListDataset.Tables[0].Rows[0]["jeniskelaminanak1"].ToString();
                         ddljeniskelaminanak2.SelectedValue = ge.ListDataset.Tables[0].Rows[0]["jeniskelaminanak2"].ToString();
@@ -2973,6 +2975,9 @@ public partial class AR_Process_PermohonanPinjamanKreditApprovalBank: System.Web
                         ddlstatusnikahanak1.SelectedValue = ge.ListDataset.Tables[0].Rows[0]["statusnikahanak1"].ToString();
                         ddlstatusnikahanak2.SelectedValue = ge.ListDataset.Tables[0].Rows[0]["statusnikahanak2"].ToString();
                         ddlstatusnikahanak3.SelectedValue = ge.ListDataset.Tables[0].Rows[0]["statusnikahanak3"].ToString();
+                        txtnamaanak1.Text = ge.ListDataset.Tables[0].Rows[0]["namaanak1"].ToString();
+                        txtnamaanak2.Text = ge.ListDataset.Tables[0].Rows[0]["namaanak2"].ToString();
+                        txtnamaanak3.Text = ge.ListDataset.Tables[0].Rows[0]["namaanak3"].ToString();
 
                         txtplafonmax.Text = string.Format("{0:N0}", decimal.Parse(ge.ListDataset.Tables[0].Rows[0]["plafonmax"].ToString()));// string.Format("{0:N2}", Convert.ToInt32((ge.ListDataset.Tables[0].Rows[0]["PlafondMax"].ToString()).ToString().Replace(".00", "").Replace(",0000", "").Replace(",00", "")));
                         txtjangkawaktumax.Text = ge.ListDataset.Tables[0].Rows[0]["jangkawaktumax"].ToString();
@@ -3136,7 +3141,9 @@ public partial class AR_Process_PermohonanPinjamanKreditApprovalBank: System.Web
                         ddlkodeasuransi.Items.Insert(0, new ListItem("Pilih Kode Asuransi", "-"));
 
 
-                        ddlkodeasuransi.SelectedValue = kodeasuransi;
+                        //ddlkodeasuransi.SelectedValue = kodeasuransi;
+                        ListItem itemAsuransi = ddlkodeasuransi.Items.FindByValue(kodeasuransi);
+                        ddlkodeasuransi.SelectedValue = itemAsuransi != null ? itemAsuransi.Value : "-";
 
                         ge.ListDataset = gb.GetDataJustOutPut("KP_MASTER_PERMOHONAN_NEW", var, "constrmf");
 
@@ -4347,7 +4354,7 @@ public partial class AR_Process_PermohonanPinjamanKreditApprovalBank: System.Web
             var88[2] = gb.CreateSPParameter("@KodeCabang", ParameterDirection.Input, SqlDbType.VarChar, 10, SessBranchID, typeof(string));
             var88[3] = gb.CreateSPParameter("@bukti", ParameterDirection.Input, SqlDbType.VarChar, 30, txtidpermohonan.Text, typeof(string));
             var88[4] = gb.CreateSPParameter("@no_nasabah", ParameterDirection.Input, SqlDbType.VarChar, 50, txtnoanggota.Text, typeof(string));
-            var88[5] = gb.CreateSPParameter("@STATE", ParameterDirection.Input, SqlDbType.VarChar, 50, "REJECTSENA", typeof(string));
+            var88[5] = gb.CreateSPParameter("@STATE", ParameterDirection.Input, SqlDbType.VarChar, 50, "REJECTBANK", typeof(string));
             var88[6] = gb.CreateSPParameter("@ErrMsg", ParameterDirection.Output, SqlDbType.VarChar, 8000, ParameterDirection.Output, typeof(string));
             ge.ListDataset = gb.GetDataJustOutPut("KP_MASTER_PERMOHONAN_NEW", var88, "constrmf");
 

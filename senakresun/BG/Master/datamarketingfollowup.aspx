@@ -53,6 +53,27 @@
     <script src="/Javascript/jquery-ui.js"></script>
 
     <style type="text/css">
+
+#A1 {
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+#A1:hover {
+    background-color: #c9a227 !important;
+    box-shadow: 0 4px 12px rgba(201, 162, 39, 0.35);
+    cursor: pointer;
+}
+
+        .card-box.widget-flat {
+    transition: all 0.3s ease;
+}
+
+.card-box.widget-flat:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+    cursor: pointer;
+}
+
         .overlay {
             position: fixed;
             z-index: 999;
@@ -129,48 +150,69 @@
 
     <script type="text/javascript"> 
 
+        history.pushState(null, null, location.href);
+        window.onpopstate = function () {
+            history.go(-1);
+        };
+
         function getLocation() {
             if (navigator.geolocation) {
-                navigator.geolocation.getCurrentPosition(showPosition);
-                //document.getElementById("btnkembali"). = false;
-
+                navigator.geolocation.getCurrentPosition(
+                    showPosition,
+                    function (error) {
+                        alert("Gagal mendapatkan lokasi. Pastikan GPS aktif dan izin lokasi diberikan.");
+                        console.log(error.message);
+                    },
+                    {
+                        enableHighAccuracy: true,
+                        timeout: 15000,
+                        maximumAge: 0
+                    }
+                );
             } else {
-                //document.getElementById("txtlat").value = "0";
-                //document.getElementById("txtlon").value = "0";
-
-                // alert izinkan akses lokasi tidak diberikan.
-                // back/reload/ or just continue/return
+                alert("Browser Anda tidak mendukung geolocation.");
             }
-            //btnkembali.dataset.confirmed = true;
-            //btnkembali.click();
         }
+
         function showPosition(position) {
+            var lat = position.coords.latitude;
+            var lon = position.coords.longitude;
 
-            document.getElementById('<%= Hdnlat.ClientID %>').value = position.coords.latitude;
-            document.getElementById('<%= Hdnlon.ClientID %>').value = position.coords.longitude;
-            document.getElementById('<%= txtlat.ClientID %>').innerHTML = position.coords.latitude;
-            document.getElementById('<%= txtlon.ClientID %>').innerHTML = position.coords.longitude;
+            document.getElementById('<%= Hdnlat.ClientID %>').value = lat;
+            document.getElementById('<%= Hdnlon.ClientID %>').value = lon;
 
-            //document.getElementById("txtlat").value = position.coords.latitude;
-            //document.getElementById("txtlon").value = position.coords.longitude;
+            document.getElementById('<%= txtlat.ClientID %>').innerHTML = lat;
+            document.getElementById('<%= txtlon.ClientID %>').innerHTML = lon;
 
+            // Koordinat sudah tersedia, sekarang tampilkan peta
+            initializex(lat, lon);
         }
-        function initializex() {
-            var lat = document.getElementById('Hdnlat').value;
-            var lon = document.getElementById('Hdnlon').value;
-            var myLatlng = new google.maps.LatLng(lat, lon) // This is used to center the map to show our markers
+
+        function initializex(lat, lon) {
+            lat = parseFloat(lat);
+            lon = parseFloat(lon);
+
+
+
+            var myLatlng = new google.maps.LatLng(lat, lon);
+
             var mapOptions = {
                 center: myLatlng,
-                zoom: 6,
-                mapTypeId: google.maps.MapTypeId.ROADMAP,
-                marker: true
+                zoom: 15,
+                mapTypeId: google.maps.MapTypeId.ROADMAP
             };
-            var map = new google.maps.Map(document.getElementById("map_canvas1"), mapOptions);
+
+            var map = new google.maps.Map(
+                document.getElementById("map_canvas1"),
+                mapOptions
+            );
+
             var marker = new google.maps.Marker({
-                position: myLatlng
+                position: myLatlng,
+                map: map
             });
-            marker.setMap(map);
         }
+
         function initialize() {
             var lat = document.getElementById('TextBox1').value;
             var lon = document.getElementById('TextBox2').value;
@@ -556,13 +598,18 @@ updateProgress.style.display = "block";
                                         <asp:Label ID="Lbltaspen" runat="server" Text="DATA TASPEN/ASABRI"></asp:Label></h4>
                                     <div class="text-center mt-4 mb-4">
                                         <div class="row">
-                                            <div class="col-xs-6 col-sm-6">
-                                                <div class="card-box widget-flat border-custom bg-custom text-white">
+                                            <div class="col-xs-6 col-sm-6" id="A1">
+                                                <div class="card-box widget-flat border-custom bg-custom text-white" >
                                                     <i class="fi-archive"></i>
-                                                    <p class="text-uppercase m-b-5 font-13 font-600"><a class="text-white" id="A1" href="#" runat="server" onserverclick="btntagihan_Click">DATA FOLLOW-UP</a></p>
+                                                    <p class="text-uppercase m-b-5 font-13 font-600">
+                                                        <a class="text-white"  href="#" runat="server"
+                                                           onserverclick="btntagihan_Click">
+                                                            DATA FOLLOW-UP
+                                                        </a>
+                                                    </p>
                                                 </div>
                                             </div>
-                                            <div class="col-xs-6 col-sm-6">
+                                            <div class="col-xs-6 col-sm-6" id="A1">
                                                 <div class="card-box widget-flat border-custom bg-custom text-white">
                                                     <i class="fi-tag"></i>
                                                     <p class="text-uppercase m-b-5 font-13 font-600"><a class="text-white" id="A2" href="#" runat="server" onserverclick="btntunggakan_Click">CANCEL DATA</a></p>
@@ -688,15 +735,6 @@ updateProgress.style.display = "block";
                                                                 <asp:Label ID="lbllon" Visible="false" runat="server" Text='<%#DataBinder.Eval(Container.DataItem, "lon")%>'></asp:Label>
                                                             </ItemTemplate>
                                                         </asp:TemplateField>
-
-                                                        <%--     <asp:TemplateField HeaderText="Serial">
-                                                                        <HeaderStyle CssClass="align-center"></HeaderStyle>
-                                                                        <ItemStyle HorizontalAlign="Left"></ItemStyle>
-                                                                        <ItemTemplate>
-                                                                           
-                                                                        </ItemTemplate>
-                                                                </asp:TemplateField>--%>
-
                                                         <asp:TemplateField HeaderText="Tgl.Getdata">
                                                             <HeaderStyle CssClass="align-center"></HeaderStyle>
                                                             <ItemStyle HorizontalAlign="Left"></ItemStyle>
@@ -2085,12 +2123,24 @@ updateProgress.style.display = "block";
                                                         </div>
                                                     </div>
 
-                                                    <%--<div class="form-group row">
-                                                        <label for="inputpid" class="col-2 col-form-label">Petugas</label>
+                                                    <div class="form-group row">
+                                                        <label class="col-2 col-form-label">Koperasi</label>
                                                         <div class="col-10">
-                                                            <asp:TextBox CssClass="form-control" ID="txtPetugas" required="required" runat="server"></asp:TextBox>
+                                                            <asp:DropDownList ID="ddlKoperasiPenawaran" CssClass="selectpicker show-tick" runat="server" data-style="btn-custom">
+                                                                <asp:ListItem Value="1">KSP SERAMBI DANA</asp:ListItem>
+                                                                <asp:ListItem Value="2">KSPPS SENA PUTRA MANDIRI</asp:ListItem>
+                                                            </asp:DropDownList>
                                                         </div>
-                                                    </div>--%>
+                                                    </div>
+                                                    <div class="form-group row">
+                                                        <label class="col-2 col-form-label">Kantor Bayar</label>
+                                                        <div class="col-10">
+                                                            <asp:DropDownList ID="ddlKantorBayarPenawaran" CssClass="selectpicker show-tick" runat="server" data-style="btn-custom">
+                                                            </asp:DropDownList>
+                                                        </div>
+                                                    </div>
+
+
                                                     <div class="form-group row">
                                                         <label class="col-2 col-form-label">Petugas</label>
                                                         <div class="col-10">

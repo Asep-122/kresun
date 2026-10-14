@@ -2377,18 +2377,18 @@ public partial class MI_CreateSimulasi : System.Web.UI.Page
                             ddlangsurandimukablokir.SelectedValue = string.Format("{0:N0}", ge.ListDataset.Tables[0].Rows[0]["kaliangsurandiblokir"].ToString());
                             ddlangsurandimuka.Items.Insert(0, new ListItem(string.Format("{0:N0}", ge.ListDataset.Tables[0].Rows[0]["ddlangsurandimuka"].ToString()), string.Format("{0:N0}", ge.ListDataset.Tables[0].Rows[0]["ddlangsurandimuka"].ToString())));
 
-                            //if (ddlsumberdana.SelectedValue == "A015")
-                            //{
-                            //    ddlangsurandimuka.Items.Clear();
-                            //    ddlangsurandimukablokir.SelectedValue = string.Format("{0:N0}", ge.ListDataset.Tables[0].Rows[0]["kaliangsurandiblokir"].ToString());
-                            //    ddlangsurandimukablokir.Enabled = false;
-                            //    ddlangsurandimuka.Items.Insert(0, new ListItem(string.Format("{0:N0}", ge.ListDataset.Tables[0].Rows[0]["ddlangsurandimuka"].ToString()), string.Format("{0:N0}", ge.ListDataset.Tables[0].Rows[0]["ddlangsurandimuka"].ToString())));
-                            //    ddlangsurandimuka.Enabled = false;
-                            //}
+                            if (ddlsumberdana.SelectedValue == "A015")
+                            {
+                                ddlangsurandimuka.Items.Clear();
+                                ddlangsurandimukablokir.SelectedValue = string.Format("{0:N0}", ge.ListDataset.Tables[0].Rows[0]["kaliangsurandiblokir"].ToString());
+                                ddlangsurandimukablokir.Enabled = false;
+                                ddlangsurandimuka.Items.Insert(0, new ListItem(string.Format("{0:N0}", ge.ListDataset.Tables[0].Rows[0]["ddlangsurandimuka"].ToString()), string.Format("{0:N0}", ge.ListDataset.Tables[0].Rows[0]["ddlangsurandimuka"].ToString())));
+                                ddlangsurandimuka.Enabled = false;
+                            }
 
                             ddlangsurandimukaasuransi.SelectedValue = string.Format("{0:N0}", ge.ListDataset.Tables[0].Rows[0]["kaliangsuranAsuransidiblokir"].ToString());
                             ddlmaterai.SelectedValue = string.Format("{0:N0}", ge.ListDataset.Tables[0].Rows[0]["kalimaterai"].ToString());
-                           // ddlmaterai.Enabled = false;
+                            ddlmaterai.Enabled = false;
                             txtnama.Text = ge.ListDataset.Tables[0].Rows[0]["ketanggota"].ToString();
                             txtstatuspinjaman.Text = ge.ListDataset.Tables[0].Rows[0]["ketrekening"].ToString();
                             txtusiajthtempo.Text = ge.ListDataset.Tables[0].Rows[0]["usiajatuhtempo"].ToString();
@@ -2436,7 +2436,7 @@ public partial class MI_CreateSimulasi : System.Web.UI.Page
                             ddlangsurandimukablokir.Enabled = false;
                             ddlangsurandimukaasuransi.SelectedValue = string.Format("{0:N0}", ge.ListDataset.Tables[0].Rows[0]["kaliangsuranAsuransidiblokir"].ToString());
                             ddlmaterai.SelectedValue = string.Format("{0:N0}", ge.ListDataset.Tables[0].Rows[0]["kalimaterai"].ToString());
-                            //ddlmaterai.Enabled = false;
+                            ddlmaterai.Enabled = false;
                             txtnama.Text = ge.ListDataset.Tables[0].Rows[0]["ketanggota"].ToString();
                             txtstatuspinjaman.Text = ge.ListDataset.Tables[0].Rows[0]["ketrekening"].ToString();
                             txtusiajthtempo.Text = ge.ListDataset.Tables[0].Rows[0]["usiajatuhtempo"].ToString();
@@ -2483,10 +2483,10 @@ public partial class MI_CreateSimulasi : System.Web.UI.Page
                             txttgljatuhtempo.Text = string.Format("{0:dd-MMMM-yyy}", DateTime.Parse(ge.ListDataset.Tables[0].Rows[0]["tgljatuhtempo"].ToString()));
                             //                            ddlangsurandimukablokir.SelectedValue = string.Format("{0:N0}", ge.ListDataset.Tables[0].Rows[0]["kaliangsurandiblokir"].ToString());
                             ddlangsurandimukablokir.Enabled = true;
-                            //ddlangsurandimuka.Enabled = false;
+                            ddlangsurandimuka.Enabled = false;
                             ddlangsurandimukaasuransi.SelectedValue = string.Format("{0:N0}", ge.ListDataset.Tables[0].Rows[0]["kaliangsuranAsuransidiblokir"].ToString());
                             ddlmaterai.SelectedValue = string.Format("{0:N0}", ge.ListDataset.Tables[0].Rows[0]["kalimaterai"].ToString());
-                            //ddlmaterai.Enabled = false;
+                            ddlmaterai.Enabled = false;
                             txtnama.Text = ge.ListDataset.Tables[0].Rows[0]["ketanggota"].ToString();
                             txtstatuspinjaman.Text = ge.ListDataset.Tables[0].Rows[0]["ketrekening"].ToString();
                             txtusiajthtempo.Text = ge.ListDataset.Tables[0].Rows[0]["usiajatuhtempo"].ToString();
@@ -2696,6 +2696,12 @@ public partial class MI_CreateSimulasi : System.Web.UI.Page
                 txttgllahir.Text = string.Empty;
                 return;
             }
+            else if (string.IsNullOrEmpty(txtmtpensiun.Text))
+            {
+                ScriptManager.RegisterStartupScript(this, this.GetType(), "Javascript", "javascript:SweetAlert('Mohon di isi TMT Pensiun terlebih dahulu');", true);
+                txttgllahir.Text = string.Empty;
+                return;
+            }
             else if (int.Parse(ddljangkawaktu.SelectedValue) > int.Parse(txtjangkawaktumax.Text))
             {
                 ScriptManager.RegisterStartupScript(this, this.GetType(), "Javascript", "javascript:SweetAlert('Jangka Waktu tidak boleh lebih dari jangka Waktu Maksimal');", true);
@@ -2800,19 +2806,21 @@ public partial class MI_CreateSimulasi : System.Web.UI.Page
                 ge.ListDataset = gb.GetDataJustOutPut("KP_SIMULASI_KREDIT_NEW_X", var1, "constrmf");
                 if (ge.ListDataset.Tables[0].Rows[0][0].ToString().Contains("Success"))
                 {
-                    //ScriptManager.RegisterStartupScript(this, this.GetType(), "Javascript", "javascript:SweetAlert('Save Done!','You successfully save this Simulasi','top-right','success','true');", true);
-                    //GetAutoNoSi();
-                    pnlHeader.Visible = true;
-                    PnlFront.Visible = true;
-                    pnladd.Visible = false;
-                    //pnlData.Visible = false;
-                    Pnlsimulasi.Visible = false;
-                    idsimpanvisible.Visible = false;
-                    btndelete.Visible = false;
+                    ScriptManager.RegisterStartupScript(this, this.GetType(), "Javascript", "javascript:AlertSuccess('Save Done!','You successfully simpan data','top-right','success','true');", true);
 
-                    ClearData();
-                    Opendata();
-                    BindGridEntity();
+                    //////ScriptManager.RegisterStartupScript(this, this.GetType(), "Javascript", "javascript:SweetAlert('Save Done!','You successfully save this Simulasi','top-right','success','true');", true);
+                    //////GetAutoNoSi();
+                    ////pnlHeader.Visible = true;
+                    ////PnlFront.Visible = true;
+                    ////pnladd.Visible = false;
+                    //////pnlData.Visible = false;
+                    ////Pnlsimulasi.Visible = false;
+                    ////idsimpanvisible.Visible = false;
+                    ////btndelete.Visible = false;
+
+                    ////ClearData();
+                    ////Opendata();
+                    ////BindGridEntity();
                 }
                 else
                 {
@@ -2832,7 +2840,7 @@ public partial class MI_CreateSimulasi : System.Web.UI.Page
     }
     protected void LinkButton1_Click(object sender, EventArgs e)
     {
-        Response.Redirect("CreateMI.aspx");
+        Response.Redirect("CreateSimulasi.aspx");
     }
     public object CheckTglNull(string ParamTanggal)
     {
@@ -2893,18 +2901,19 @@ public partial class MI_CreateSimulasi : System.Web.UI.Page
 
         if (ge2.ListDataset.Tables[0].Rows[0][0].ToString().Contains("Success"))
         {
+           ScriptManager.RegisterStartupScript(this, this.GetType(), "Javascript", "javascript:AlertSuccess('Save Done!','You successfully delete data','top-right','success','true');", true);
 
-            pnlHeader.Visible = true;
-            PnlFront.Visible = true;
-            pnladd.Visible = false;
-            //pnlData.Visible = false;
-            Pnlsimulasi.Visible = false;
-            idsimpanvisible.Visible = false;
-            btndelete.Visible = false;
+            //    pnlHeader.Visible = true;
+            //PnlFront.Visible = true;
+            //pnladd.Visible = false;
+            ////pnlData.Visible = false;
+            //Pnlsimulasi.Visible = false;
+            //idsimpanvisible.Visible = false;
+            //btndelete.Visible = false;
 
-            ClearData();
-            Opendata();
-            BindGridEntity();
+            //ClearData();
+            //Opendata();
+            //BindGridEntity();
 
         }
         else

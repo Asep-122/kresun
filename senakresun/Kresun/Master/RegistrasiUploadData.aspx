@@ -646,7 +646,7 @@
                                                             </div>
 														  <div class="form-group">
                                                                 <asp:label ID="Label11" runat="server" class="col-form-label">Nomer NPWP</asp:label>
-																 <asp:TextBox ID="txtNPWP" CssClass="form-control" Text="0" MaxLength="15"  runat="server" Width="219px" onkeypress="return isnumerickey(event);" ></asp:TextBox> 
+																 <asp:TextBox ID="txtNPWP" CssClass="form-control" Text="0" MaxLength="16"  runat="server" Width="219px" onkeypress="return isnumerickey(event);" ></asp:TextBox> 
                                                                 
                                                             
                                                             </div> 

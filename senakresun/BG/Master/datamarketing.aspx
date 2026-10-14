@@ -55,6 +55,25 @@
     <script src="/Javascript/jquery-ui.js"></script>
 
     <style type="text/css">
+        #A1 {
+                transition: background-color 0.3s ease, box-shadow 0.3s ease;
+            }
+
+            #A1:hover {
+                background-color: #c9a227 !important;
+                box-shadow: 0 4px 12px rgba(201, 162, 39, 0.35);
+                cursor: pointer;
+            }
+
+                    .card-box.widget-flat {
+                transition: all 0.3s ease;
+            }
+
+            .card-box.widget-flat:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+                cursor: pointer;
+            }
         .overlay {
             position: fixed;
             z-index: 999;
@@ -103,10 +122,6 @@
         function jv_openModal_root() {
             setTimeout(function () { $('#lnkopenGroup').click(); $("div").remove(".tooltip"); window.top.cekResize(); }, 200);
         }
-<%--            function showProgress() {
-var updateProgress = $get("<%= UpdateProgress.ClientID %>");
-updateProgress.style.display = "block";
-}--%>
 
         function SweetAlert(errMsg) {
 
@@ -125,133 +140,140 @@ updateProgress.style.display = "block";
 
         $(document).ready(InIEvent);
 
+        function initDataTable(selector, options) {
+            var element = $(selector);
+
+            if (element.length === 0) {
+                return null;
+            }
+
+            // Jika sudah diinisialisasi, gunakan instance yang ada.
+            if ($.fn.DataTable.isDataTable(element[0])) {
+                return element.DataTable();
+            }
+
+            return element.DataTable(options || {});
+        }
+
         function InIEvent() {
-            $('#datatable').DataTable();
+            initDataTable('#datatable');
 
-            //Buttons examples
-            var table = $('#Grdtagihan').DataTable({
-                lengthChange: false
-            });
-
-
-            var table3 = $('#Grdtunggakan').DataTable({
+            // Grid Tagihan
+            var table = initDataTable('#Grdtagihan', {
                 lengthChange: false,
-                buttons: ['copy', 'excel', 'pdf']
+                order: [[0, 'asc']],
+                columnDefs: [
+                    { targets: 'no-sort', orderable: false },
+                    { responsivePriority: 1, targets: 0 },
+                    { responsivePriority: 2, targets: -1 }
+                ],
+                ordering: true,
+                scrollX: true
             });
 
-            var table5 = $('#Grdasabri').DataTable({
-                lengthChange: false
+            // Grid Tunggakan
+            var table3 = initDataTable('#Grdtunggakan', {
+                lengthChange: false,
+                buttons: ['copy', 'excel', 'pdf'],
+                order: [[0, 'asc']],
+                columnDefs: [
+                    { targets: 'no-sort', orderable: false },
+                    { responsivePriority: 1, targets: 0 },
+                    { responsivePriority: 2, targets: -1 }
+                ],
+                ordering: true,
+                scrollX: true
             });
 
-            //var table = $('#GRData').DataTable({
-            //    lengthChange: false,
-            //    buttons: ['copy', 'excel', 'pdf']
-            //});
-            // Key Tables
+            // Grid Asabri
+            var table5 = initDataTable('#Grdasabri', {
+                lengthChange: false,
+                order: [[0, 'asc']],
+                columnDefs: [
+                    { targets: 'no-sort', orderable: false },
+                    { responsivePriority: 1, targets: 0 },
+                    { responsivePriority: 2, targets: -1 }
+                ],
+                ordering: true,
+                scrollX: true
+            });
 
-            $('#key-table').DataTable({
+            // Tabel lainnya
+            initDataTable('#key-table', {
                 keys: true
             });
 
-            // Responsive Datatable
-            $('#responsive-datatable').DataTable();
+            initDataTable('#responsive-datatable');
 
-            // Multi Selection Datatable
-            $('#selection-datatable').DataTable({
+            initDataTable('#selection-datatable', {
                 select: {
                     style: 'multi'
                 }
             });
 
-            table.buttons().container()
-                .appendTo('#Grdtagihan_wrapper .col-md-6:eq(0)');
+            // Pindahkan tombol export
+            if (table && $('#Grdtagihan_wrapper .col-md-6:eq(0)').length) {
+                table.buttons().container()
+                    .appendTo('#Grdtagihan_wrapper .col-md-6:eq(0)');
+            }
 
+            if (table3 && $('#Grdtunggakan_wrapper .col-md-6:eq(0)').length) {
+                table3.buttons().container()
+                    .appendTo('#Grdtunggakan_wrapper .col-md-6:eq(0)');
+            }
 
-            table3.buttons().container()
-                .appendTo('#Grdtunggakan_wrapper .col-md-6:eq(0)');
-
-
-            table5.buttons().container()
-                .appendTo('#Grdasabri_wrapper .col-md-6:eq(0)');
+            if (table5 && $('#Grdasabri_wrapper .col-md-6:eq(0)').length) {
+                table5.buttons().container()
+                    .appendTo('#Grdasabri_wrapper .col-md-6:eq(0)');
+            }
 
             $("div").remove(".tooltip");
+
             $.getScript("/assets/js/jquery.core.js");
 
-            $('#LnkAdd, #lnkCari, #lnkSaveGR,#btnsearch').tooltipster({
+            $('#LnkAdd, #lnkCari, #lnkSaveGR, #btnsearch').tooltipster({
                 animation: 'grow'
             });
-            $('.selectpicker').selectpicker();
-            document.onclick = function (event) {
-                // Compensate for IE<9's non-standard event model
-                //
-                if (event === undefined) event = window.event;
-                var target = 'target' in event ? event.target : event.srcElement;
-                // alert(event.clientY);
-                if (target.getAttribute('tabindex') == '0') {
 
-                    //window.top.cekResize();
-                    if (window.top && typeof window.top.cekResize === 'function') {
+            $('.selectpicker').selectpicker();
+
+            document.onclick = function (event) {
+                if (event === undefined) {
+                    event = window.event;
+                }
+
+                var target = 'target' in event
+                    ? event.target
+                    : event.srcElement;
+
+                if (target && target.getAttribute('tabindex') == '0') {
+                    if (window.top &&
+                        typeof window.top.cekResize === 'function') {
                         window.top.cekResize();
                     }
 
-                    var x = event.clientX, y = event.clientY;
+                    var x = event.clientX;
+                    var y = event.clientY;
                     var papaWindow = parent.window;
-                    setTimeout(function (e) {
+
+                    setTimeout(function () {
                         papaWindow.scrollBy(0, y / 1.25);
                     }, 50);
-
                 }
             };
 
-            $(function () {
-
-                var table = $('#Grdtagihan').dataTable({
-                    "order": [],
-                    "columnDefs": [{ "targets": 'no-sort', "orderable": false }, { responsivePriority: 1, targets: 0 },
-                    { responsivePriority: 2, targets: -1 }],
-                    ordering: [[0, 'asc']],
-                    "scrollX": true,
-                    retrieve: true
-                });
-
-
-
+            $(".dataTables_scrollHeadInner").css({
+                "width": "100%"
             });
 
-            $(function () {
-                var table = $('#Grdtunggakan').dataTable({
-                    "order": [],
-                    "columnDefs": [{ "targets": 'no-sort', "orderable": false }, { responsivePriority: 1, targets: 0 },
-                    { responsivePriority: 2, targets: -1 }],
-                    ordering: [[0, 'asc']],
-                    "scrollX": true,
-                    retrieve: true
-                });
-
-
-
+            $(".table ").css({
+                "width": "100%"
             });
-
-            $(function () {
-                var table = $('#Grdasabri').dataTable({
-                    "order": [],
-                    "columnDefs": [{ "targets": 'no-sort', "orderable": false }, { responsivePriority: 1, targets: 0 },
-                    { responsivePriority: 2, targets: -1 }],
-                    ordering: [[0, 'asc']],
-                    "scrollX": true,
-                    retrieve: true
-                });
-
-
-
-            });
-
-            $(".dataTables_scrollHeadInner").css({ "width": "100%" });
-
-            $(".table ").css({ "width": "100%" });
 
             $('form').parsley();
         }
+
+
     </script>
 
 </head>
@@ -274,14 +296,14 @@ updateProgress.style.display = "block";
                                     <div class="text-center mt-4 mb-4">
                                         <div class="row">
                                             <%--<div class="col-xs-6 col-sm-4">--%>
-                                            <div class="col-xs-6 col-sm-6">
+                                            <div class="col-xs-6 col-sm-6" id="A1">
                                                 <div class="card-box widget-flat border-pink bg-custom text-white">
                                                     <i class="fi-archive"></i>
                                                     <p class="text-uppercase m-b-5 font-13 font-600"><a class="text-white" id="A1" href="#" runat="server" onserverclick="btntagihan_Click">DATA SYSTEM</a></p>
                                                 </div>
                                             </div>
                                             <%--<div class="col-xs-6 col-sm-4">--%>
-                                            <div class="col-xs-6 col-sm-6">
+                                            <div class="col-xs-6 col-sm-6" id="A1">
                                                 <div class="card-box widget-flat border-pink bg-custom text-white">
                                                     <i class="fi-briefcase"></i>
                                                     <p class="text-uppercase m-b-5 font-13 font-600"><a class="text-white" id="A3" href="#" runat="server" onserverclick="btnmanual_Click">MANUAL</a></p>
@@ -329,12 +351,12 @@ updateProgress.style.display = "block";
                                             </div>
                                         </div>
 
-                                        <div class="form-group row">
+                                        <%--<div class="form-group row">
                                             <label for="inputpid" class="col-3 col-form-label">Area</label>
                                             <div class="col-7">
                                                 <asp:DropDownList ID="ddlcabang" CssClass="selectpicker show-tick" runat="server" data-style="btn-custom" AutoPostBack="true" OnSelectedIndexChanged="ddlcabang_SelectedIndexChanged"></asp:DropDownList>
                                             </div>
-                                        </div>
+                                        </div> --%>
                                         <div class="form-group row">
 
                                             <asp:Label ID="lblcabang" runat="server" class="col-3 col-form-label">Cabang</asp:Label>
@@ -489,7 +511,18 @@ updateProgress.style.display = "block";
                                                             <HeaderStyle CssClass="align-center"></HeaderStyle>
                                                             <ItemStyle HorizontalAlign="Left"></ItemStyle>
                                                             <ItemTemplate>
-                                                                <asp:LinkButton ID="Lnkakanfollwo" data-placement="top" data-toggle="tooltip" class="tooltips" data-original-title="Follow Up" runat="server" CommandName="APPROVE" CommandArgument="<%# ((GridViewRow) Container).RowIndex %>">Get</asp:LinkButton>
+                                                                <%--<asp:LinkButton ID="Lnkakanfollwo" data-placement="top" data-toggle="tooltip" class="tooltips" data-original-title="Follow Up" runat="server" CommandName="APPROVE" CommandArgument="<%# ((GridViewRow) Container).RowIndex %>">Get</asp:LinkButton>--%>
+                                                                <asp:LinkButton
+                                                                    ID="Lnkakanfollwo"
+                                                                    runat="server"
+                                                                    CommandName="APPROVE"
+                                                                    CommandArgument="<%# ((GridViewRow) Container).RowIndex %>"
+                                                                    OnClientClick="if (this.getAttribute('data-submitting') === '1') return false; this.setAttribute('data-submitting', '1'); this.innerText='Processing...';"
+                                                                    data-placement="top"
+                                                                    data-toggle="tooltip"
+                                                                    CssClass="tooltips">
+                                                                    Get
+                                                                </asp:LinkButton>
                                                                 <asp:LinkButton ID="LnkView" data-placement="top" data-toggle="tooltip" class="tooltips" data-original-title="View data" runat="server" CommandName="VIEW" CommandArgument="<%# ((GridViewRow) Container).RowIndex %>">View</asp:LinkButton>
                                                                 <asp:Label ID="lblnouruttaspen" Visible="false" runat="server" Text='<%#DataBinder.Eval(Container.DataItem, "nourut")%>'></asp:Label>
                                                             </ItemTemplate>
@@ -1245,7 +1278,14 @@ updateProgress.style.display = "block";
                                                     <div class="form-group row">
                                                         <label class="col-2 col-form-label">Notas</label>
                                                         <div class="col-10">
-                                                            <asp:TextBox ID="txtnotasmanual" CssClass="form-control" runat="server"></asp:TextBox>
+                                                            <%--<asp:TextBox ID="txtnotasmanual" CssClass="form-control" runat="server"></asp:TextBox>--%>
+															<asp:TextBox 
+																ID="txtnotasmanual" 
+																CssClass="form-control" 
+																runat="server" 
+																AutoPostBack="true" 
+																OnTextChanged="txtnotasmanual_TextChanged">
+															</asp:TextBox>
                                                         </div>
                                                     </div>
                                                     <div class="form-group row">

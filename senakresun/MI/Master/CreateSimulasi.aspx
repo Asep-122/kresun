@@ -52,7 +52,7 @@
     <link href="/plugins/datatables/buttons.bootstrap4.min.css" rel="stylesheet" type="text/css" />
     <!-- Responsive datatable examples -->
     <link href="/plugins/datatables/responsive.bootstrap4.min.css" rel="stylesheet" type="text/css" />
-
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script type="text/javascript">
         function Alert(h, t, p, i, fr) {
             setTimeout(function () {
@@ -88,23 +88,6 @@
 
         }
 
-        function AlertSuccess(h, t, p, i, fr) {
-            console.log(fr)
-            setTimeout(function () {
-
-
-                Swal.fire({
-                    title: h,
-                    text: t,
-                    icon: "success"
-                }).then((result) => {
-                    if (fr === 'true') {
-                        window.location.href = "CreateSimulasi.aspx"
-                    }
-                });;
-            }, 100);
-
-        }
 
 
          <%--function CheckFileExistence() {
@@ -198,6 +181,7 @@
             setTimeout(function () {
                 swal(
                     {
+                        type: 'error',
                         title: errMsg,
                         confirmButtonClass: 'btn btn-confirm mt-2'
                     }
@@ -327,6 +311,24 @@
                     text: t,
                     icon: "error"
                 });
+            }, 100);
+
+        }
+
+        function AlertSuccess(h, t, p, i, fr) {
+            console.log(fr)
+            setTimeout(function () {
+
+
+                Swal.fire({
+                    title: h,
+                    text: t,
+                    icon: "success"
+                }).then((result) => {
+                    if (fr === 'true') {
+                        window.location.href = "CreateSimulasi.aspx"
+                    }
+                });;
             }, 100);
 
         }

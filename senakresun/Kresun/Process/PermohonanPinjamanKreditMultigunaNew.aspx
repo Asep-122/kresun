@@ -1477,12 +1477,12 @@
                                                                
                                                             
                                                             
-															    <div class="form-group col-md-6">
+															    <div class="form-group col-md-6" style="display:none;">
                                                            
                                                                 <asp:label ID="Label187" runat="server" class="col-form-label">Nama Ibu Kandung</asp:label>
-																<asp:TextBox CssClass="form-control" ID="txtnamaibukandungaw" MaxLength="70"   runat="server" Text="" ></asp:TextBox>
+																<asp:TextBox CssClass="form-control" ID="txtnamaibukandungaw" MaxLength="70"   runat="server" Text=""  ></asp:TextBox>
                                                             </div>
-                                                           <div class="form-group col-md-6">
+                                                           <div class="form-group col-md-12">
                                                                 <asp:label ID="Label188" runat="server" class="col-form-label">Hubungan Ahli Waris</asp:label>
 																<asp:TextBox CssClass="form-control" ID="txthubunganaw" MaxLength="70"   runat="server" Text="" ></asp:TextBox>
                                                             </div>

@@ -2129,8 +2129,8 @@ public partial class AR_Process_PermohonanPinjamanKreditAsuransi: System.Web.UI.
 
                             ddlmutasikantorbayar.SelectedValue = "1";
                         }
-                        ddlAO.SelectedValue = ge.ListDataset.Tables[0].Rows[0]["kodeao"].ToString();
-                        ddlnonao.SelectedValue = ge.ListDataset.Tables[0].Rows[0]["kodenonao"].ToString();
+                        ddlAO.Items.Insert(0, ge.ListDataset.Tables[0].Rows[0]["kodeao"].ToString());
+                        ddlnonao.Items.Insert(0, ge.ListDataset.Tables[0].Rows[0]["kodenonao"].ToString());
                         //InsertCombo();
                         //output
                         txtnama.Text = ge.ListDataset.Tables[0].Rows[0]["namaoutput"].ToString();

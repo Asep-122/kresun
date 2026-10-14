@@ -92,16 +92,17 @@ public partial class Report_datamarketing : System.Web.UI.Page
                 vart[2] = gb.CreateSPParameter("@kodeArea", ParameterDirection.Input, SqlDbType.VarChar, 30, SessBranchID, typeof(string));
                 //var[3] = gb.CreateSPParameter("@kodekoperasi", ParameterDirection.Input, SqlDbType.VarChar, 15, Koperasi, typeof(string));
 
-                ge.ListDataset = gb.GetDataJustOutPut("BG_GetDATA_SALES", vart, "constrmf");
-                ge.ListDataset.Tables[0].DefaultView.Sort = "kode_area asc";
-                ddlcabang.DataSource = ge.ListDataset.Tables[0].DefaultView.ToTable();
-                ddlcabang.DataTextField = "nama";
-                ddlcabang.DataValueField = "kode_area";
-                ddlcabang.DataBind();
-                ddlcabang.Items.Insert(0, new ListItem("Filter Area", "ALL"));
+                // ge.ListDataset = gb.GetDataJustOutPut("BG_GetDATA_SALES", vart, "constrmf");
+                // ge.ListDataset.Tables[0].DefaultView.Sort = "kode_area asc";
+                // ddlcabang.DataSource = ge.ListDataset.Tables[0].DefaultView.ToTable();
+                // ddlcabang.DataTextField = "nama";
+                // ddlcabang.DataValueField = "kode_area";
+                // ddlcabang.DataBind();
+                // ddlcabang.Items.Insert(0, new ListItem("Filter Area", "ALL"));
 
                 LblOutstanding.Text = String.Format("{0:#,###0}", Convert.ToInt32(bahanhariini));
 
+				BindDdlCabangProduk();
 
                 DefaultClass.Global.SqlHelper[] varx2 = new DefaultClass.Global.SqlHelper[3];
                 varx2[0] = gb.CreateSPParameter("@STATE", ParameterDirection.Input, SqlDbType.VarChar, 50, "MINIMALBAHAN", typeof(string));
@@ -194,33 +195,39 @@ public partial class Report_datamarketing : System.Web.UI.Page
     {
         EnsureCabangProdukSafe();
 
-        DefaultClass.Global.SqlHelper[] vart = new DefaultClass.Global.SqlHelper[3];
-        vart[0] = gb.CreateSPParameter("@STATE", ParameterDirection.Input, SqlDbType.VarChar, 50, ddlbahan.SelectedValue == "TASPEN" ? "USERTASPEN" : "USERASABRI", typeof(string));
-        vart[1] = gb.CreateSPParameter("@Kdpersh", ParameterDirection.Input, SqlDbType.VarChar, 30, SessKdpersh, typeof(string));
-        vart[2] = gb.CreateSPParameter("@kodeArea", ParameterDirection.Input, SqlDbType.VarChar, 30, ddlbahan.SelectedValue == "TASPEN" ? ddlcabang.SelectedValue : SessBranchID, typeof(string));
+        // DefaultClass.Global.SqlHelper[] vart = new DefaultClass.Global.SqlHelper[3];
+        // vart[0] = gb.CreateSPParameter("@STATE", ParameterDirection.Input, SqlDbType.VarChar, 50, ddlbahan.SelectedValue == "TASPEN" ? "USERTASPEN" : "USERASABRI", typeof(string));
+        // vart[1] = gb.CreateSPParameter("@Kdpersh", ParameterDirection.Input, SqlDbType.VarChar, 30, SessKdpersh, typeof(string));
+        // // vart[2] = gb.CreateSPParameter("@kodeArea", ParameterDirection.Input, SqlDbType.VarChar, 30, ddlbahan.SelectedValue == "TASPEN" ? ddlcabang.SelectedValue : SessBranchID, typeof(string));
+        // vart[2] = gb.CreateSPParameter("@kodeArea", ParameterDirection.Input, SqlDbType.VarChar, 30, ddlbahan.SelectedValue == "TASPEN" ? ddlcabangprodukAsrn.SelectedValue : SessBranchID, typeof(string));
+		
 
-        ge.ListDataset = gb.GetDataJustOutPut("BG_GetDATA_SALES", vart, "constrmf");
-        //ddlcabangprodukAsrn.DataSource = ge.ListDataset.Tables[0];
-        //ddlcabangprodukAsrn.DataTextField = "cabang";
-        //ddlcabangprodukAsrn.DataValueField = "kdcabang";
+        // ge.ListDataset = gb.GetDataJustOutPut("BG_GetDATA_SALES", vart, "constrmf");
+        // //ddlcabangprodukAsrn.DataSource = ge.ListDataset.Tables[0];
+        // //ddlcabangprodukAsrn.DataTextField = "cabang";
+        // //ddlcabangprodukAsrn.DataValueField = "kdcabang";
 
-        //ddlcabangprodukAsrn.DataBind();
-        //ddlcabangprodukAsrn.Items.Insert(0, new ListItem("Filter Cabang", "ALL"));
-        //ddlcabangprodukAsrn.SelectedIndex = 0;
+        // //ddlcabangprodukAsrn.DataBind();
+        // //ddlcabangprodukAsrn.Items.Insert(0, new ListItem("Filter Cabang", "ALL"));
+        // //ddlcabangprodukAsrn.SelectedIndex = 0;
 
-        ddlcabangprodukAsrn.ClearSelection();
-        ddlcabangprodukAsrn.SelectedIndex = -1;
-        ddlcabangprodukAsrn.Items.Clear();
+        // ddlcabangprodukAsrn.ClearSelection();
+        // ddlcabangprodukAsrn.SelectedIndex = -1;
+        // ddlcabangprodukAsrn.Items.Clear();
 
-        ddlcabangprodukAsrn.DataSource = ge.ListDataset.Tables[0];
-        ddlcabangprodukAsrn.DataTextField = "cabang";
-        ddlcabangprodukAsrn.DataValueField = "kdcabang";
-        ddlcabangprodukAsrn.DataBind();
+        // ddlcabangprodukAsrn.DataSource = ge.ListDataset.Tables[0];
+        // ddlcabangprodukAsrn.DataTextField = "cabang";
+        // ddlcabangprodukAsrn.DataValueField = "kdcabang";
+        // ddlcabangprodukAsrn.DataBind();
 
-        ddlcabangprodukAsrn.Items.Insert(0, new ListItem("Filter Cabang", "ALL"));
-        ddlcabangprodukAsrn.SelectedIndex = 0;
+        // ddlcabangprodukAsrn.Items.Insert(0, new ListItem("Filter Cabang", "ALL"));
+        // ddlcabangprodukAsrn.SelectedIndex = 0;
+		
+		BindDdlCabangProduk();
+		// ddlcabangprodukAsrn.Items.Insert(0, new ListItem("Filter Cabang", "ALL"));
+        ddlcabangprodukAsrn.SelectedValue = SessBranchID;
 
-        ddlcabang.SelectedIndex = 0;
+        // ddlcabang.SelectedIndex = 0;
 
         Pnltagihan.Visible = false;
         Pnlasabari.Visible = false;
@@ -258,6 +265,48 @@ public partial class Report_datamarketing : System.Web.UI.Page
         Grdtagihan.UseAccessibleHeader = true;
         Grdtagihan.HeaderRow.TableSection = TableRowSection.TableHeader;
     }
+	
+	protected void txtnotasmanual_TextChanged(object sender, EventArgs e)
+	{
+		cekNotasCabangProduk();
+	}
+	
+	private void cekNotasCabangProduk()
+	{        
+		// var prms = new List<DefaultClass.Global.SqlHelper>
+		// {
+			// gb.CreateSPParameter("@STATE", ParameterDirection.Input, SqlDbType.VarChar, 50, "CEKNOTASCABANG", typeof(string)),
+			// gb.CreateSPParameter("@produk", ParameterDirection.Input, SqlDbType.VarChar, 50, ddldatamanual.Text.Trim(), typeof(string)),
+			// gb.CreateSPParameter("@kodecabang", ParameterDirection.Input, SqlDbType.VarChar, 50, ddlcabangmanual.SelectedValue, typeof(string)),
+			// gb.CreateSPParameter("@notas", ParameterDirection.Input, SqlDbType.VarChar, 50, txtnotasmanual.Text.Trim(), typeof(string))
+		// };
+		
+		DefaultClass.Global.SqlHelper[] var = new DefaultClass.Global.SqlHelper[4];
+		var[0] = gb.CreateSPParameter("@STATE", ParameterDirection.Input, SqlDbType.VarChar, 50, "CEKNOTASCABANG", typeof(string));
+		var[1] = gb.CreateSPParameter("@produk", ParameterDirection.Input, SqlDbType.VarChar, 50, ddldatamanual.Text.Trim(), typeof(string));
+		var[2] = gb.CreateSPParameter("@kodecabang", ParameterDirection.Input, SqlDbType.VarChar, 50, ddlcabangmanual.SelectedValue, typeof(string));
+		var[3] = gb.CreateSPParameter("@notas", ParameterDirection.Input, SqlDbType.VarChar, 50, txtnotasmanual.Text.Trim(), typeof(string));
+
+        ge.ListDataset = gb.GetDataJustOutPut("BG_GetDATA_SALES", var, "constrmf");
+		
+		if (ge != null && 
+			ge.ListDataset != null && 
+			ge.ListDataset.Tables.Count > 0 && 
+			ge.ListDataset.Tables[0].Rows.Count > 0)
+		{
+			if (ge.ListDataset.Tables[0].Rows[0][0].ToString() == "1")
+			{
+				ScriptManager.RegisterStartupScript(this, this.GetType(), "Javascript", "javascript:SweetAlert('Notas sudah ada di Data System. Silahkan ambil di Data System.');", true);
+			}
+		}
+		// else
+		// {
+			// // Optional Debug: If the data fails to load, you can catch it here instead of crashing
+			// // ScriptManager.RegisterStartupScript(this, this.GetType(), "Javascript", "javascript:SweetAlert('Error: Gagal memuat data dari database.');", true);
+		// }
+		
+		//ScriptManager.RegisterStartupScript(this, this.GetType(), "Javascript", "javascript:SweetAlert('Notas sudah di cek aman.');", true);
+	}
 
     public void BindGridEntityTunggakan()
     {
@@ -345,9 +394,10 @@ public partial class Report_datamarketing : System.Web.UI.Page
                 SetGridHeader(Grdtunggakan);
                 return;
             }
-            if (Convert.ToInt32(LblBahan.Text) > Convert.ToInt32("20"))
+            // if (Convert.ToInt32(LblBahan.Text) > Convert.ToInt32("20"))
+            if (Convert.ToInt32(LblBahan.Text) > Convert.ToInt32("100"))
             {
-                ScriptManager.RegisterStartupScript(this, this.GetType(), "Javascript", "javascript:SweetAlert('Bahan tidak boleh lebih dari 20 setiap hari ');", true);
+                ScriptManager.RegisterStartupScript(this, this.GetType(), "Javascript", "javascript:SweetAlert('Bahan tidak boleh lebih dari 100 setiap hari ');", true);
                 //Grdtunggakan.UseAccessibleHeader = true;
                 //Grdtunggakan.HeaderRow.TableSection = TableRowSection.TableHeader;
                 SetGridHeader(Grdtagihan);
@@ -557,10 +607,17 @@ public partial class Report_datamarketing : System.Web.UI.Page
 
                     int bahan = string.IsNullOrEmpty(LblBahan.Text) ? 0 : int.Parse(LblBahan.Text);
 
-                    if (bahan >= 20)
+                    // if (bahan >= 20)
+                    // {
+                        // //throw new Exception("Bahan Tidak Boleh Lebih Dari 20");
+                        // ScriptManager.RegisterStartupScript(this, this.GetType(), "Javascript", "javascript:SweetAlert('Bahan Tidak Boleh Lebih Dari 20');", true);
+                        // return;
+                    // }
+					
+					if (bahan >= 100)
                     {
                         //throw new Exception("Bahan Tidak Boleh Lebih Dari 20");
-                        ScriptManager.RegisterStartupScript(this, this.GetType(), "Javascript", "javascript:SweetAlert('Bahan Tidak Boleh Lebih Dari 20');", true);
+                        ScriptManager.RegisterStartupScript(this, this.GetType(), "Javascript", "javascript:SweetAlert('Bahan Tidak Boleh Lebih Dari 100');", true);
                         return;
                     }
 
@@ -603,7 +660,8 @@ public partial class Report_datamarketing : System.Web.UI.Page
                     }
 
 
-
+					Grdtagihan.UseAccessibleHeader = true;
+					Grdtagihan.HeaderRow.TableSection = TableRowSection.TableHeader;
 
 
                     break;
@@ -954,7 +1012,7 @@ public partial class Report_datamarketing : System.Web.UI.Page
         ddlKantor.Items.Clear();
 
         Lbltaspen.Text = "DATA TASPEN / ASABRI";
-        ddlcabang.Enabled = true;
+        // ddlcabang.Enabled = true;
         ddlcabangprodukAsrn.Enabled = true;
         ddlbahan.Enabled = true;
         ddlKantor.Enabled = true;
@@ -1073,42 +1131,43 @@ public partial class Report_datamarketing : System.Web.UI.Page
     protected void ddldatamanual_SelectedIndexChanged(object sender, EventArgs e)
     {
 
-        string query;
-        query = "";
-        if (ddldatamanual.SelectedValue == "TASPEN") //nama table menggunakan string
-        {
-            //query = "Select b.kode_area || ' - ' || b.nama_area as nama, b.kode_area  from tbl_area b where b.kode_area='" + SessAreaUser + "' ";
-            DefaultClass.Global.SqlHelper[] vart = new DefaultClass.Global.SqlHelper[3];
-            vart[0] = gb.CreateSPParameter("@STATE", ParameterDirection.Input, SqlDbType.VarChar, 50, "USERTASPEN", typeof(string));
-            vart[1] = gb.CreateSPParameter("@Kdpersh", ParameterDirection.Input, SqlDbType.VarChar, 30, SessKdpersh, typeof(string));
-            vart[2] = gb.CreateSPParameter("@kodeArea", ParameterDirection.Input, SqlDbType.VarChar, 30, SessBranchID, typeof(string));
-            //var[3] = gb.CreateSPParameter("@kodekoperasi", ParameterDirection.Input, SqlDbType.VarChar, 15, Koperasi, typeof(string));
+        // string query;
+        // query = "";
+        // if (ddldatamanual.SelectedValue == "TASPEN") //nama table menggunakan string
+        // {
+            // //query = "Select b.kode_area || ' - ' || b.nama_area as nama, b.kode_area  from tbl_area b where b.kode_area='" + SessAreaUser + "' ";
+            // DefaultClass.Global.SqlHelper[] vart = new DefaultClass.Global.SqlHelper[3];
+            // vart[0] = gb.CreateSPParameter("@STATE", ParameterDirection.Input, SqlDbType.VarChar, 50, "USERTASPEN", typeof(string));
+            // vart[1] = gb.CreateSPParameter("@Kdpersh", ParameterDirection.Input, SqlDbType.VarChar, 30, SessKdpersh, typeof(string));
+            // vart[2] = gb.CreateSPParameter("@kodeArea", ParameterDirection.Input, SqlDbType.VarChar, 30, SessBranchID, typeof(string));
+            // //var[3] = gb.CreateSPParameter("@kodekoperasi", ParameterDirection.Input, SqlDbType.VarChar, 15, Koperasi, typeof(string));
 
-            ge.ListDataset = gb.GetDataJustOutPut("BG_GetDATA_SALES", vart, "constrmf");
-            ge.ListDataset.Tables[0].DefaultView.Sort = "kdcabang asc";
-            ddlcabangmanual.DataSource = ge.ListDataset.Tables[0].DefaultView.ToTable();
-            ddlcabangmanual.DataTextField = "cabang";
-            ddlcabangmanual.DataValueField = "kdcabang";
-            ddlcabangmanual.DataBind();
-            ddlcabangmanual.Items.Insert(0, new ListItem("Filter Cabang", "ALL"));
-        }
-        else if (ddldatamanual.SelectedValue == "ASABRI")
-        {
-            DefaultClass.Global.SqlHelper[] vart = new DefaultClass.Global.SqlHelper[3];
-            vart[0] = gb.CreateSPParameter("@STATE", ParameterDirection.Input, SqlDbType.VarChar, 50, "USERASABRI", typeof(string));
-            vart[1] = gb.CreateSPParameter("@Kdpersh", ParameterDirection.Input, SqlDbType.VarChar, 30, SessKdpersh, typeof(string));
-            vart[2] = gb.CreateSPParameter("@kodeArea", ParameterDirection.Input, SqlDbType.VarChar, 30, SessBranchID, typeof(string));
-            //var[3] = gb.CreateSPParameter("@kodekoperasi", ParameterDirection.Input, SqlDbType.VarChar, 15, Koperasi, typeof(string));
+            // ge.ListDataset = gb.GetDataJustOutPut("BG_GetDATA_SALES", vart, "constrmf");
+            // ge.ListDataset.Tables[0].DefaultView.Sort = "kdcabang asc";
+            // ddlcabangmanual.DataSource = ge.ListDataset.Tables[0].DefaultView.ToTable();
+            // ddlcabangmanual.DataTextField = "cabang";
+            // ddlcabangmanual.DataValueField = "kdcabang";
+            // ddlcabangmanual.DataBind();
+            // ddlcabangmanual.Items.Insert(0, new ListItem("Filter Cabang", "ALL"));
+        // }
+        // else if (ddldatamanual.SelectedValue == "ASABRI")
+        // {
+            // DefaultClass.Global.SqlHelper[] vart = new DefaultClass.Global.SqlHelper[3];
+            // vart[0] = gb.CreateSPParameter("@STATE", ParameterDirection.Input, SqlDbType.VarChar, 50, "USERASABRI", typeof(string));
+            // vart[1] = gb.CreateSPParameter("@Kdpersh", ParameterDirection.Input, SqlDbType.VarChar, 30, SessKdpersh, typeof(string));
+            // vart[2] = gb.CreateSPParameter("@kodeArea", ParameterDirection.Input, SqlDbType.VarChar, 30, SessBranchID, typeof(string));
+            // //var[3] = gb.CreateSPParameter("@kodekoperasi", ParameterDirection.Input, SqlDbType.VarChar, 15, Koperasi, typeof(string));
 
-            ge.ListDataset = gb.GetDataJustOutPut("BG_GetDATA_SALES", vart, "constrmf");
-            ge.ListDataset.Tables[0].DefaultView.Sort = "kdcabang asc";
-            ddlcabangmanual.DataSource = ge.ListDataset.Tables[0].DefaultView.ToTable();
-            ddlcabangmanual.DataTextField = "cabang";
-            ddlcabangmanual.DataValueField = "kdcabang";
-            ddlcabangmanual.DataBind();
-            ddlcabangmanual.Items.Insert(0, new ListItem("Filter Cabang", "ALL"));
-
-        }
+            // ge.ListDataset = gb.GetDataJustOutPut("BG_GetDATA_SALES", vart, "constrmf");
+            // ge.ListDataset.Tables[0].DefaultView.Sort = "kdcabang asc";
+            // ddlcabangmanual.DataSource = ge.ListDataset.Tables[0].DefaultView.ToTable();
+            // ddlcabangmanual.DataTextField = "cabang";
+            // ddlcabangmanual.DataValueField = "kdcabang";
+            // ddlcabangmanual.DataBind();
+            // ddlcabangmanual.Items.Insert(0, new ListItem("Filter Cabang", "ALL"));
+        // }
+		
+		BindDdlCabangProdukManual();
 
         // DataTable dx = GetData(query);
         // ddlcabangmanual.DataSource = dx;
@@ -1254,21 +1313,21 @@ public partial class Report_datamarketing : System.Web.UI.Page
     {
         EnsureCabangProdukSafe();
 
-        ddlcabangprodukAsrn.Items.Clear();
+        // ddlcabangprodukAsrn.Items.Clear();
 
-        DefaultClass.Global.SqlHelper[] vart = new DefaultClass.Global.SqlHelper[3];
-        vart[0] = gb.CreateSPParameter("@STATE", ParameterDirection.Input, SqlDbType.VarChar, 50, ddlbahan.SelectedValue == "TASPEN" ? "USERTASPEN" : "USERASABRI", typeof(string));
-        vart[1] = gb.CreateSPParameter("@Kdpersh", ParameterDirection.Input, SqlDbType.VarChar, 30, SessKdpersh, typeof(string));
-        vart[2] = gb.CreateSPParameter("@kodeArea", ParameterDirection.Input, SqlDbType.VarChar, 30, ddlcabang.SelectedValue, typeof(string));
+        // DefaultClass.Global.SqlHelper[] vart = new DefaultClass.Global.SqlHelper[3];
+        // vart[0] = gb.CreateSPParameter("@STATE", ParameterDirection.Input, SqlDbType.VarChar, 50, ddlbahan.SelectedValue == "TASPEN" ? "USERTASPEN" : "USERASABRI", typeof(string));
+        // vart[1] = gb.CreateSPParameter("@Kdpersh", ParameterDirection.Input, SqlDbType.VarChar, 30, SessKdpersh, typeof(string));
+        // vart[2] = gb.CreateSPParameter("@kodeArea", ParameterDirection.Input, SqlDbType.VarChar, 30, ddlcabang.SelectedValue, typeof(string));
 
-        ge.ListDataset = gb.GetDataJustOutPut("BG_GetDATA_SALES", vart, "constrmf");
-        ddlcabangprodukAsrn.DataSource = ge.ListDataset.Tables[0];
-        ddlcabangprodukAsrn.DataTextField = "cabang";
-        ddlcabangprodukAsrn.DataValueField = "kdcabang";
-        ddlcabangprodukAsrn.DataBind(); 
+        // ge.ListDataset = gb.GetDataJustOutPut("BG_GetDATA_SALES", vart, "constrmf");
+        // ddlcabangprodukAsrn.DataSource = ge.ListDataset.Tables[0];
+        // ddlcabangprodukAsrn.DataTextField = "cabang";
+        // ddlcabangprodukAsrn.DataValueField = "kdcabang";
+        // ddlcabangprodukAsrn.DataBind(); 
 
-        ddlcabangprodukAsrn.Items.Insert(0, new ListItem("Filter Cabang", "ALL"));
-        ddlcabangprodukAsrn.SelectedIndex = 0;
+        // ddlcabangprodukAsrn.Items.Insert(0, new ListItem("Filter Cabang", "ALL"));
+        // ddlcabangprodukAsrn.SelectedIndex = 0;
 
         Pnltunggakan.Visible = false;
 
@@ -1276,6 +1335,34 @@ public partial class Report_datamarketing : System.Web.UI.Page
         SetGridHeader(Grdasabri);
         SetGridHeader(Grdtunggakan);
     }
+	
+	private void BindDdlCabangProduk(){                
+		DefaultClass.Global.SqlHelper[] dlrMNC = new DefaultClass.Global.SqlHelper[2];
+
+		dlrMNC[0] = gb.CreateSPParameter("@User", ParameterDirection.Input, SqlDbType.VarChar, 20, SessLoginID, typeof(String));
+		dlrMNC[1] = gb.CreateSPParameter("@kdpersh", ParameterDirection.Input, SqlDbType.VarChar, 20, SessKdpersh, typeof(String));
+
+		ge.ListDataset = gb.GetDataJustOutPut("dbo.MF_GetUserBranch", dlrMNC, "constrmf");
+
+		ge.ListDataset.Tables[0].DefaultView.Sort = "[Text] asc";
+		gb.FillDDL(ge.ListDataset.Tables[0].DefaultView.ToTable(), ddlcabangprodukAsrn, "Filter Cabang", "ALL");
+
+		ddlcabangprodukAsrn.SelectedValue = SessBranchID;
+	}
+	
+	private void BindDdlCabangProdukManual(){                
+		DefaultClass.Global.SqlHelper[] dlrMNC = new DefaultClass.Global.SqlHelper[2];
+
+		dlrMNC[0] = gb.CreateSPParameter("@User", ParameterDirection.Input, SqlDbType.VarChar, 20, SessLoginID, typeof(String));
+		dlrMNC[1] = gb.CreateSPParameter("@kdpersh", ParameterDirection.Input, SqlDbType.VarChar, 20, SessKdpersh, typeof(String));
+
+		ge.ListDataset = gb.GetDataJustOutPut("dbo.MF_GetUserBranch", dlrMNC, "constrmf");
+
+		ge.ListDataset.Tables[0].DefaultView.Sort = "[Text] asc";
+		gb.FillDDL(ge.ListDataset.Tables[0].DefaultView.ToTable(), ddlcabangmanual, "Pilih Cabang", "");
+
+		ddlcabangmanual.SelectedValue = SessBranchID;
+	}
 
     private void SetGridHeader(GridView grid)
     {
