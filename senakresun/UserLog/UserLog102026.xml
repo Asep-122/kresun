@@ -63,4 +63,46 @@
     <FromUser>323ADMIN1</FromUser>
     <TglError>2026-10-14 14.28.07</TglError>
   </UserLog>
+  <UserLog>
+    <ID>10</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>VMANAGERAREA</FromUser>
+    <TglError>2026-10-14 14.40.23</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>11</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>VMANAGERAREA</FromUser>
+    <TglError>2026-10-14 14.45.40</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>12</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>VMANAGERAREA</FromUser>
+    <TglError>2026-10-14 14.45.40</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>13</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>172ADMIN1</FromUser>
+    <TglError>2026-10-14 15.24.28</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>14</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>172ADMIN1</FromUser>
+    <TglError>2026-10-14 15.47.31</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>15</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>323ADMIN1</FromUser>
+    <TglError>2026-10-14 15.54.40</TglError>
+  </UserLog>
 </DocumentElement>

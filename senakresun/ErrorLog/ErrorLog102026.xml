@@ -553,4 +553,25 @@ Parameter name: value</ErrorText>
     <FromUser>SUPERADMIN</FromUser>
     <TglError>2026-10-13 16.01.23</TglError>
   </ErrorLog>
+  <ErrorLog>
+    <ID>73</ID>
+    <ErrorText>Object reference not set to an instance of an object.</ErrorText>
+    <FileError>CreateSimulasi.aspx</FileError>
+    <FromUser>172ADMIN1</FromUser>
+    <TglError>2026-10-14 15.27.35</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>74</ID>
+    <ErrorText>Object reference not set to an instance of an object.</ErrorText>
+    <FileError>CreateSimulasi.aspx</FileError>
+    <FromUser>172ADMIN1</FromUser>
+    <TglError>2026-10-14 15.27.36</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>75</ID>
+    <ErrorText>Object reference not set to an instance of an object.</ErrorText>
+    <FileError>CreateSimulasi.aspx</FileError>
+    <FromUser>172ADMIN1</FromUser>
+    <TglError>2026-10-14 15.31.12</TglError>
+  </ErrorLog>
 </DocumentElement>

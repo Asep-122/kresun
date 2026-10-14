@@ -2966,8 +2966,8 @@ public partial class AR_Process_PermohonanPinjamanKreditApprovalBank: System.Web
                         txtusiaasuransi.Text = ge.ListDataset.Tables[0].Rows[0]["usiaasuransi"].ToString();
                         txtusiaanak1.Text = ge.ListDataset.Tables[0].Rows[0]["usiaanak1"].ToString();
                         txtusiaanak2.Text = ge.ListDataset.Tables[0].Rows[0]["usiaanak2"].ToString();
+                        txtusia1.Text = ge.ListDataset.Tables[0].Rows[0]["usiaanak1"].ToString();
                         txtusia2.Text = ge.ListDataset.Tables[0].Rows[0]["usiaanak2"].ToString();
-                        txtusia3.Text = ge.ListDataset.Tables[0].Rows[0]["usiaanak3"].ToString();
                         txtusia3.Text = ge.ListDataset.Tables[0].Rows[0]["usiaanak3"].ToString();
                         ddljeniskelaminanak1.SelectedValue = ge.ListDataset.Tables[0].Rows[0]["jeniskelaminanak1"].ToString();
                         ddljeniskelaminanak2.SelectedValue = ge.ListDataset.Tables[0].Rows[0]["jeniskelaminanak2"].ToString();

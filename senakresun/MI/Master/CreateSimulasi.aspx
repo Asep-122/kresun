@@ -786,7 +786,7 @@
                                                         </div>
                                                         <div class="form-group col-md-3">
                                                             <asp:Label ID="Label8" runat="server" class="col-form-label">Pensiunan</asp:Label>
-                                                            <asp:DropDownList ID="ddlpensiun" CssClass="selectpicker show-tick" runat="server" data-style="btn-custom" OnSelectedIndexChanged="Data_Formula">
+                                                            <asp:DropDownList ID="ddlpensiun" CssClass="selectpicker show-tick" runat="server" data-style="btn-custom" AutoPostBack ="true" OnSelectedIndexChanged="Data_Formula">
                                                                 <asp:ListItem Value="">Pilih Pensiun</asp:ListItem>
                                                                 <asp:ListItem Value="1">Sendiri</asp:ListItem>
                                                                 <asp:ListItem Value="2">Janda</asp:ListItem>

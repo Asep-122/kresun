@@ -3673,6 +3673,8 @@ public partial class AR_Process_PermohonanPinjamanKreditMultigunaNew : System.We
                             txtusiaasuransi.Text = ge.ListDataset.Tables[0].Rows[0]["usiaasuransi"].ToString();
                             txtusiaanak1.Text = ge.ListDataset.Tables[0].Rows[0]["usiaanak1"].ToString();
                             txtusiaanak2.Text = ge.ListDataset.Tables[0].Rows[0]["usiaanak2"].ToString();
+                            txtusia1.Text = ge.ListDataset.Tables[0].Rows[0]["usiaanak1"].ToString();
+                            txtusia2.Text = ge.ListDataset.Tables[0].Rows[0]["usiaanak2"].ToString();
                             txtusia3.Text = ge.ListDataset.Tables[0].Rows[0]["usiaanak3"].ToString();
                             ddljeniskelaminanak1.SelectedValue = ge.ListDataset.Tables[0].Rows[0]["jeniskelaminanak1"].ToString();
                             ddljeniskelaminanak2.SelectedValue = ge.ListDataset.Tables[0].Rows[0]["jeniskelaminanak2"].ToString();
@@ -3687,6 +3689,9 @@ public partial class AR_Process_PermohonanPinjamanKreditMultigunaNew : System.We
                             txtratebungapinjaman.Text = ge.ListDataset.Tables[0].Rows[0]["RateBungaPinjaman"].ToString();
                             txtratebungaefektif.Text = ge.ListDataset.Tables[0].Rows[0]["ratebungapinjamanefektif"].ToString();
 
+                            txtnamaanak1.Text = ge.ListDataset.Tables[0].Rows[0]["namaanak1"].ToString();
+                            txtnamaanak2.Text = ge.ListDataset.Tables[0].Rows[0]["namaanak2"].ToString();
+                            txtnamaanak3.Text = ge.ListDataset.Tables[0].Rows[0]["namaanak3"].ToString();
                             //txtjangkatahun.Text = ge.ListDataset.Tables[0].Rows[0]["JthTempoThn"].ToString();
                             //txtjangkawaktumax = ge.ListDataset.Tables[0].Rows[0]["JthTempoBln"].ToString();
                             txtangsuran.Text = string.Format("{0:N0}", decimal.Parse(ge.ListDataset.Tables[0].Rows[0]["angsuranrp"].ToString()));//Convert.ToInt32((ge.ListDataset.Tables[0].Rows[0]["angsuranrp"].ToString()).ToString().Replace(".00", "").Replace(",0000", "").Replace(",00", "")));
