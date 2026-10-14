@@ -574,4 +574,12 @@ Parameter name: value</ErrorText>
     <FromUser>172ADMIN1</FromUser>
     <TglError>2026-10-14 15.31.12</TglError>
   </ErrorLog>
+  <ErrorLog>
+    <ID>76</ID>
+    <ErrorText>'ddlkodeasuransi' has a SelectedValue which is invalid because it does not exist in the list of items.
+Parameter name: value</ErrorText>
+    <FileError>ApprovePencairanNasabah.aspx</FileError>
+    <FromUser>PUSAT05</FromUser>
+    <TglError>2026-10-14 16.23.32</TglError>
+  </ErrorLog>
 </DocumentElement>

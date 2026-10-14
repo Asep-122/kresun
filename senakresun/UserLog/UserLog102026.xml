@@ -105,4 +105,25 @@
     <FromUser>323ADMIN1</FromUser>
     <TglError>2026-10-14 15.54.40</TglError>
   </UserLog>
+  <UserLog>
+    <ID>16</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>136ADMIN1</FromUser>
+    <TglError>2026-10-14 16.15.33</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>17</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>PUSAT05</FromUser>
+    <TglError>2026-10-14 16.16.00</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>18</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>PUSAT05</FromUser>
+    <TglError>2026-10-14 16.22.55</TglError>
+  </UserLog>
 </DocumentElement>
