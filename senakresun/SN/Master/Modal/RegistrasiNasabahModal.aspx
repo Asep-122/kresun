@@ -667,8 +667,10 @@
                                         <div class="form-group">
                                                <asp:Label ID="Label3" runat="server" class="col-form-label">Type Simpanan</asp:Label>
                                                         <asp:DropDownList ID="ddljenistrn" runat="server" CssClass="selectpicker show-tick" data-style="btn-success" >
-                                                        <asp:ListItem Value="A">Khusus</asp:ListItem>   
-                                                        <asp:ListItem Value="B">Umum</asp:ListItem>                                                                          
+                                                        <asp:ListItem Value="A">Khusus SPM</asp:ListItem>   
+                                                        <asp:ListItem Value="B">Umum SPM</asp:ListItem>     
+                                                        <asp:ListItem Value="C">Khusus SERAMBI</asp:ListItem>   
+                                                        <asp:ListItem Value="D">Umum SERAMBI</asp:ListItem>   
                                                         </asp:DropDownList>
                                                 </div>
                                         

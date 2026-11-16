@@ -185,7 +185,7 @@ public partial class Report_datamarketingfollowup : System.Web.UI.Page
         }
         catch (Exception ex)
         {
-            ScriptManager.RegisterStartupScript(this, this.GetType(), "Javascript", "javascript:SweetAlert('" + ex.Message.ToString() + "');", true);
+            ScriptManager.RegisterStartupScript(this, this.GetType(), "Javascript", "javascript:SweetAlert(`" + ex.Message.ToString() + "`);", true);
         }
 
     }
@@ -257,45 +257,46 @@ public partial class Report_datamarketingfollowup : System.Web.UI.Page
 
 
 
-                //btnproses.Visible = false;
-                Lbltaspen.Text = "DATA TASPEN / ASABRI";
+                // //btnproses.Visible = false;
+                // Lbltaspen.Text = "DATA TASPEN / ASABRI";
 
-                DefaultClass.Global.SqlHelper[] var = new DefaultClass.Global.SqlHelper[3];
-                var[0] = gb.CreateSPParameter("@STATE", ParameterDirection.Input, SqlDbType.VarChar, 50, "USERLOCK", typeof(string));
-                var[1] = gb.CreateSPParameter("@Kdpersh", ParameterDirection.Input, SqlDbType.VarChar, 30, SessKdpersh, typeof(string));
-                var[2] = gb.CreateSPParameter("@KodeUser", ParameterDirection.Input, SqlDbType.VarChar, 30, SessLoginID, typeof(string));
+                // DefaultClass.Global.SqlHelper[] var = new DefaultClass.Global.SqlHelper[3];
+                // var[0] = gb.CreateSPParameter("@STATE", ParameterDirection.Input, SqlDbType.VarChar, 50, "USERLOCK", typeof(string));
+                // var[1] = gb.CreateSPParameter("@Kdpersh", ParameterDirection.Input, SqlDbType.VarChar, 30, SessKdpersh, typeof(string));
+                // var[2] = gb.CreateSPParameter("@KodeUser", ParameterDirection.Input, SqlDbType.VarChar, 30, SessLoginID, typeof(string));
 
-                ge.ListDataset = gb.GetDataJustOutPut("BG_GetDATA_SALES", var, "constrmf");
+                // ge.ListDataset = gb.GetDataJustOutPut("BG_GetDATA_SALES", var, "constrmf");
 
-                bahanhariini = Convert.ToInt32(ge.ListDataset.Tables[0].Rows[0][0].ToString());
-                DefaultClass.Global.SqlHelper[] varx = new DefaultClass.Global.SqlHelper[3];
-                varx[0] = gb.CreateSPParameter("@STATE", ParameterDirection.Input, SqlDbType.VarChar, 50, "TOTALBAHAN", typeof(string));
-                varx[1] = gb.CreateSPParameter("@Kdpersh", ParameterDirection.Input, SqlDbType.VarChar, 30, SessKdpersh, typeof(string));
-                varx[2] = gb.CreateSPParameter("@KodeUser", ParameterDirection.Input, SqlDbType.VarChar, 30, SessLoginID, typeof(string));
+                // bahanhariini = Convert.ToInt32(ge.ListDataset.Tables[0].Rows[0][0].ToString());
+                // DefaultClass.Global.SqlHelper[] varx = new DefaultClass.Global.SqlHelper[3];
+                // varx[0] = gb.CreateSPParameter("@STATE", ParameterDirection.Input, SqlDbType.VarChar, 50, "TOTALBAHAN", typeof(string));
+                // varx[1] = gb.CreateSPParameter("@Kdpersh", ParameterDirection.Input, SqlDbType.VarChar, 30, SessKdpersh, typeof(string));
+                // varx[2] = gb.CreateSPParameter("@KodeUser", ParameterDirection.Input, SqlDbType.VarChar, 30, SessLoginID, typeof(string));
 
-                ge.ListDataset = gb.GetDataJustOutPut("BG_GetDATA_SALES", varx, "constrmf");
+                // ge.ListDataset = gb.GetDataJustOutPut("BG_GetDATA_SALES", varx, "constrmf");
 
-                //bahanhariini = Convert.ToInt32(ge.ListDataset.Tables[0].Rows[0][0].ToString());
+                // //bahanhariini = Convert.ToInt32(ge.ListDataset.Tables[0].Rows[0][0].ToString());
 
-                LblOutstanding.Text = (bahanhariini + Convert.ToInt32(ge.ListDataset.Tables[0].Rows[0][0].ToString())).ToString();
-                LblOutstanding.Text = String.Format("{0:#,###0}", Convert.ToInt32(LblOutstanding.Text));
-
-
+                // LblOutstanding.Text = (bahanhariini + Convert.ToInt32(ge.ListDataset.Tables[0].Rows[0][0].ToString())).ToString();
+                // LblOutstanding.Text = String.Format("{0:#,###0}", Convert.ToInt32(LblOutstanding.Text));
 
 
 
-                //query = " select count(username) as total from tbl_get_bahan ";
-                //query = query + " where username = '" + SessLoginID + "' and status = 0 ";
-
-                //DataTable dtwrh = GetData(query);
-                //LblOutstanding.Text = dtwrh.Rows[0][0].ToString().ToString();
-                //LblOutstanding.Text = String.Format("{0:#,###0}", Convert.ToInt32(LblOutstanding.Text));
 
 
-                //DataTable dtwrx = GetData(query);
-                LblBahan.Text = bahanhariini.ToString();
-                LblBahan.Text = String.Format("{0:#,###0}", Convert.ToInt32(LblBahan.Text));
+                // //query = " select count(username) as total from tbl_get_bahan ";
+                // //query = query + " where username = '" + SessLoginID + "' and status = 0 ";
 
+                // //DataTable dtwrh = GetData(query);
+                // //LblOutstanding.Text = dtwrh.Rows[0][0].ToString().ToString();
+                // //LblOutstanding.Text = String.Format("{0:#,###0}", Convert.ToInt32(LblOutstanding.Text));
+
+
+                // //DataTable dtwrx = GetData(query);
+                // LblBahan.Text = bahanhariini.ToString();
+                // LblBahan.Text = String.Format("{0:#,###0}", Convert.ToInt32(LblBahan.Text));
+				
+				
 
                 DefaultClass.Global.SqlHelper[] varx2 = new DefaultClass.Global.SqlHelper[3];
                 varx2[0] = gb.CreateSPParameter("@STATE", ParameterDirection.Input, SqlDbType.VarChar, 50, "MINIMALBAHAN", typeof(string));
@@ -308,15 +309,46 @@ public partial class Report_datamarketingfollowup : System.Web.UI.Page
                 Lblminimal.Text = ge.ListDataset.Tables[0].Rows[0][0].ToString();
                 Lblminimal.Text = String.Format("{0:#,###0}", Convert.ToInt32(Lblminimal.Text));
             }
-
+			
+			BahanHariIniDanOutStanding();
 
         }
         catch (System.Exception X)
         {
-            ScriptManager.RegisterStartupScript(this, this.GetType(), "Javascript", "javascript:SweetAlert('" + X.Message.ToString() + "');", true);
+            ScriptManager.RegisterStartupScript(this, this.GetType(), "Javascript", "javascript:SweetAlert(`" + X.Message.ToString() + "`);", true);
 
         }
     }
+	
+	private void BahanHariIniDanOutStanding()
+	{
+		Lbltaspen.Text = "DATA TASPEN / ASABRI";
+
+		int totalBahanHariIni = 0;
+		int totalBahan = 0;
+
+		DefaultClass.Global.SqlHelper[] param = new DefaultClass.Global.SqlHelper[3];
+		param[0] = gb.CreateSPParameter("@STATE", ParameterDirection.Input, SqlDbType.VarChar, 50, "USERLOCK", typeof(string));
+		param[1] = gb.CreateSPParameter("@Kdpersh", ParameterDirection.Input, SqlDbType.VarChar, 30, SessKdpersh, typeof(string));
+		param[2] = gb.CreateSPParameter("@KodeUser", ParameterDirection.Input, SqlDbType.VarChar, 30, SessLoginID, typeof(string));
+
+		ge.ListDataset = gb.GetDataJustOutPut("BG_GetDATA_SALES", param, "constrmf");
+
+		if (ge.ListDataset != null && ge.ListDataset.Tables.Count > 0 && ge.ListDataset.Tables[0].Rows.Count > 0)
+			totalBahanHariIni = Convert.ToInt32(ge.ListDataset.Tables[0].Rows[0][0]);
+
+		param[0] = gb.CreateSPParameter("@STATE", ParameterDirection.Input, SqlDbType.VarChar, 50, "TOTALBAHAN", typeof(string));
+		param[1] = gb.CreateSPParameter("@Kdpersh", ParameterDirection.Input, SqlDbType.VarChar, 30, SessKdpersh, typeof(string));
+		param[2] = gb.CreateSPParameter("@KodeUser", ParameterDirection.Input, SqlDbType.VarChar, 30, SessLoginID, typeof(string));
+
+		ge.ListDataset = gb.GetDataJustOutPut("BG_GetDATA_SALES", param, "constrmf");
+
+		if (ge.ListDataset != null && ge.ListDataset.Tables.Count > 0 && ge.ListDataset.Tables[0].Rows.Count > 0)
+			totalBahan = Convert.ToInt32(ge.ListDataset.Tables[0].Rows[0][0]);
+
+		LblBahan.Text = totalBahanHariIni.ToString("#,##0");
+		LblOutstanding.Text = (totalBahanHariIni + totalBahan).ToString("#,##0");
+	}
 
     protected void BindDdlKantorBayar()
     {
@@ -1321,7 +1353,7 @@ public partial class Report_datamarketingfollowup : System.Web.UI.Page
                 else
                 {
 
-                    ScriptManager.RegisterStartupScript(this, this.GetType(), "Javascript", "javascript:SweetAlert('" + ge.ListDataset.Tables[0].Rows[0][0].ToString() + "');", true);
+                    ScriptManager.RegisterStartupScript(this, this.GetType(), "Javascript", "javascript:SweetAlert(`" + ge.ListDataset.Tables[0].Rows[0][0].ToString() + "`);", true);
                     gb.SaveErroLog(ge.ListDataset.Tables[0].Rows[0][0].ToString(), Path.GetFileName(Request.Path), SessLoginID, Server.MapPath("~/ErrorLog/" + "ErrorLog" + DateTime.Now.ToString("MM") + DateTime.Now.ToString("yyyy") + ".xml"));
 
                 }
@@ -1405,7 +1437,7 @@ public partial class Report_datamarketingfollowup : System.Web.UI.Page
                 else
                 {
 
-                    ScriptManager.RegisterStartupScript(this, this.GetType(), "Javascript", "javascript:SweetAlert('" + ge.ListDataset.Tables[0].Rows[0][0].ToString() + "');", true);
+                    ScriptManager.RegisterStartupScript(this, this.GetType(), "Javascript", "javascript:SweetAlert(`" + ge.ListDataset.Tables[0].Rows[0][0].ToString() + "`);", true);
                     gb.SaveErroLog(ge.ListDataset.Tables[0].Rows[0][0].ToString(), Path.GetFileName(Request.Path), SessLoginID, Server.MapPath("~/ErrorLog/" + "ErrorLog" + DateTime.Now.ToString("MM") + DateTime.Now.ToString("yyyy") + ".xml"));
 
                 }
@@ -1422,7 +1454,7 @@ public partial class Report_datamarketingfollowup : System.Web.UI.Page
 
         catch (Exception X)
         {
-            ScriptManager.RegisterStartupScript(this, this.GetType(), "Javascript", "javascript:SweetAlert('" + X.Message.ToString() + "');", true);
+            ScriptManager.RegisterStartupScript(this, this.GetType(), "Javascript", "javascript:SweetAlert(`" + X.Message.ToString() + "`);", true);
             //gb.SaveErroLog(X.Message.ToString(), Path.GetFileName(Request.Path), SessLoginID, Server.MapPath("~/ErrorLog/" + "ErrorLog" + DateTime.Now.ToString("MM") + DateTime.Now.ToString("yyyy") + ".xml"));
         }
     }
@@ -1461,7 +1493,7 @@ public partial class Report_datamarketingfollowup : System.Web.UI.Page
                 else
                 {
 
-                    ScriptManager.RegisterStartupScript(this, this.GetType(), "Javascript", "javascript:SweetAlert('" + ge.ListDataset.Tables[0].Rows[0][0].ToString() + "');", true);
+                    ScriptManager.RegisterStartupScript(this, this.GetType(), "Javascript", "javascript:SweetAlert(`" + ge.ListDataset.Tables[0].Rows[0][0].ToString() + "`);", true);
                     gb.SaveErroLog(ge.ListDataset.Tables[0].Rows[0][0].ToString(), Path.GetFileName(Request.Path), SessLoginID, Server.MapPath("~/ErrorLog/" + "ErrorLog" + DateTime.Now.ToString("MM") + DateTime.Now.ToString("yyyy") + ".xml"));
 
                 }
@@ -1498,7 +1530,7 @@ public partial class Report_datamarketingfollowup : System.Web.UI.Page
                 else
                 {
 
-                    ScriptManager.RegisterStartupScript(this, this.GetType(), "Javascript", "javascript:SweetAlert('" + ge.ListDataset.Tables[0].Rows[0][0].ToString() + "');", true);
+                    ScriptManager.RegisterStartupScript(this, this.GetType(), "Javascript", "javascript:SweetAlert(`" + ge.ListDataset.Tables[0].Rows[0][0].ToString() + "`);", true);
                     gb.SaveErroLog(ge.ListDataset.Tables[0].Rows[0][0].ToString(), Path.GetFileName(Request.Path), SessLoginID, Server.MapPath("~/ErrorLog/" + "ErrorLog" + DateTime.Now.ToString("MM") + DateTime.Now.ToString("yyyy") + ".xml"));
 
                 }
@@ -1514,7 +1546,7 @@ public partial class Report_datamarketingfollowup : System.Web.UI.Page
 
         catch (Exception X)
         {
-            ScriptManager.RegisterStartupScript(this, this.GetType(), "Javascript", "javascript:SweetAlert('" + X.Message.ToString() + "');", true);
+            ScriptManager.RegisterStartupScript(this, this.GetType(), "Javascript", "javascript:SweetAlert(`" + X.Message.ToString() + "`);", true);
             //gb.SaveErroLog(X.Message.ToString(), Path.GetFileName(Request.Path), SessLoginID, Server.MapPath("~/ErrorLog/" + "ErrorLog" + DateTime.Now.ToString("MM") + DateTime.Now.ToString("yyyy") + ".xml"));
         }
     }

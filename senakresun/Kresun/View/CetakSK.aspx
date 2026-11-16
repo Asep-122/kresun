@@ -348,29 +348,29 @@
                                                         <asp:HiddenField ID="HDInstansi" runat="server" />	 
 
 
-                                                        <div class="form-group col-md-6">
+                                                       <!-- <div class="form-group col-md-6">
                                                             <div class="form-group">
-                                                                <asp:label ID="Label1" runat="server" class="col-form-label">Bendahara / Juru Bayar</asp:label>
+                                                                <asp:label ID="Label1" runat="server" class="col-form-label">Manager Cabang</asp:label>
 																<asp:TextBox CssClass="form-control" ID="txtbendahara"   runat="server" required="required"></asp:TextBox>
                                                             </div>
 															
 															<div class="form-group">
-                                                                <asp:label ID="Label2" runat="server" class="col-form-label">Kepala Kantor</asp:label>
+                                                                <asp:label ID="Label2" runat="server" class="col-form-label">Area Manager</asp:label>
 																<asp:TextBox ID="txtkabis" CssClass="form-control" required="required" runat="server" ></asp:TextBox>
                                                             </div> 
                                                             
                                                         </div>
                                                         <div class="form-group col-md-6">
                                                             <div class="form-group">
-                                                                <asp:label ID="Label3" runat="server" class="col-form-label">NIP Bendahara</asp:label>
+                                                                <asp:label ID="Label3" runat="server" class="col-form-label">NIP Manager Cabang</asp:label>
 																<asp:TextBox CssClass="form-control" ID="txtnipbendahara"   runat="server" required="required"></asp:TextBox>
                                                             </div>
 															
 															<div class="form-group">
-                                                                <asp:label ID="Label4" runat="server" class="col-form-label">NIP Kepala Kantor</asp:label>
+                                                                <asp:label ID="Label4" runat="server" class="col-form-label">NIP Area Manager</asp:label>
 																<asp:TextBox ID="txtnipkabis" CssClass="form-control" required="required" runat="server" ></asp:TextBox>
                                                             </div> 
-                                                        </div>
+                                                        </div> -->
                                                           
 
 

@@ -225,11 +225,11 @@ public partial class SD_Process_Modal_PermohonanModal : System.Web.UI.Page
                 ddlpenarikanbunga.SelectedValue = "1";
                 ddlbunga_SelectedIndexChanged(sender, e);
             }
-
-
-            
-            GRData.UseAccessibleHeader = true;
-            GRData.HeaderRow.TableSection = TableRowSection.TableHeader;
+			if (GRData.HeaderRow != null)
+			{
+				GRData.UseAccessibleHeader = true;
+				GRData.HeaderRow.TableSection = TableRowSection.TableHeader;
+			}
 
         }
         catch (System.Exception X)

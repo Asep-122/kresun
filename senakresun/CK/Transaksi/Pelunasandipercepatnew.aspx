@@ -803,6 +803,9 @@ function sweetAlertsave(btnSimpan,errMsg) {
                                                         <asp:ListItem Text="3 * Angsuran" Value="3" /> 
                                                         <asp:ListItem Text="4 * Angsuran" Value="4" /> 
                                                         <asp:ListItem Text="5 * Angsuran" Value="5" /> 
+                                                        <asp:ListItem Text="6 * Angsuran" Value="6" /> 
+                                                        <asp:ListItem Text="7 * Angsuran" Value="7" /> 
+                                                        <asp:ListItem Text="8 * Angsuran" Value="8" /> 
                                                     </asp:DropDownList> 
                                         <asp:TextBox ID="Txtangsuran" Visible="false" onkeyup="javascript:this.value=Comma(this.value);" Text="0" onblur="checkTextField1(this);" onkeypress="return isnumerickey(event);" type="text" required="required" placeholder="" class="form-control autonumber" runat="server" readonly="true"></asp:TextBox> 
                                         <asp:TextBox ID="txtbiayapinalty" onkeyup="javascript:this.value=Comma(this.value);" Text="0" onblur="checkTextField1(this);" onkeypress="return isnumerickey(event);" type="text" required="required" placeholder="" class="form-control autonumber" runat="server"  OnTextChanged ="ontextchanged_txtpenalty" AutoPostBack="true"></asp:TextBox>      

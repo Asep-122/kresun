@@ -762,7 +762,7 @@
                                                         </div>
                                                         <div class="form-group col-md-3">
                                                             <asp:Label ID="Label9" runat="server" class="col-form-label">Nomor Pensiun</asp:Label>
-                                                            <asp:TextBox ID="txtnopen" CssClass="form-control" MaxLength="15" onkeypress="return kepo2(event);" runat="server" AutoPostBack="true" OnTextChanged="txtnopen_TextChanged"></asp:TextBox>
+                                                            <asp:TextBox ID="txtnopen" CssClass="form-control" MaxLength="14" runat="server" AutoPostBack="true" OnTextChanged="txtnopen_TextChanged"></asp:TextBox>
                                                         </div>
                                                         <div class="form-group col-md-6">
                                                             <asp:Label ID="Label10" runat="server" class="col-form-label">Nama Pensiunan</asp:Label>
@@ -932,7 +932,7 @@
                                                             <p class="form-control">THT</p>                                                                    
                                                         </div>
                                                         <div class="col-md-6">
-                                                        <asp:TextBox ID="txtTHT" CssClass="form-control"  runat="server" text="0,00"  onkeyup="javascript:this.value=Comma(this.value);" onblur="checkTextField1(this);" onkeypress="return isnumerickey(event);" AutoPostBack ="true" OnTextChanged="Data_Formula" ></asp:TextBox> 
+                                                        <asp:TextBox ID="txtTHT" CssClass="form-control"  runat="server" text="0,00"  onkeyup="javascript:this.value=Comma(this.value);" onblur="checkTextField1(this);" onkeypress="return isnumerickey(event);" AutoPostBack ="true" OnTextChanged="Data_Formula" Enabled="false"></asp:TextBox> 
 
                                                         </div>
                                                     </div>
@@ -1137,7 +1137,7 @@
 
                                                     <div class="form-row">
                                                         <div class="col-md-4">
-                                                            <p class="form-control">Cicilan Asuransi Rp</p>
+                                                            <p class="form-control">Asuransi Rp</p>
                                                             <%--<asp:TextBox ID="TextBox1" CssClass="form-control" required="required" runat="server" MaxLength="20" Enabled ="false" Text="Gaji Pokok/Bln" OnTextChanged="TextBox6_TextChanged" ></asp:TextBox>--%>
                                                         </div>
                                                         <div class="col-md-4">

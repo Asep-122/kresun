@@ -145,6 +145,12 @@ public partial class Kresun_View_CetakClaimAsuransiDMD : System.Web.UI.Page
 
             ge.ListDataset = gb.GetDataJustOutPut("KP_VIEWCETAKAN", var3, "constrmf");
 
+            if (ge.ListDataset.Tables[0].Rows.Count == 0)
+            {
+                ScriptManager.RegisterStartupScript(this, this.GetType(), "Javascript", "javascript:SweetAlert('No. Nasabah Tidak Ditemukan atau Belum Dinyatakan Meninggal!');", true);
+                return;
+            }
+
             txtjangka.Text = ge.ListDataset.Tables[0].Rows[0]["jangka"].ToString();
             txtAo.Text = ge.ListDataset.Tables[0].Rows[0]["MO"].ToString();
             txtplafon.Text =string.Format("{0:N2}", decimal.Parse(ge.ListDataset.Tables[0].Rows[0]["plafon"].ToString()));

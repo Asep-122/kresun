@@ -5,7 +5,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head runat="server">
     <meta charset="utf-8" />
-    <title>Pencairan Kredit</title>
+    <title>Create Deviasi</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
     <meta content="A fully featured admin theme which can be used to build CRM, CMS, etc." name="description" />
     <meta content="Coderthemes" name="author" />
@@ -84,6 +84,20 @@
                 return true;
             }
         }
+
+        function CheckFilePdfDisposisi() {
+
+            var filePath = document.getElementById('<%= this.fileuploadpdf1.ClientID %>').value;
+
+            if (filePath.length < 1) {
+
+                alert("File Pdf Disposisi belum di pilih!");
+
+
+                return false;
+            }
+        }
+
         function checkTextField1(field) {
 
             var region = '<%=CultureName%>';
@@ -230,6 +244,14 @@
                         return false
                     });
             }
+        }
+
+        function SyncQuillContent() {
+            var content = quill.root.innerHTML;
+
+            document.getElementById('<%= hdnEditorContent.ClientID %>').value = content;
+
+            return true;
         }
 
         function AlertSuccess(h, t, p, i, fr) {
@@ -503,52 +525,62 @@
 
             $('form').parsley();
 
+
             $("#txtnonasabah").autocomplete({
-     
                 source: function (request, response) {
-                    $.ajax({
-                        type: "POST",
-                        contentType: "application/json; charset=utf-8",
-                        url: "CreateDeviasi.aspx/GetNoNasabah",
-                        data: "{'InputText':'" + document.getElementById('txtnonasabah').value + "','SessionBranchID':'" + '<%=SessBranchID%>' + "'}",
-                        dataType: "json",
-                        success: function (data) {
-                            obj = JSON.parse(stringToArray(data.d));                            
-                            var found = $.map(obj, function (item) {                               
-                                return { 
-                                    label: item[0],
-                                    HDNoNasabah: item[1],
-                                    HDNamaNasabah: item[2]
 
-                                }
-                            });
+                    // Ambil nilai dropdown terbaru
+                    var kodePurpose = $("#<%=ddlLinkPurpose.ClientID%>").val();
 
-                            $("[id$=HDNoNasabah]").val('');
-                            $("[id$=HDNamaNasabah]").val('');
+        console.log("Kode Purpose:", kodePurpose);
 
-                            response(found);
-                        },
+        $.ajax({
+            type: "POST",
+            contentType: "application/json; charset=utf-8",
+            url: "CreateDeviasi.aspx/GetNoNasabah",
+            data: JSON.stringify({
+                InputText: request.term,
+                SessionBranchID: '<%=SessBranchID%>',
+                kodelinkpurpose: kodePurpose
+            }),
+            dataType: "json",
+            success: function (data) {
 
-                        error: function (XMLHttpRequest, textStatus, errorThrown) {
-                            alert(textStatus);
-                        },
-                        failure: function (response) {
-                            alert(response.responseText);
-                        }
-                    });
-                },
-                select: function (e, i) {
-                    $("[id$=HDNoNasabah]").val(i.item.HDNoNasabah);
-                    $("[id$=txtNamaDebitur]").val(i.item.HDNamaNasabah);
-                },
-                minLength: 3
-            });
+                var obj = JSON.parse(stringToArray(data.d));
+
+                var found = $.map(obj, function (item) {
+                    return {
+                        label: item[0],
+                        HDNoNasabah: item[1],
+                        HDNamaNasabah: item[2]
+                    };
+                });
+
+                $("[id$=HDNoNasabah]").val('');
+                $("[id$=HDNamaDebiturVal]").val('');
+
+                response(found);
+            },
+            error: function (XMLHttpRequest, textStatus, errorThrown) {
+                alert(textStatus);
+            }
+        });
+    },
+
+            select: function (e, i) {
+                $("[id$=HDNoNasabah]").val(i.item.HDNoNasabah);
+                $("[id$=txtNamaDebitur]").val(i.item.HDNamaNasabah);
+                $("[id$=HDNamaDebiturVal]").val(i.item.HDNamaNasabah);
+            },
+
+            minLength: 3
+        });
+
 
 
             var Font = Quill.import('formats/font');
             Font.whitelist = ['sans-serif', 'serif', 'monospace', 'roboto', 'arial', 'times-new-roman', 'comic-sans'];
             Quill.register(Font, true);
-
 
             var quill = new Quill('#editor', {
                 theme: 'snow',
@@ -563,10 +595,16 @@
                         [{ 'indent': '-1' }, { 'indent': '+1' }],
                         [{ 'direction': 'rtl' }],
                         [{ 'align': [] }],
-                        ['link', 'image', 'video', 'formula'],
-                        ['clean']  // remove formatting
+                        ['link', 'video', 'formula'], // 'image' SUDAH DIHAPUS DARI SINI
+                        ['clean']
                     ]
                 }
+            });
+
+            // Menolak/memblokir gambar yang dimasukkan lewat Paste / Drag-and-Drop
+            quill.clipboard.addMatcher('IMG', function (node, delta) {
+                var Delta = Quill.import('delta');
+                return new Delta().insert('');
             });
 
 
@@ -576,6 +614,11 @@
             }
 
 
+            var savedContent = document.getElementById('<%= hdnEditorContent.ClientID %>').value;
+
+            if (savedContent != '') {
+                quill.root.innerHTML = savedContent;
+            }
 
 
            
@@ -628,7 +671,7 @@
     </style>
 </head>
 <body>
-    <form id="form1" runat="server">
+    <form id="form1" runat="server" enctype="multipart/form-data">
 
         <asp:ScriptManager ID="ScriptManager1" runat="server"></asp:ScriptManager>
         <script type="text/javascript">
@@ -850,10 +893,25 @@
                                 </div>
                             </div>
                             <div class="form-group row">
+                                <label for="ddlLinkPurpose" class="col-sm-4 col-form-label">Link Purpose</label>
+                                <div class="col-sm-8">
+                                    <asp:DropDownList    CssClass="form-control selectpicker" ID="ddlLinkPurpose"  data-style="btn-custom" runat="server" AutoPostBack="true" OnSelectedIndexChanged="ddlLinkPurpose_SelectedIndexChanged">
+                                    </asp:DropDownList>
+                                </div>
+                            </div>                            
+                            <div class="form-group row">
                                 <label for="ddlPurpose" class="col-sm-4 col-form-label">Purpose</label>
                                 <div class="col-sm-8">
-                                    <asp:DropDownList ID="ddlPurpose" runat="server" CssClass="form-control selectpicker" data-style="btn-custom" AutoPostBack="true">
-                                    </asp:DropDownList>
+                                <asp:ListBox
+                                    ID="ddlPurpose"
+                                    runat="server"
+                                    CssClass="form-control selectpicker"
+                                    data-style="btn-custom"
+                                    data-live-search="true"
+                                    data-actions-box="true"
+                                    SelectionMode="Multiple"
+                                    Rows="5">
+                                </asp:ListBox>
                                 </div>
                             </div>
 
@@ -881,13 +939,14 @@
                                     <div class="form-group row">
                                         <label for="txtnonasabah" class="col-sm-4 col-form-label">Entry Data Customer</label>
                                         <div class="col-sm-8">
-                                            <asp:TextBox ID="txtnonasabah" CssClass="form-control" runat="server" required="required"></asp:TextBox>
+                                            <asp:TextBox ID="txtnonasabah" CssClass="form-control" runat="server"></asp:TextBox>
                                         </div>
                                     </div>
                                      <div class="form-group row">
+                                         <asp:HiddenField ID="HDNamaDebiturVal" runat="server" />
                                         <label for="txtNamaDebitur" class="col-sm-4 col-form-label">Nama Debitur</label>
                                         <div class="col-sm-8">
-                                            <asp:TextBox ID="txtNamaDebitur" CssClass="form-control" Enabled="false" runat="server"></asp:TextBox>
+                                            <asp:TextBox ID="txtNamaDebitur" CssClass="form-control" ReadOnly="true" runat="server"></asp:TextBox>
                                         </div>
                                     </div>
 
@@ -896,6 +955,28 @@
                                         <div class="col-sm-8">
                                             <asp:TextBox ID="txtNoPen" CssClass="form-control" runat="server"></asp:TextBox>
                                         </div>
+                                    </div>
+                                    <div class="form-group row">
+                                            <asp:FileUpload ID="fileuploadpdf1" runat="server"/> 
+                                            <asp:Button
+                                                ID="btnPdf1"
+                                                Text="Upload"
+                                                runat="server"
+                                                CssClass="btn btn-outline-primary btn-sm"
+                                                OnClientClick="SyncQuillContent(); return CheckFilePdfDisposisi();"
+                                                OnClick="btnPdf1_Click"
+                                                CausesValidation="false" />    
+                                        <hr />
+                                            <asp:TextBox ID="txtPdf1" CssClass="form-control" enabled = "false"   runat="server" MaxLength="400" Visible="false">-</asp:TextBox>
+<%--                                            <asp:TextBox ID="txtfilename1"  CssClass="form-control" enabled = "false"   runat="server" MaxLength="400"></asp:TextBox>                                                                                                                             --%>
+                                        <asp:HyperLink
+                                                ID="txtfilename1"
+                                                runat="server"
+                                                CssClass="form-control"
+                                                Target="_blank"
+                                                >
+                                            </asp:HyperLink>
+
                                     </div>
                                 </div>
                             </div>
@@ -946,6 +1027,8 @@
             </ContentTemplate>
             <Triggers>
                 <asp:PostBackTrigger ControlID="GRData" />
+                <asp:PostBackTrigger ControlID="btnPdf1" />  
+                <asp:PostBackTrigger ControlID="txtNamaDebitur" />  
 
             </Triggers>
         </asp:UpdatePanel>

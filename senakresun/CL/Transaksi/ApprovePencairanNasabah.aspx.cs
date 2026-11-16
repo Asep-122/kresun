@@ -171,7 +171,7 @@ public partial class CL_Process_AppovePencairan : System.Web.UI.Page
             var88[4] = gb.CreateSPParameter("@no_nasabah", ParameterDirection.Input, SqlDbType.VarChar, 50, txtnoanggota.Text, typeof(string));
             var88[5] = gb.CreateSPParameter("@no_rekening", ParameterDirection.Input, SqlDbType.VarChar, 50, HDNoRekening.Value.ToString(), typeof(string));
             var88[6] = gb.CreateSPParameter("@STATE", ParameterDirection.Input, SqlDbType.VarChar, 50, "APPROVEPENCAIRANNASABAH", typeof(string));
-            var88[7] = gb.CreateSPParameter("@alasan_tolak", ParameterDirection.Input, SqlDbType.VarChar, 50, txtalasansetujutolak.Text, typeof(string));
+            var88[7] = gb.CreateSPParameter("@alasan_tolak", ParameterDirection.Input, SqlDbType.VarChar, -1, txtalasansetujutolak.Text, typeof(string));
             var88[8] = gb.CreateSPParameter("@ErrMsg", ParameterDirection.Output, SqlDbType.VarChar, 8000, ParameterDirection.Output, typeof(string));
             ge.ListDataset = gb.GetDataJustOutPut("KP_MASTER_PERMOHONAN_NEW", var88, "constrmf");
 
@@ -2748,6 +2748,7 @@ public partial class CL_Process_AppovePencairan : System.Web.UI.Page
                         ddlpropinsiktp.SelectedValue = ge.ListDataset.Tables[0].Rows[0]["provinsi_ktp"].ToString();
                         txtkecamatanktp.Text = ge.ListDataset.Tables[0].Rows[0]["kecamatan_ktp"].ToString();
                         txtkotaktp.Text = ge.ListDataset.Tables[0].Rows[0]["kabupaten"].ToString();
+                        txtkabupatenktp.Text = ge.ListDataset.Tables[0].Rows[0]["kabupaten"].ToString();
                         txttempatlahirktp.Text = ge.ListDataset.Tables[0].Rows[0]["tempat_lahir"].ToString();
                         txttgllahirktp.Text = string.Format("{0:dd/MM/yyyy}", DateTime.Parse(ge.ListDataset.Tables[0].Rows[0]["tanggal_lahir"].ToString())); //ge.ListDataset.Tables[0].Rows[0]["tanggal_lahir"].ToString();
                         txtnoidentitasktp.Text = ge.ListDataset.Tables[0].Rows[0]["no_identitas"].ToString();
@@ -2760,6 +2761,7 @@ public partial class CL_Process_AppovePencairan : System.Web.UI.Page
                         txtjenisusahaKtp.Text = ge.ListDataset.Tables[0].Rows[0]["jenisusaha"].ToString();
 
                         txtusiajthtempo.Text = ge.ListDataset.Tables[0].Rows[0]["usiajatuhtempo"].ToString();
+                        txttglterbitidentitasktp.Text = string.Format("{0:dd-MMMM-yyy}", DateTime.Parse((ge.ListDataset.Tables[0].Rows[0]["tanggal_terbit_identitas"].ToString())));
 
 
                         //ddlPekerjaan.SelectedValue = ge.ListDataset.Tables[0].Rows[0]["pekerjaan_penjamin"].ToString();
@@ -3123,6 +3125,7 @@ public partial class CL_Process_AppovePencairan : System.Web.UI.Page
                         txtrateasuransipanggil.Enabled = false;
                         txtpremiasuransi.Enabled = false;
                         txtselisihasuransi.Enabled = false;
+                        txtgraceperiode.Text = string.Format("{0:N2}", decimal.Parse(ge.ListDataset.Tables[0].Rows[0]["graceperiode"].ToString()));//Convert.ToInt32((ge.ListDataset.Tables[0].Rows[0]["permohonan_pelunasan"].ToString()).ToString().Replace(".00", "").Replace(",0000", "").Replace(",00", "")));
 
                         DdlAngsurandimuka();
                         ddlmaterai.SelectedValue = kodematerai;
@@ -3131,7 +3134,7 @@ public partial class CL_Process_AppovePencairan : System.Web.UI.Page
                                           .Replace(".", ",");
 
                         ddlprovisi.SelectedValue = provisi;
-                        ddlangsurandimuka.SelectedValue = txtangsurandimukakali.Text;
+                        ddlangsurandimuka.SelectedValue = ge.ListDataset.Tables[0].Rows[0]["angsuranmukaangsuran"].ToString();
                         ddlangsurandimukablokir.SelectedValue = txtangsuranblokirkali.Text;
                         txtmateraipcs.Text = kodematerai;
 
@@ -3365,7 +3368,7 @@ public partial class CL_Process_AppovePencairan : System.Web.UI.Page
                     ddlmaterai.SelectedValue = "2";
                     ddlmaterai_SelectedIndexChanged(sender, e);
                     DdlAngsurandimuka();
-                    ddlangsurandimuka.SelectedValue = txtangsurandimukakali.Text;
+                    ddlangsurandimuka.SelectedValue = ge.ListDataset.Tables[0].Rows[0]["angsuranmukaangsuran"].ToString();
                     ddlangsurandimukablokir.SelectedValue = txtangsuranblokirkali.Text;
                     //PersenAngsuran();
                     //PersenSisaGaji();
@@ -3623,7 +3626,7 @@ public partial class CL_Process_AppovePencairan : System.Web.UI.Page
             decimal hitung = 10000;
             decimal x = 0;
             ddlmaterai.Items.Clear();
-            for (int i = 1; i <= 5; i++)
+            for (int i = 1; i <= 20; i++)
             {
                 x = i * hitung;
                 ddlmaterai.Items.Add(new ListItem(x.ToString(), i.ToString()));
@@ -3650,7 +3653,7 @@ public partial class CL_Process_AppovePencairan : System.Web.UI.Page
 
 
             ddlangsurandimuka.Items.Clear();
-            for (int i = 1; i <= 30; i++)
+            for (int i = 1; i <= 300; i++)
             {
                 ddlangsurandimuka.Items.Add(new ListItem(i.ToString(), i.ToString()));
 
@@ -3658,7 +3661,7 @@ public partial class CL_Process_AppovePencairan : System.Web.UI.Page
             ddlangsurandimuka.Items.Insert(0, new ListItem("Pilih Angsuran Dimuka Angsuran", "0"));
 
             ddlangsurandimukablokir.Items.Clear();
-            for (int i = 1; i <= 30; i++)
+            for (int i = 1; i <= 300; i++)
             {
                 ddlangsurandimukablokir.Items.Add(new ListItem(i.ToString(), i.ToString()));
 
@@ -3666,7 +3669,7 @@ public partial class CL_Process_AppovePencairan : System.Web.UI.Page
             ddlangsurandimukablokir.Items.Insert(0, new ListItem("Pilih Angsuran Blokir", "0"));
 
             ddlangsurandimukaasuransi.Items.Clear();
-            for (int i = 1; i <= 30; i++)
+            for (int i = 1; i <= 300; i++)
             {
                 ddlangsurandimukaasuransi.Items.Add(new ListItem(i.ToString(), i.ToString()));
 

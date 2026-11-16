@@ -72,7 +72,8 @@ public partial class MI_Master_Approval_Dokumen_Kunjungan : System.Web.UI.Page
             };
 
             ge.ListDataset = gb.GetDataJustOutPut("SI_SP_APPROVAL_KUNJUNGAN_AO", paramList.ToArray(), "constrmf");
-            ge.ListDataset.Tables[0].DefaultView.Sort = "TglSimulasi ASC";
+            // ge.ListDataset.Tables[0].DefaultView.Sort = "TglSimulasi ASC";
+            ge.ListDataset.Tables[0].DefaultView.Sort = "NoSimulasi DESC";
 
             GRData.DataSource = ge.ListDataset.Tables[0];
             GRData.DataBind();

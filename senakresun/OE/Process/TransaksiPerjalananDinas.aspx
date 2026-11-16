@@ -584,7 +584,7 @@
 
                                                 <div class="form-group">
                                                     <label for="inputpid" class="col-3 col-form-label">Catatan</label>
-                                                    <asp:TextBox CssClass="form-control" ID="txtNote" MaxLength="50" runat="server" TextMode="MultiLine"></asp:TextBox>
+                                                    <asp:TextBox CssClass="form-control" ID="txtNote" MaxLength="50" runat="server" TextMode="MultiLine" required="required"></asp:TextBox>
                                                 </div>
 
                                                 <div class="form-group">

@@ -787,7 +787,7 @@ public partial class CL_Process_MasukTrnTranfer : System.Web.UI.Page
                     ScriptManager.RegisterStartupScript(this, this.GetType(), "Javascript", "javascript:SweetAlert('Jumlah Transaksi Masih Kosong');", true);
                     btnSimpan.Enabled = true;
                 }
-                else if (ddlKdBank.SelectedValue == "") 
+                else if (ddlKdBank.SelectedValue == "")
                 {
                     ScriptManager.RegisterStartupScript(this, this.GetType(), "Javascript", "javascript:SweetAlert('Kode Bank Sumber Masih Kosong');", true);
                     btnSimpan.Enabled = true;

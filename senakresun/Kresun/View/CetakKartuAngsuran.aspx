@@ -423,9 +423,15 @@
 
 
                             </div>
-                            <div class="float-right mb-2 ">
+                             <div class="float-right mb-0">
 
-                                <asp:Button ID="btnNext" align="right" CssClass="btn btn-success waves-light text-white" runat="server" Text="Print" OnClick="btnprint_Click" Width="65px" />
+                                <asp:Button ID="Btnnext1" align="right" CssClass="btn btn-success waves-light text-white" runat="server" Text="Print Nasabah" OnClick="btnprint1_Click" />
+
+
+                            </div>
+                            <div class="float-right mb-0">
+
+                                <asp:Button ID="btnNext" align="right" CssClass="btn btn-success waves-light text-white" runat="server" Text="Print Nasabah Margin" OnClick="btnprint_Click" />
 
 
                             </div>
@@ -440,6 +446,7 @@
             </ContentTemplate>
             <Triggers>
                 <asp:PostBackTrigger ControlID="btnSearch" />
+                  <asp:PostBackTrigger ControlID="Btnnext1" />
             </Triggers>
         </asp:UpdatePanel>
     </form>

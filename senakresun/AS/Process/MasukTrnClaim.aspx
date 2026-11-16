@@ -300,7 +300,7 @@ function sweetAlertsave(btnSimpan,errMsg) {
 
         function InIEvent() {
             $("div").remove(".tooltip");
-            $.getScript("../assets/js/jquery.core.js");
+            $.getScript("/assets/js/jquery.core.js");
 
             $('#LnkAdd').tooltipster({
                 animation: 'grow'
@@ -855,7 +855,7 @@ function sweetAlertsave(btnSimpan,errMsg) {
                                 </div>
                                        <div class="form-group">
                                         <label for="inputCity" class="col-form-label">Nilai Claim</label>
-                                        <asp:TextBox ID="TxtnilaiClaim" onkeyup="javascript:this.value=Comma(this.value);" Text="0" onblur="checkTextField1(this);" onkeypress="return isnumerickey(event);"  required="required" placeholder="" class="form-control autonumber" runat="server" readonly="true"></asp:TextBox>      
+                                        <asp:TextBox ID="TxtnilaiClaim" onkeyup="javascript:this.value=Comma(this.value);" onblur="checkTextField1(this);" onkeypress="return isnumerickey(event);"  required="required" placeholder="" class="form-control autonumber" runat="server" readonly="true"></asp:TextBox>      
                                     </div>
                                      <div class="form-group">
                                     <label for="inputpid" class="col-3 col-form-label">Keterangan</label>

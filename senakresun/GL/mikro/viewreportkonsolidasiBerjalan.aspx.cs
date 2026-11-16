@@ -704,6 +704,14 @@ public partial class Report_viewreportkonsolidasiBerjalan: System.Web.UI.Page
                                                 {
                                                     worksheet.Cell(b, huruf).FormulaA1 = "=SUM(" + huruf + "67:" + huruf + "72)";
                                                 }
+                                                else if (b == 84)
+                                                {
+                                                    //=B265*(B13+B14)/((B13+B14)+B16)
+                                                    worksheet.Cell(b, huruf).FormulaA1 = "=" + huruf + "164";
+                                                    //worksheet.Cell(b, "B").FormulaA1 = "=B193*(B13+B14)/((B13+B14)+B16)";
+
+
+                                                }
                                                 else if (b == 86)
                                                 {
                                                     worksheet.Cell(b, huruf).FormulaA1 = "=SUM(" + huruf + "76:" + huruf + "85)";
@@ -1058,7 +1066,7 @@ public partial class Report_viewreportkonsolidasiBerjalan: System.Web.UI.Page
                                         else if (b == 84)
                                         {
                                             //=B265*(B13+B14)/((B13+B14)+B16)
-                                            worksheet.Cell(b, "B").FormulaA1 = "=B164";
+                                            worksheet.Cell(b, huruf).FormulaA1 = "=" + huruf + "164";
                                             //worksheet.Cell(b, "B").FormulaA1 = "=B193*(B13+B14)/((B13+B14)+B16)";
 
 

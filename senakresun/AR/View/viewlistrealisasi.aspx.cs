@@ -73,6 +73,7 @@ public partial class Report_viewlistrealisasi : System.Web.UI.Page
                 ddlcabang.DataValueField = "value";
                 ddlcabang.DataBind();
                 ddlcabang.SelectedValue = SessBranchID;
+                ddlcabang.Enabled = true;
 
                 // COMBO MASTER MO
                 DefaultClass.Global.SqlHelper[] var1 = new DefaultClass.Global.SqlHelper[3];
@@ -86,7 +87,7 @@ public partial class Report_viewlistrealisasi : System.Web.UI.Page
                 ddlmarketing.DataTextField = "namaAO";
                 ddlmarketing.DataValueField = "NIK";
                 ddlmarketing.DataBind();
-
+                ddlmarketing.Items.Insert(0, new ListItem("All Marketing", "ALL"));
                 txtTglL.Text = DateTime.Now.ToString("dd-MM-yyyy");
                 txtTglLto.Text = DateTime.Now.ToString("dd-MM-yyyy");
             }

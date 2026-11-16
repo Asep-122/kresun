@@ -93,7 +93,7 @@ public partial class AR_Process_ReportValidasi : System.Web.UI.Page
         DefaultClass.Global.SqlHelper[] x = new DefaultClass.Global.SqlHelper[6];
         x[0] = gb.CreateSPParameter("@KodeCabang", ParameterDirection.Input, SqlDbType.VarChar, 50, SessBranchID, typeof(string));
         x[1] = gb.CreateSPParameter("@kdpersh", ParameterDirection.Input, SqlDbType.VarChar, 50, SessKdpersh, typeof(string));
-        x[2] = gb.CreateSPParameter("@STATE", ParameterDirection.Input, SqlDbType.VarChar, 50, "VIEWVERIFIKASI", typeof(string));
+        x[2] = gb.CreateSPParameter("@STATE", ParameterDirection.Input, SqlDbType.VarChar, 50, "VIEWVERIFIKASIVALIDASI", typeof(string));
         x[3] = gb.CreateSPParameter("@ErrMsg", ParameterDirection.Output, SqlDbType.VarChar, 8000, ParameterDirection.Output, typeof(string));
         x[4] = gb.CreateSPParameter("@inisial", ParameterDirection.Input, SqlDbType.VarChar, 4, '6', typeof(string));
         x[5] = gb.CreateSPParameter("@tolak", ParameterDirection.Input, SqlDbType.Int, 0, 0, typeof(int));
@@ -116,7 +116,7 @@ public partial class AR_Process_ReportValidasi : System.Web.UI.Page
     protected void GRData_RowCommand(object sender, GridViewCommandEventArgs e)
     {
         ReportDocument rprt = new ReportDocument();
-        switch (e.CommandName)  
+        switch (e.CommandName)
         {
             case "SET":
 

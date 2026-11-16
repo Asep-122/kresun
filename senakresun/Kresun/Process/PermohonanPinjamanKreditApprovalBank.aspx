@@ -2560,7 +2560,7 @@
                                                         <div class="form-group col-md-6">
 
                                                           <div class="form-group">
-                                                                <asp:label ID="Label7" runat="server" class="col-form-label">Foto 1</asp:label>
+                                                                <asp:label ID="Label7" runat="server" class="col-form-label">Foto KTP</asp:label>
                                                                  
                                                             </div> 
                                                             <div>
@@ -2581,7 +2581,7 @@
                                                               
                                                          
                                                             <div class="form-group">
-                                                                <asp:label ID="Label33" runat="server" class="col-form-label">Foto 2</asp:label>
+                                                                <asp:label ID="Label33" runat="server" class="col-form-label">Foto KK</asp:label>
                                                                 
                                                             </div> 
                                                             <div>
@@ -2600,7 +2600,7 @@
                                                             </div>
 
                                                                <div class="form-group">
-                                                                <asp:label ID="Label73" runat="server" class="col-form-label">Foto 3</asp:label>
+                                                                <asp:label ID="Label73" runat="server" class="col-form-label">Foto Berdiri Sehat</asp:label>
                                                                 
                                                             </div> 
                                                             <div>
@@ -2628,7 +2628,7 @@
                                                          <div class="form-group col-md-6">
         
                                                             <div class="form-group">
-                                                                <asp:label ID="Label74" runat="server" class="col-form-label">Foto 4</asp:label>
+                                                                <asp:label ID="Label74" runat="server" class="col-form-label">Foto Pegang KTP</asp:label>
                                                                 
                                                             </div> 
                                                             <div>
@@ -2648,7 +2648,7 @@
 
                                                            
                                                             <div class="form-group">
-                                                                <asp:label ID="Label75" runat="server" class="col-form-label">Foto 5</asp:label>
+                                                                <asp:label ID="Label75" runat="server" class="col-form-label">Foto Survei</asp:label>
                                                                 
                                                             </div> 
                                                             <div>

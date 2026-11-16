@@ -384,7 +384,7 @@
                                                         <asp:HiddenField ID="HDNasabah" runat="server" />	 
                                                         <div class="form-group col-md-6">
                                                             <div class="form-group">
-                                                                <asp:label ID="Label1" runat="server" class="col-form-label">Nama Pejabat I</asp:label>
+                                                                <asp:label ID="Label1" runat="server" class="col-form-label">Nama Manager Cabang</asp:label>
 																<asp:TextBox CssClass="form-control" ID="txtpejabat1"   runat="server" required="required"></asp:TextBox>
                                                             </div>
 															
@@ -396,12 +396,12 @@
                                                         </div>
                                                         <div class="form-group col-md-6">
                                                             <div class="form-group">
-                                                                <asp:label ID="Label3" runat="server" class="col-form-label">Nama Pejabat II</asp:label>
+                                                                <asp:label ID="Label3" runat="server" class="col-form-label">Nama Area Manager</asp:label>
 																<asp:TextBox CssClass="form-control" ID="txtpejabat2"   runat="server" required="required"></asp:TextBox>
                                                             </div>
 															
 															<div class="form-group">
-                                                                <asp:label ID="Label4" runat="server" class="col-form-label">NIP Kepala Kantor</asp:label>
+                                                                <asp:label ID="Label4" runat="server" class="col-form-label">NIP Area Manager</asp:label>
 																<asp:TextBox ID="txtjabatan2" CssClass="form-control" required="required" runat="server" ></asp:TextBox>
                                                             </div> 
                                                         </div>

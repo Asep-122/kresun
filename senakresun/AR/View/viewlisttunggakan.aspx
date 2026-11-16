@@ -320,7 +320,7 @@
                                                             <asp:DropDownList ID="ddlreport" runat="server" CssClass="form-control" data-style="btn-custom" AutoPostBack="true" OnSelectedIndexChanged="ddlmarketing_SelectedIndexChanged">
                                                                 <asp:ListItem Value="1">List Tunggakan</asp:ListItem>
                                                                 <asp:ListItem Value="2">Rekap Tunggakan</asp:ListItem>
-                                                                <asp:ListItem Value="3">AO Gabungan</asp:ListItem>
+                                                                <%--<asp:ListItem Value="3">AO Gabungan</asp:ListItem>--%>
                                                             </asp:DropDownList>
                                                         </div>
                                                     </div>
@@ -339,7 +339,7 @@
                                                             </asp:DropDownList>
                                                         </div>
                                                     </div>
-                                                   <div class="form-group row">
+                                                   <div class="form-group row" runat="server" visible="false">
                                                         <label for="inputpid" class="col-3 col-form-label">Tampilkan</label>
                                                         <div class="col-9">
                                                             <asp:DropDownList ID="ddltampilkan" runat="server" CssClass="form-control" data-style="btn-custom" AutoPostBack="true" OnSelectedIndexChanged="ddlmarketing_SelectedIndexChanged">
@@ -529,7 +529,7 @@
                                                                 <HeaderStyle Height="30px" CssClass="align-center"></HeaderStyle>
                                                                 <ItemStyle HorizontalAlign="Left"></ItemStyle>
                                                             </asp:TemplateField>
-                                                              <asp:TemplateField HeaderText="No Rekening CBS">
+                                                              <asp:TemplateField HeaderText="No Rekening CBS" Visible="false">
                                                                 <ItemTemplate>
                                                                     <asp:Label ID="lblao1x" runat="server" Text='<%#DataBinder.Eval(Container.DataItem, "no_rekening_cbs")%>'></asp:Label>
                                                                 </ItemTemplate>
@@ -550,21 +550,21 @@
                                                                 <HeaderStyle Height="30px" CssClass="align-center"></HeaderStyle>
                                                                 <ItemStyle HorizontalAlign="Left"></ItemStyle>
                                                             </asp:TemplateField>
-                                                              <asp:TemplateField HeaderText="Jenis">
+                                                              <asp:TemplateField HeaderText="Jenis" Visible="false">
                                                                 <ItemTemplate>
                                                                     <asp:Label ID="lbljenis" runat="server" Text='<%#DataBinder.Eval(Container.DataItem, "panjang")%>'></asp:Label>
                                                                 </ItemTemplate>
                                                                 <HeaderStyle Height="30px" CssClass="align-center"></HeaderStyle>
                                                                 <ItemStyle HorizontalAlign="Center"></ItemStyle>
                                                             </asp:TemplateField>
-                                                               <asp:TemplateField HeaderText="Catatan">
+                                                               <asp:TemplateField HeaderText="Catatan" Visible="false">
                                                                 <ItemTemplate>
                                                                     <asp:Label ID="lblCatatan" runat="server" Text='<%#DataBinder.Eval(Container.DataItem, "Catatan")%>'></asp:Label>
                                                                 </ItemTemplate>
                                                                 <HeaderStyle Height="30px" CssClass="align-center"></HeaderStyle>
                                                                 <ItemStyle HorizontalAlign="Center"></ItemStyle>
                                                             </asp:TemplateField>
-                                                            <asp:TemplateField HeaderText="Hari">
+                                                            <asp:TemplateField HeaderText="Hari" Visible="false">
                                                                 <ItemTemplate>
                                                                     <asp:Label ID="lblhari" runat="server" Text='<%#DataBinder.Eval(Container.DataItem, "hari_tagih")%>'></asp:Label>
                                                                 </ItemTemplate>
@@ -640,7 +640,7 @@
                                                                 <HeaderStyle Height="30px" CssClass="align-center"></HeaderStyle>
                                                                 <ItemStyle HorizontalAlign="Right"></ItemStyle>
                                                             </asp:TemplateField>
-                                                            <asp:TemplateField HeaderText="Rasio">
+                                                            <asp:TemplateField HeaderText="Rasio" Visible="false">
                                                                 <ItemTemplate>
                                                                     <asp:Label ID="lblrasio1" CssClass="" runat="server" Text='<%#Eval("rasio","{0:N2}")%>'></asp:Label>
                                                                 </ItemTemplate>
@@ -651,7 +651,7 @@
                                                                 <HeaderStyle Height="30px" CssClass="align-center"></HeaderStyle>
                                                                 <ItemStyle HorizontalAlign="Right"></ItemStyle>
                                                             </asp:TemplateField>
-                                                            <asp:TemplateField HeaderText="Cadangan">
+                                                            <asp:TemplateField HeaderText="Cadangan" Visible="false">
                                                                 <ItemTemplate>
                                                                     <asp:Label ID="lblcadangan1" CssClass="" runat="server" Text='<%#Eval("by_cadangan","{0:N0}")%>'></asp:Label>
                                                                 </ItemTemplate>
@@ -669,28 +669,28 @@
                                                                 <HeaderStyle Height="30px" CssClass="align-center"></HeaderStyle>
                                                                 <ItemStyle HorizontalAlign="Right"></ItemStyle>
                                                             </asp:TemplateField>
-                                                            <asp:TemplateField HeaderText="Tgl Tagih Pertama">
+                                                            <asp:TemplateField HeaderText="Tgl Tagih Pertama" Visible="false">
                                                                 <ItemTemplate>
                                                                     <asp:Label ID="lbltgltgh" CssClass="" runat="server" Text='<%#Eval("tgltagihawal","{0:dd-MM-yyyy}")%>'></asp:Label>
                                                                 </ItemTemplate>
                                                                 <HeaderStyle Height="30px" CssClass="align-center"></HeaderStyle>
                                                                 <ItemStyle HorizontalAlign="Right"></ItemStyle>
                                                             </asp:TemplateField>
-                                                            <asp:TemplateField HeaderText="Tgl JTH Akhir">
+                                                            <asp:TemplateField HeaderText="Tgl JTH Akhir" Visible="false">
                                                                 <ItemTemplate>
                                                                     <asp:Label ID="lbltgljth" CssClass="" runat="server" Text='<%#Eval("tgl_due","{0:dd-MM-yyyy}")%>'></asp:Label>
                                                                 </ItemTemplate>
                                                                 <HeaderStyle Height="30px" CssClass="align-center"></HeaderStyle>
                                                                 <ItemStyle HorizontalAlign="Right"></ItemStyle>
                                                             </asp:TemplateField>
-                                                            <asp:TemplateField HeaderText="TglTagih BlmLunas">
+                                                            <asp:TemplateField HeaderText="TglTagih BlmLunas" Visible="false">
                                                                 <ItemTemplate>
                                                                     <asp:Label ID="lbltgljthx1" CssClass="" runat="server" Text='<%#Eval("tgltagihawaltgh","{0:dd-MM-yyyy}")%>'></asp:Label>
                                                                 </ItemTemplate>
                                                                 <HeaderStyle Height="30px" CssClass="align-center"></HeaderStyle>
                                                                 <ItemStyle HorizontalAlign="Right"></ItemStyle>
                                                             </asp:TemplateField>
-                                                             <asp:TemplateField HeaderText="TglJth(TP) BlmLunas">
+                                                             <asp:TemplateField HeaderText="TglJth(TP) BlmLunas" Visible="false">
                                                                 <ItemTemplate>
                                                                     <asp:Label ID="lbltgljthx2" CssClass="" runat="server" Text='<%#Eval("tgljthtempotgh","{0:dd-MM-yyyy}")%>'></asp:Label>
                                                                 </ItemTemplate>

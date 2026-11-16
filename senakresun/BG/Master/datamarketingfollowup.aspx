@@ -147,6 +147,23 @@
 
     <script type="text/javascript" src="http://maps.googleapis.com/maps/api/js?sensor=false"></script>
 
+    <script type="text/javascript" >
+function openPdfModal() {
+    if (typeof Page_ClientValidate === 'function' && !Page_ClientValidate()) return false;
+    var form = document.forms[0];
+    form.target = 'pdfFrame';
+    document.getElementById('pdfModal').style.display = 'block';
+    setTimeout(function() { form.target = ''; }, 500);
+    return true;
+}
+
+
+function closePdfModal() {
+    document.getElementById('pdfModal').style.display = 'none';
+            document.getElementById('pdfFrame').src = 'about:blank';
+        }
+    </script>
+
 
     <script type="text/javascript"> 
 
@@ -154,8 +171,7 @@
         window.onpopstate = function () {
             history.go(-1);
         };
-
-        function getLocation() {
+                function getLocation() {
             if (navigator.geolocation) {
                 navigator.geolocation.getCurrentPosition(
                     showPosition,
@@ -212,7 +228,6 @@
                 map: map
             });
         }
-
         function initialize() {
             var lat = document.getElementById('TextBox1').value;
             var lon = document.getElementById('TextBox2').value;
@@ -2199,7 +2214,16 @@ updateProgress.style.display = "block";
 
                                                     <div class="form-group mb-0 justify-content-end row">
                                                         <div class="col-9">
-                                                            <asp:Button ID="btnCetakSuratPenawaran" CssClass="btn btn-outline-primary" runat="server" Text="Save" OnClick="btnCetakSuratPenawaran_Click" />
+                                                            <%--<asp:Button ID="btnCetakSuratPenawaran"  CssClass="btn btn-outline-primary" runat="server" Text="Save" OnClick="btnCetakSuratPenawaran_Click" OnClientClick="return openPdfModal();" />--%>
+															<%--<asp:LinkButton
+																ID="btnCetakSuratPenawaran"
+																CssClass="btn btn-outline-primary"
+																runat="server"
+																OnClick="btnCetakSuratPenawaran_Click"
+																OnClientClick="if (window.parent) { window.parent.framePreviousUrl = window.location.href; }">
+																Cetak Penawaran
+															</asp:LinkButton>--%>
+                                                            <asp:LinkButton ID="btnCetakSuratPenawaran" CssClass="btn btn-outline-primary" runat="server" OnClick="btnCetakSuratPenawaran_Click" OnClientClick="if (window.parent) { window.parent.framePreviousUrl = window.location.href; } return openPdfModal();"> Cetak Penawaran </asp:LinkButton>
                                                             <asp:LinkButton ID="btnKembaliPenawaran" CssClass="btn btn-outline-primary" runat="server" Text="Kembali" OnClick="btnKembaliPenawaran_Click" />
                                                         </div>
                                                     </div>
@@ -2238,6 +2262,14 @@ updateProgress.style.display = "block";
 </div>
 </ProgressTemplate>
 </asp:UpdateProgress>--%>
+        <div id="pdfModal" style="display:none; position:fixed; z-index:10000; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.6);">
+    <div style="position:absolute; top:2%; left:3%; width:94%; height:96%; background:#fff;">
+        <div style="height:40px; padding:6px 10px; text-align:right; background:#f1f1f1;">
+            <button type="button" class="btn btn-sm btn-outline-primary" onclick="closePdfModal();">Tutup</button>
+        </div>
+        <iframe name="pdfFrame" id="pdfFrame" style="width:100%; height:calc(100% - 40px); border:0;"></iframe>
+    </div>
+</div>
     </form>
 </body>
 
@@ -2348,6 +2380,9 @@ updateProgress.style.display = "block";
     </script>--%>
 
     <%--versi ini bekerja dengan baik dengan tambahan tunning dan block double click--%>
+
+
+    
     <script type="text/javascript">
         (function () {
 

@@ -1249,6 +1249,7 @@ public partial class CL_Transaksi_TakeOver : System.Web.UI.Page
 
 
         OntextChanged_JlhTerima(sender,e);
+
     }
 
 
@@ -1301,6 +1302,9 @@ public partial class CL_Transaksi_TakeOver : System.Web.UI.Page
             HDSelisihMinus.Value = "0";
             HDSelisihPlus.Value = selisih.ToString();
         }
+		
+		GRTP.UseAccessibleHeader = true;
+        GRTP.HeaderRow.TableSection = TableRowSection.TableHeader;
     }
 
 

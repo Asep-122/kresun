@@ -4,35 +4,2023 @@
     <ID>1</ID>
     <ErrorText>Login Masuk </ErrorText>
     <FileError>Login.aspx</FileError>
-    <FromUser>APPROVAL01</FromUser>
-    <TglError>2026-08-03 09.29.29</TglError>
+    <FromUser>AREAJABAR</FromUser>
+    <TglError>2026-08-01 00.05.29</TglError>
   </UserLog>
   <UserLog>
     <ID>2</ID>
     <ErrorText>Login Masuk </ErrorText>
     <FileError>Login.aspx</FileError>
-    <FromUser>APPROVAL01</FromUser>
-    <TglError>2026-08-03 09.37.45</TglError>
+    <FromUser>108ADMIN1</FromUser>
+    <TglError>2026-08-01 00.07.04</TglError>
   </UserLog>
   <UserLog>
     <ID>3</ID>
     <ErrorText>Login Masuk </ErrorText>
     <FileError>Login.aspx</FileError>
-    <FromUser>APPROVAL01</FromUser>
-    <TglError>2026-08-03 09.41.27</TglError>
+    <FromUser>AREAJABAR</FromUser>
+    <TglError>2026-08-03 08.49.34</TglError>
   </UserLog>
   <UserLog>
     <ID>4</ID>
     <ErrorText>Login Masuk </ErrorText>
     <FileError>Login.aspx</FileError>
-    <FromUser>BISNIS01</FromUser>
-    <TglError>2026-08-03 09.47.13</TglError>
+    <FromUser>205ADMIN1</FromUser>
+    <TglError>2026-08-03 09.20.40</TglError>
   </UserLog>
   <UserLog>
     <ID>5</ID>
     <ErrorText>Login Masuk </ErrorText>
     <FileError>Login.aspx</FileError>
+    <FromUser>205MARKETING1</FromUser>
+    <TglError>2026-08-03 09.29.13</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>6</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>AREAJABAR</FromUser>
+    <TglError>2026-08-03 09.29.15</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>7</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>119ADMIN1</FromUser>
+    <TglError>2026-08-03 09.31.57</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>8</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>119MARKETING1</FromUser>
+    <TglError>2026-08-03 09.34.00</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>9</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>APPROVAL01</FromUser>
+    <TglError>2026-08-03 09.41.59</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>10</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>APPROVAL01</FromUser>
+    <TglError>2026-08-03 09.47.28</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>11</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>BISNIS01</FromUser>
+    <TglError>2026-08-03 09.47.53</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>12</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>GA001</FromUser>
+    <TglError>2026-08-03 09.48.09</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>13</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>DIREKSI01</FromUser>
+    <TglError>2026-08-03 09.48.19</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>14</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>GL001</FromUser>
+    <TglError>2026-08-03 09.48.36</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>15</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>GA001</FromUser>
+    <TglError>2026-08-03 09.49.06</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>16</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>204MARKETING1</FromUser>
+    <TglError>2026-08-03 09.49.15</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>17</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>SD001</FromUser>
+    <TglError>2026-08-03 09.51.43</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>18</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>AREAJABAR</FromUser>
+    <TglError>2026-08-03 09.51.43</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>19</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>205MARKETING1</FromUser>
+    <TglError>2026-08-03 09.54.16</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>20</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>108MARKETING1</FromUser>
+    <TglError>2026-08-03 09.58.17</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>21</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>119MARKETING1</FromUser>
+    <TglError>2026-08-03 10.02.51</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>22</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>119ADMIN1</FromUser>
+    <TglError>2026-08-03 10.17.01</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>23</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>108MARKETING1</FromUser>
+    <TglError>2026-08-03 10.18.39</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>24</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>204MARKETING1</FromUser>
+    <TglError>2026-08-03 10.19.31</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>25</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>204ADMIN1</FromUser>
+    <TglError>2026-08-03 10.23.27</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>26</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>205ADMIN1</FromUser>
+    <TglError>2026-08-03 10.23.58</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>27</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>119MARKETING1</FromUser>
+    <TglError>2026-08-03 10.24.35</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>28</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>205ADMIN1</FromUser>
+    <TglError>2026-08-03 10.39.46</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>29</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>119ADMIN1</FromUser>
+    <TglError>2026-08-03 10.55.36</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>30</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>108MARKETING1</FromUser>
+    <TglError>2026-08-03 11.02.35</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>31</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>APPROVAL01</FromUser>
+    <TglError>2026-08-03 11.09.50</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>32</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
     <FromUser>DEV001</FromUser>
-    <TglError>2026-08-03 11.16.39</TglError>
+    <TglError>2026-08-03 11.15.17</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>33</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>108ADMIN1</FromUser>
+    <TglError>2026-08-03 11.17.50</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>34</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>DEV001</FromUser>
+    <TglError>2026-08-03 11.21.01</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>35</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>DEV001</FromUser>
+    <TglError>2026-08-03 11.22.02</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>36</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>205ADMIN1</FromUser>
+    <TglError>2026-08-03 11.25.11</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>37</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>204MARKETING1</FromUser>
+    <TglError>2026-08-03 13.06.35</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>38</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>119ADMIN1</FromUser>
+    <TglError>2026-08-03 13.32.49</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>39</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>205ADMIN1</FromUser>
+    <TglError>2026-08-03 13.43.36</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>40</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>AREAJABAR</FromUser>
+    <TglError>2026-08-03 13.55.18</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>41</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>119MARKETING1</FromUser>
+    <TglError>2026-08-03 13.55.37</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>42</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>205ADMIN1</FromUser>
+    <TglError>2026-08-03 13.59.06</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>43</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>APPROVAL01</FromUser>
+    <TglError>2026-08-03 13.59.23</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>44</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>205MARKETING1</FromUser>
+    <TglError>2026-08-03 14.11.58</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>45</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>AREAJABAR</FromUser>
+    <TglError>2026-08-03 14.41.25</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>46</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>108ADMIN1</FromUser>
+    <TglError>2026-08-03 16.40.02</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>47</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>205MARKETING1</FromUser>
+    <TglError>2026-08-03 16.43.11</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>48</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>BISNIS01</FromUser>
+    <TglError>2026-08-03 16.47.21</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>49</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>205ADMIN1</FromUser>
+    <TglError>2026-08-03 16.47.44</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>50</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>108ADMIN1</FromUser>
+    <TglError>2026-08-03 16.50.59</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>51</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>DIREKSI01</FromUser>
+    <TglError>2026-08-03 16.58.23</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>52</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>DIREKSI01</FromUser>
+    <TglError>2026-08-03 16.58.23</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>53</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>205MARKETING1</FromUser>
+    <TglError>2026-08-03 17.11.17</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>54</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>205MARKETING1</FromUser>
+    <TglError>2026-08-04 08.45.34</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>55</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>108ADMIN1</FromUser>
+    <TglError>2026-08-04 08.51.17</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>56</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>AREAJABAR</FromUser>
+    <TglError>2026-08-04 08.52.41</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>57</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>119MARKETING1</FromUser>
+    <TglError>2026-08-04 08.53.24</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>58</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>119ADMIN1</FromUser>
+    <TglError>2026-08-04 08.56.54</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>59</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>108ADMIN1</FromUser>
+    <TglError>2026-08-04 09.21.49</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>60</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>APPROVAL01</FromUser>
+    <TglError>2026-08-04 09.40.31</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>61</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>APPROVAL01</FromUser>
+    <TglError>2026-08-04 09.40.32</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>62</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>205MARKETING1</FromUser>
+    <TglError>2026-08-04 09.43.00</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>63</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>108MARKETING1</FromUser>
+    <TglError>2026-08-04 09.50.05</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>64</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>SD001</FromUser>
+    <TglError>2026-08-04 09.53.33</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>65</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>SD001</FromUser>
+    <TglError>2026-08-04 09.55.54</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>66</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>108ADMIN1</FromUser>
+    <TglError>2026-08-04 09.56.00</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>67</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>APPROVAL01</FromUser>
+    <TglError>2026-08-04 10.43.02</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>68</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>108ADMIN1</FromUser>
+    <TglError>2026-08-04 10.48.59</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>69</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>108ADMIN1</FromUser>
+    <TglError>2026-08-04 10.50.46</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>70</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>205MARKETING1</FromUser>
+    <TglError>2026-08-04 10.50.50</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>71</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>APPROVAL01</FromUser>
+    <TglError>2026-08-04 10.51.48</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>72</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>108MARKETING1</FromUser>
+    <TglError>2026-08-04 11.04.51</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>73</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>APPROVAL01</FromUser>
+    <TglError>2026-08-04 11.10.04</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>74</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>108ADMIN1</FromUser>
+    <TglError>2026-08-04 11.11.11</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>75</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>APPROVAL01</FromUser>
+    <TglError>2026-08-04 11.12.08</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>76</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>AREAJABAR</FromUser>
+    <TglError>2026-08-04 11.13.09</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>77</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>APPROVAL01</FromUser>
+    <TglError>2026-08-04 11.13.51</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>78</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>108ADMIN1</FromUser>
+    <TglError>2026-08-04 11.15.33</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>79</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>108ADMIN1</FromUser>
+    <TglError>2026-08-04 11.30.11</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>80</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>SD001</FromUser>
+    <TglError>2026-08-04 11.30.19</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>81</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>SD001</FromUser>
+    <TglError>2026-08-04 11.36.56</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>82</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>SD001</FromUser>
+    <TglError>2026-08-04 13.35.40</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>83</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>SD001</FromUser>
+    <TglError>2026-08-04 13.41.47</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>84</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>SD001</FromUser>
+    <TglError>2026-08-04 14.40.54</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>85</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>SD001</FromUser>
+    <TglError>2026-08-04 16.16.36</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>86</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>AS001</FromUser>
+    <TglError>2026-08-04 16.20.17</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>87</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>108ADMIN1</FromUser>
+    <TglError>2026-08-04 16.22.59</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>88</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>SD001</FromUser>
+    <TglError>2026-08-04 16.32.11</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>89</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>108ADMIN1</FromUser>
+    <TglError>2026-08-04 16.40.05</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>90</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>SD001</FromUser>
+    <TglError>2026-08-04 16.42.14</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>91</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>SD001</FromUser>
+    <TglError>2026-08-04 17.11.19</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>92</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>SD001</FromUser>
+    <TglError>2026-08-05 08.48.23</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>93</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>108MARKETING1</FromUser>
+    <TglError>2026-08-05 08.48.42</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>94</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>108ADMIN1</FromUser>
+    <TglError>2026-08-05 08.56.22</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>95</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>APPROVAL01</FromUser>
+    <TglError>2026-08-05 09.00.23</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>96</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>AREAJABAR</FromUser>
+    <TglError>2026-08-05 09.00.42</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>97</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>APPROVAL01</FromUser>
+    <TglError>2026-08-05 09.01.14</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>98</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>SD001</FromUser>
+    <TglError>2026-08-05 09.02.55</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>99</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>108ADMIN1</FromUser>
+    <TglError>2026-08-05 09.03.35</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>100</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>108MARKETING1</FromUser>
+    <TglError>2026-08-05 09.27.35</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>101</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>108ADMIN1</FromUser>
+    <TglError>2026-08-05 09.30.20</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>102</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>AREAJABAR</FromUser>
+    <TglError>2026-08-05 09.33.57</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>103</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>APPROVAL01</FromUser>
+    <TglError>2026-08-05 09.34.10</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>104</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>108ADMIN1</FromUser>
+    <TglError>2026-08-05 09.35.03</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>105</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>108ADMIN1</FromUser>
+    <TglError>2026-08-05 09.35.20</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>106</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>108ADMIN1</FromUser>
+    <TglError>2026-08-05 09.36.00</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>107</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>SD001</FromUser>
+    <TglError>2026-08-05 09.36.15</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>108</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>108MARKETING1</FromUser>
+    <TglError>2026-08-05 09.55.50</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>109</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>SD001</FromUser>
+    <TglError>2026-08-05 10.36.58</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>110</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>108ADMIN1</FromUser>
+    <TglError>2026-08-05 11.09.13</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>111</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>108MARKETING1</FromUser>
+    <TglError>2026-08-05 11.41.39</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>112</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>108ADMIN1</FromUser>
+    <TglError>2026-08-05 11.43.34</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>113</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>APPROVAL01</FromUser>
+    <TglError>2026-08-05 11.47.39</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>114</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>AREAJABAR</FromUser>
+    <TglError>2026-08-05 11.48.00</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>115</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>108ADMIN1</FromUser>
+    <TglError>2026-08-05 11.48.53</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>116</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>SD001</FromUser>
+    <TglError>2026-08-05 11.49.22</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>117</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>108ADMIN1</FromUser>
+    <TglError>2026-08-05 11.49.31</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>118</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>108MARKETING1</FromUser>
+    <TglError>2026-08-05 11.58.37</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>119</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>AS001</FromUser>
+    <TglError>2026-08-05 13.02.22</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>120</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>108MARKETING1</FromUser>
+    <TglError>2026-08-05 13.52.38</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>121</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>AS001</FromUser>
+    <TglError>2026-08-05 13.58.59</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>122</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>108ADMIN1</FromUser>
+    <TglError>2026-08-05 14.03.24</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>123</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>APPROVAL01</FromUser>
+    <TglError>2026-08-05 14.09.48</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>124</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>AREAJABAR</FromUser>
+    <TglError>2026-08-05 14.10.08</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>125</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>108ADMIN1</FromUser>
+    <TglError>2026-08-05 14.10.51</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>126</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>SD001</FromUser>
+    <TglError>2026-08-05 14.11.46</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>127</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>AS001</FromUser>
+    <TglError>2026-08-05 14.20.47</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>128</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>119ADMIN1</FromUser>
+    <TglError>2026-08-05 15.15.59</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>129</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>AREAJABAR</FromUser>
+    <TglError>2026-08-05 15.17.26</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>130</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>SD001</FromUser>
+    <TglError>2026-08-05 15.31.53</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>131</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>AS001</FromUser>
+    <TglError>2026-08-05 15.32.05</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>132</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>108ADMIN1</FromUser>
+    <TglError>2026-08-05 15.38.51</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>133</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>SD001</FromUser>
+    <TglError>2026-08-05 15.39.12</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>134</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>DEV001</FromUser>
+    <TglError>2026-08-05 15.40.16</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>135</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>108ADMIN1</FromUser>
+    <TglError>2026-08-05 15.40.59</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>136</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>APPROVAL01</FromUser>
+    <TglError>2026-08-05 15.41.40</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>137</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>AREAJABAR</FromUser>
+    <TglError>2026-08-05 15.42.06</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>138</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>APPROVAL01</FromUser>
+    <TglError>2026-08-05 15.42.56</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>139</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>SD001</FromUser>
+    <TglError>2026-08-05 15.43.18</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>140</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>108ADMIN1</FromUser>
+    <TglError>2026-08-05 15.43.32</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>141</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>SD001</FromUser>
+    <TglError>2026-08-05 16.09.33</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>142</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>108ADMIN1</FromUser>
+    <TglError>2026-08-05 16.16.03</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>143</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>GL001</FromUser>
+    <TglError>2026-08-05 16.25.00</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>144</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>108ADMIN1</FromUser>
+    <TglError>2026-08-05 16.34.04</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>145</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>SD001</FromUser>
+    <TglError>2026-08-05 16.34.16</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>146</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>108MARKETING1</FromUser>
+    <TglError>2026-08-05 16.36.49</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>147</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>108ADMIN1</FromUser>
+    <TglError>2026-08-05 16.40.22</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>148</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>APPROVAL01</FromUser>
+    <TglError>2026-08-05 16.44.35</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>149</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>AREAJABAR</FromUser>
+    <TglError>2026-08-05 16.44.49</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>150</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>APPROVAL01</FromUser>
+    <TglError>2026-08-05 16.45.07</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>151</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>GL001</FromUser>
+    <TglError>2026-08-06 09.09.57</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>152</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>SD001</FromUser>
+    <TglError>2026-08-06 09.14.38</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>153</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>DEV001</FromUser>
+    <TglError>2026-08-06 09.14.48</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>154</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>BISNIS01</FromUser>
+    <TglError>2026-08-06 09.15.48</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>155</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>BISNIS01</FromUser>
+    <TglError>2026-08-06 09.15.56</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>156</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>DIREKSI01</FromUser>
+    <TglError>2026-08-06 09.17.01</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>157</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>108ADMIN1</FromUser>
+    <TglError>2026-08-06 09.18.16</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>158</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>SD001</FromUser>
+    <TglError>2026-08-06 09.18.58</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>159</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>GL001</FromUser>
+    <TglError>2026-08-06 09.19.58</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>160</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>108ADMIN1</FromUser>
+    <TglError>2026-08-06 09.32.14</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>161</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>108ADMIN1</FromUser>
+    <TglError>2026-08-06 09.56.42</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>162</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>GL001</FromUser>
+    <TglError>2026-08-06 09.56.49</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>163</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>119ADMIN1</FromUser>
+    <TglError>2026-08-06 10.14.41</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>164</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>119ADMIN1</FromUser>
+    <TglError>2026-08-06 10.40.05</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>165</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>119ADMIN1</FromUser>
+    <TglError>2026-08-06 11.01.30</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>166</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>108MARKETING1</FromUser>
+    <TglError>2026-08-06 11.05.44</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>167</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>119ADMIN1</FromUser>
+    <TglError>2026-08-06 11.12.21</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>168</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>AREAJABAR</FromUser>
+    <TglError>2026-08-06 11.17.04</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>169</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>AREAJKT</FromUser>
+    <TglError>2026-08-06 11.17.21</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>170</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>GL001</FromUser>
+    <TglError>2026-08-06 11.26.58</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>171</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>119ADMIN1</FromUser>
+    <TglError>2026-08-06 13.18.54</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>172</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>AREAJABAR</FromUser>
+    <TglError>2026-08-06 13.21.44</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>173</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>119ADMIN1</FromUser>
+    <TglError>2026-08-06 13.25.46</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>174</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>AREAJABAR</FromUser>
+    <TglError>2026-08-06 13.31.28</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>175</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>119ADMIN1</FromUser>
+    <TglError>2026-08-06 13.34.36</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>176</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>AREAJABAR</FromUser>
+    <TglError>2026-08-06 13.35.53</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>177</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>SD001</FromUser>
+    <TglError>2026-08-06 13.36.49</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>178</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>GL001</FromUser>
+    <TglError>2026-08-06 13.37.10</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>179</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>BISNIS01</FromUser>
+    <TglError>2026-08-06 13.38.16</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>180</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>DIREKSI01</FromUser>
+    <TglError>2026-08-06 13.39.02</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>181</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>119ADMIN1</FromUser>
+    <TglError>2026-08-06 13.41.11</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>182</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>AREAJABAR</FromUser>
+    <TglError>2026-08-06 13.44.16</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>183</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>APPROVAL01</FromUser>
+    <TglError>2026-08-06 13.45.01</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>184</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>DEV001</FromUser>
+    <TglError>2026-08-06 13.46.24</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>185</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>BISNIS01</FromUser>
+    <TglError>2026-08-06 13.48.24</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>186</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>119ADMIN1</FromUser>
+    <TglError>2026-08-06 13.49.25</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>187</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>APPROVAL01</FromUser>
+    <TglError>2026-08-06 13.50.27</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>188</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>AREAJABAR</FromUser>
+    <TglError>2026-08-06 13.50.44</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>189</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>APPROVAL01</FromUser>
+    <TglError>2026-08-06 13.51.04</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>190</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>DEV001</FromUser>
+    <TglError>2026-08-06 13.51.28</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>191</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>BISNIS01</FromUser>
+    <TglError>2026-08-06 13.51.46</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>192</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>DIREKSI01</FromUser>
+    <TglError>2026-08-06 13.52.08</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>193</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>GL001</FromUser>
+    <TglError>2026-08-06 14.03.31</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>194</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>108ADMIN1</FromUser>
+    <TglError>2026-08-06 14.04.02</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>195</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>GL001</FromUser>
+    <TglError>2026-08-06 14.05.23</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>196</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>GA001</FromUser>
+    <TglError>2026-08-06 14.42.33</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>197</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>DIREKSI01</FromUser>
+    <TglError>2026-08-06 14.42.54</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>198</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>DEV001</FromUser>
+    <TglError>2026-08-06 14.43.24</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>199</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>BISNIS01</FromUser>
+    <TglError>2026-08-06 14.43.54</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>200</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>GL001</FromUser>
+    <TglError>2026-08-06 14.44.24</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>201</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>DIREKSI01</FromUser>
+    <TglError>2026-08-06 14.45.16</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>202</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>BISNIS01</FromUser>
+    <TglError>2026-08-06 14.46.56</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>203</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>DIREKSI01</FromUser>
+    <TglError>2026-08-06 14.48.08</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>204</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>BISNIS01</FromUser>
+    <TglError>2026-08-06 14.50.00</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>205</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>DEV001</FromUser>
+    <TglError>2026-08-06 14.52.11</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>206</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>BISNIS01</FromUser>
+    <TglError>2026-08-06 14.53.02</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>207</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>DIREKSI01</FromUser>
+    <TglError>2026-08-06 14.53.26</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>208</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>108ADMIN1</FromUser>
+    <TglError>2026-08-06 14.53.46</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>209</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>GL001</FromUser>
+    <TglError>2026-08-06 14.55.06</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>210</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>108ADMIN1</FromUser>
+    <TglError>2026-08-06 14.56.34</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>211</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>108ADMIN1</FromUser>
+    <TglError>2026-08-06 15.10.36</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>212</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>APPROVAL01</FromUser>
+    <TglError>2026-08-06 15.11.40</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>213</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>AREAJABAR</FromUser>
+    <TglError>2026-08-06 15.12.15</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>214</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>DEV001</FromUser>
+    <TglError>2026-08-06 15.13.16</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>215</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>BISNIS01</FromUser>
+    <TglError>2026-08-06 15.13.47</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>216</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>108ADMIN1</FromUser>
+    <TglError>2026-08-06 15.14.15</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>217</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>GL001</FromUser>
+    <TglError>2026-08-06 15.14.53</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>218</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>DIREKSI01</FromUser>
+    <TglError>2026-08-06 15.16.11</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>219</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>DEV001</FromUser>
+    <TglError>2026-08-06 15.18.02</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>220</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>108ADMIN1</FromUser>
+    <TglError>2026-08-06 15.18.23</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>221</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>APPROVAL01</FromUser>
+    <TglError>2026-08-06 15.19.11</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>222</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>AREAJABAR</FromUser>
+    <TglError>2026-08-06 15.19.30</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>223</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>APPROVAL01</FromUser>
+    <TglError>2026-08-06 15.19.52</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>224</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>DEV001</FromUser>
+    <TglError>2026-08-06 15.20.10</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>225</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>119ADMIN1</FromUser>
+    <TglError>2026-08-06 15.21.09</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>226</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>BISNIS01</FromUser>
+    <TglError>2026-08-06 15.21.35</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>227</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>DIREKSI01</FromUser>
+    <TglError>2026-08-06 15.22.13</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>228</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>DEV001</FromUser>
+    <TglError>2026-08-06 15.25.23</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>229</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>108ADMIN1</FromUser>
+    <TglError>2026-08-06 15.26.36</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>230</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>AREAJABAR</FromUser>
+    <TglError>2026-08-06 15.27.17</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>231</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>108ADMIN1</FromUser>
+    <TglError>2026-08-06 15.27.43</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>232</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>119ADMIN1</FromUser>
+    <TglError>2026-08-06 15.29.20</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>233</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>AREAJABAR</FromUser>
+    <TglError>2026-08-06 15.29.38</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>234</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>AREAJATENG</FromUser>
+    <TglError>2026-08-06 15.32.43</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>235</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>108ADMIN1</FromUser>
+    <TglError>2026-08-06 15.40.09</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>236</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>AREAJATIM</FromUser>
+    <TglError>2026-08-06 15.44.50</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>237</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>AREASUMBARRIAU</FromUser>
+    <TglError>2026-08-06 15.49.08</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>238</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>GL001</FromUser>
+    <TglError>2026-08-06 16.13.17</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>239</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>SD001</FromUser>
+    <TglError>2026-08-06 16.18.01</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>240</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>GL001</FromUser>
+    <TglError>2026-08-06 16.19.35</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>241</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>GL001</FromUser>
+    <TglError>2026-08-06 16.58.51</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>242</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>119ADMIN1</FromUser>
+    <TglError>2026-08-06 17.15.36</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>243</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>119ADMIN1</FromUser>
+    <TglError>2026-08-07 08.54.50</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>244</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>119MARKETING1</FromUser>
+    <TglError>2026-08-07 08.58.19</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>245</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>119ADMIN1</FromUser>
+    <TglError>2026-08-07 08.58.34</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>246</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>APPROVAL01</FromUser>
+    <TglError>2026-08-07 09.00.54</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>247</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>AREAJATIM</FromUser>
+    <TglError>2026-08-07 09.01.29</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>248</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>APPROVAL01</FromUser>
+    <TglError>2026-08-07 09.02.07</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>249</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>DEV001</FromUser>
+    <TglError>2026-08-07 09.05.39</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>250</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>119ADMIN1</FromUser>
+    <TglError>2026-08-07 09.06.25</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>251</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>DEV001</FromUser>
+    <TglError>2026-08-07 09.17.02</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>252</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>BISNIS01</FromUser>
+    <TglError>2026-08-07 09.17.30</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>253</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>BISNIS01</FromUser>
+    <TglError>2026-08-07 09.17.31</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>254</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>DIREKSI01</FromUser>
+    <TglError>2026-08-07 09.18.14</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>255</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>DIREKSI01</FromUser>
+    <TglError>2026-08-07 09.18.16</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>256</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>SD001</FromUser>
+    <TglError>2026-08-07 09.19.02</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>257</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>SD001</FromUser>
+    <TglError>2026-08-07 09.19.50</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>258</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>108ADMIN1</FromUser>
+    <TglError>2026-08-07 09.20.02</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>259</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>SD001</FromUser>
+    <TglError>2026-08-07 09.20.49</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>260</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>SD001</FromUser>
+    <TglError>2026-08-07 09.20.50</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>261</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>GA001</FromUser>
+    <TglError>2026-08-07 09.22.39</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>262</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>GL001</FromUser>
+    <TglError>2026-08-07 09.25.06</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>263</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>GL001</FromUser>
+    <TglError>2026-08-07 09.32.50</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>264</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>GL001</FromUser>
+    <TglError>2026-08-07 09.34.59</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>265</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>SD001</FromUser>
+    <TglError>2026-08-07 09.40.16</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>266</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>119ADMIN1</FromUser>
+    <TglError>2026-08-07 09.43.18</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>267</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>119MARKETING1</FromUser>
+    <TglError>2026-08-07 09.44.24</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>268</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>SD001</FromUser>
+    <TglError>2026-08-07 09.53.06</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>269</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>GL001</FromUser>
+    <TglError>2026-08-07 10.44.08</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>270</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>GL001</FromUser>
+    <TglError>2026-08-07 13.45.22</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>271</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>GL001</FromUser>
+    <TglError>2026-08-07 13.56.33</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>272</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>SD001</FromUser>
+    <TglError>2026-08-07 15.06.43</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>273</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>SD001</FromUser>
+    <TglError>2026-08-07 15.07.41</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>274</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>SD001</FromUser>
+    <TglError>2026-08-07 15.09.39</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>275</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>AS001</FromUser>
+    <TglError>2026-08-07 15.23.38</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>276</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>SD001</FromUser>
+    <TglError>2026-08-07 15.23.54</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>277</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>AS001</FromUser>
+    <TglError>2026-08-07 15.25.20</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>278</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>AS001</FromUser>
+    <TglError>2026-08-07 15.26.03</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>279</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>108ADMIN1</FromUser>
+    <TglError>2026-08-07 15.28.05</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>280</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>AS001</FromUser>
+    <TglError>2026-08-07 15.29.30</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>281</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>AS001</FromUser>
+    <TglError>2026-08-07 15.39.01</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>282</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>GL001</FromUser>
+    <TglError>2026-08-07 15.42.07</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>283</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>GL001</FromUser>
+    <TglError>2026-08-07 15.42.43</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>284</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>GL001</FromUser>
+    <TglError>2026-08-07 16.14.43</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>285</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>GA001</FromUser>
+    <TglError>2026-08-07 16.22.43</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>286</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>119ADMIN1</FromUser>
+    <TglError>2026-08-10 09.07.21</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>287</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>SD001</FromUser>
+    <TglError>2026-08-10 09.18.46</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>288</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>DEV001</FromUser>
+    <TglError>2026-08-10 10.18.01</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>289</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>DEV001</FromUser>
+    <TglError>2026-08-10 10.26.59</TglError>
   </UserLog>
 </DocumentElement>

@@ -11,24 +11,69 @@
         <meta content="Coderthemes" name="author" />
         <meta http-equiv="X-UA-Compatible" content="IE=edge" />
 
-        <!-- App css -->
-        <link href="../../../../assets/css/bootstrap.min.css" rel="stylesheet" type="text/css" />
-        <link href="../../../../assets/css/icons.css" rel="stylesheet" type="text/css" />
-        <link href="../../../../assets/css/style.css" rel="stylesheet" type="text/css" />
+		<!-- Plugins css-->
+		<link href="/plugins/bootstrap-select/css/bootstrap-select.min.css" rel="stylesheet" />
 
-        <script src="../../../../assets/js/modernizr.min.js"></script>
-    
-        <style type="text/css">
-        .form-control {
-        }
-    </style>
+		<!-- App css -->
+		<link href="/assets/css/bootstrap.min.css" rel="stylesheet" type="text/css" />
+		<link href="/assets/css/icons.css" rel="stylesheet" type="text/css" />
+		<link href="/assets/css/style.css" rel="stylesheet" type="text/css" />
+
+		<script src="/assets/js/modernizr.min.js"></script>
+
+		<link href="/assets/css/jquery-ui.css" rel="stylesheet" />
+
+		<link href="/plugins/bootstrap-datepicker/css/bootstrap-datepicker.min.css" rel="stylesheet" />
+
+		<!-- Sweet Alert css -->
+		<link href="/plugins/sweet-alert/sweetalert2.min.css" rel="stylesheet" type="text/css" />
+
+
+		<!-- jQuery  -->
+		<script src="/Javascript/jquery-1.12.0.min.js"></script>
+		<script src="/assets/js/popper.min.js"></script>
+		<script src="/assets/js/bootstrap.min.js"></script>
+		<script src="/assets/js/waves.js"></script>
+		<script src="/assets/js/jquery.slimscroll.js"></script>
+
+		<script src="/Javascript/jquery-ui.js"></script>
+
+		<!-- Toastr css -->
+		<link href="/plugins/jquery-toastr/jquery.toast.min.css" rel="stylesheet" />
+		
+		<!-- Modal -->
+		<link href="/plugins/custombox/css/custombox.min.css" rel="stylesheet" />
+		
+		<!-- Tooltipster css -->
+		<link rel="stylesheet" href="/plugins/tooltipster/tooltipster.bundle.min.css" />
+		<!-- DataTables -->
+		<link href="/plugins/datatables/dataTables.bootstrap4.min.css" rel="stylesheet" type="text/css" />
+		<link href="/plugins/datatables/buttons.bootstrap4.min.css" rel="stylesheet" type="text/css" />
+		<!-- Responsive datatable examples -->
+		<link href="/plugins/datatables/responsive.bootstrap4.min.css" rel="stylesheet" type="text/css" />
+
 
     </head>
      <body>
           <form id="form1" runat="server">
   <asp:ScriptManager ID="ScriptManager1" runat="server"></asp:ScriptManager>
         <script type="text/javascript">
-            Sys.WebForms.PageRequestManager.getInstance().add_endRequest(InIEvent);
+            //Sys.WebForms.PageRequestManager.getInstance().add_endRequest(InIEvent);
+			
+        function SweetAlert(message) {
+            if (typeof Sweetalert2 !== 'undefined') {
+                Sweetalert2({
+                    title: 'Berhasil',
+                    text: message,
+                    type: 'success',
+                    confirmButtonText: 'OK',
+                    allowOutsideClick: false,
+                    allowEscapeKey: false
+                });
+            } else {
+                alert(message);
+            }
+        }
         </script>
    <asp:UpdatePanel ID="UpdatePanel1" runat="server" UpdateMode="Conditional">
             <ContentTemplate>
@@ -185,18 +230,44 @@
 </body>
 
 
-            <script src="../../../../assets/js/jquery.min.js"></script>
-        <script src="../../../../assets/js/popper.min.js"></script>
-        <script src="../../../../assets/js/bootstrap.min.js"></script>
-        <script src="../../../../assets/js/waves.js"></script>
-        <script src="../../../../assets/js/jquery.slimscroll.js"></script>
+		<script src="/assets/js/jquery.min.js"></script>
+        <script src="/assets/js/popper.min.js"></script>
+        <script src="/assets/js/bootstrap.min.js"></script>
+        <script src="/assets/js/waves.js"></script>
+        <script src="/assets/js/jquery.slimscroll.js"></script>
 
         <!-- App js -->
-        <script src="../../../../assets/js/jquery.core.js"></script>
-        <script src="../../../../assets/js/jquery.app.js"></script>
+        <script src="/assets/js/jquery.core.js"></script>
+        <script src="/assets/js/jquery.app.js"></script>
 
    
-    <script src="../../../plugins/sweet-alert/sweetalert2.min.js"></script>
+		<script src="/plugins/sweet-alert/sweetalert2.min.js"></script>
+		
+		    
+        <!-- Parsley js -->
+        <script type="text/javascript" src="/plugins/parsleyjs/parsley.min.js"></script>
+
+        <script src="/plugins/bootstrap-select/js/bootstrap-select.js" type="text/javascript"></script>
+
+        <script src="/plugins/bootstrap-datepicker/js/bootstrap-datepicker.min.js"></script>
+
+        <!-- Sweet Alert Js  -->
+        <script src="/plugins/sweet-alert/sweetalert2.min.js"></script>
+        <!-- Tooltipster js -->
+        <script src="/plugins/tooltipster/tooltipster.bundle.min.js"></script>
+
+        <!-- Required datatable js -->
+        <script src="/plugins/datatables/jquery.dataTables.min.js"></script>
+        <script src="/plugins/datatables/dataTables.bootstrap4.min.js"></script>
+
+        <!-- Responsive examples -->
+        <script src="/plugins/datatables/dataTables.responsive.min.js"></script>
+        <script src="/plugins/datatables/responsive.bootstrap4.min.js"></script>
+
+        <!-- Toastr js -->
+        <script src="/plugins/jquery-toastr/jquery.toast.min.js" type="text/javascript"></script>
+
+		
 
       <script type="text/javascript">
 

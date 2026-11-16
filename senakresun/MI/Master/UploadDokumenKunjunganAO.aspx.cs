@@ -1,9 +1,13 @@
-﻿using DefaultClass;
+﻿using CrystalDecisions.CrystalReports.Engine;
+using CrystalDecisions.Shared;
+using CrystalDecisions.Shared;
+using DefaultClass;
 using EntitiesClass;
 using System;
 using System.Collections.Generic;
 using System.Data;
 using System.IO;
+using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 
@@ -12,7 +16,7 @@ public partial class MI_Master_UploadDokumenKunjunganAO : System.Web.UI.Page
     private readonly Global gb = new DefaultClass.Global();
     GlobalEntities ge = new GlobalEntities();
 
-    private const int MaxSize = 4 * 1024 * 1024; // 2 MB
+    private const int MaxSize = 4 * 1024 * 1024; // 4 MB
     private string finalPathDokumenNasabah = string.Empty;
     private string finalPathAplikasiNasabah = string.Empty;
 
@@ -53,6 +57,12 @@ public partial class MI_Master_UploadDokumenKunjunganAO : System.Web.UI.Page
     {
         get { return ViewState["no_simulasi"] != null ? (string)ViewState["no_simulasi"] : string.Empty; }
         set { ViewState["no_simulasi"] = value; }
+    }
+
+    public string sumberdana
+    {
+        get { return ViewState["sumberdana"] != null ? (string)ViewState["sumberdana"] : string.Empty; }
+        set { ViewState["sumberdana"] = value; }
     }
 
     public string no_pensiun
@@ -100,6 +110,7 @@ public partial class MI_Master_UploadDokumenKunjunganAO : System.Web.UI.Page
                 no_pensiun = Request.QueryString["no_pensiun"];
                 nama_nasabah = Request.QueryString["nama_nasabah"];
                 plafon = Request.QueryString["plafon"];
+                sumberdana = Request.QueryString["sumberdana"]; 
 
                 BindData(no_simulasi);
             }
@@ -111,6 +122,7 @@ public partial class MI_Master_UploadDokumenKunjunganAO : System.Web.UI.Page
         txtPlafon.Text = plafon;
         txtNama.Text = nama_nasabah;
         txtNopen.Text = no_pensiun;
+        HDSumberdana.Value = sumberdana;
     }
 
     protected void BindData(string _no_simulasi)
@@ -152,7 +164,7 @@ public partial class MI_Master_UploadDokumenKunjunganAO : System.Web.UI.Page
 
             btnUpload.Visible = canUpload;
             fileuploadpdf_dokumen_nasabah.Enabled = canUpload;
-            fileuploadpdf_dokumen_aplikasi.Enabled = canUpload;
+            //fileuploadpdf_dokumen_aplikasi.Enabled = canUpload;
 
             GRDataUploadHistory.DataSource = ge.ListDataset.Tables[1];
             GRDataUploadHistory.DataBind();
@@ -163,152 +175,66 @@ public partial class MI_Master_UploadDokumenKunjunganAO : System.Web.UI.Page
         }
     }
 
-    // protected void btnUpload_Click(object sender, EventArgs e)
-    // {
-        // try
-        // {
-            // if (fileuploadpdf_dokumen_nasabah.HasFile)
-                // finalPathDokumenNasabah = UploadPdf(fileuploadpdf_dokumen_nasabah,
-                    // "~/Files/Kresun/FileKunjunganMarketing/DokumenNasabah/", "Dokumen");
-
-            // if (fileuploadpdf_dokumen_aplikasi.HasFile)
-                // finalPathAplikasiNasabah = UploadPdf(fileuploadpdf_dokumen_aplikasi,
-                    // "~/Files/Kresun/FileKunjunganMarketing/AplikasiNasabah/", "Aplikasi");
-
-            // SaveData();
-
-            // SweetAlert("File berhasil disimpan.");
-        // }
-        // catch (Exception ex)
-        // {
-            // SweetAlert(ex.Message.ToString());
-            // gb.SaveErroLog(ex.Message.ToString(), Path.GetFileName(Request.Path), SessLoginID, Server.MapPath("~/ErrorLog/" + "ErrorLog" + DateTime.Now.ToString("MM") + DateTime.Now.ToString("yyyy") + ".xml"));
-        // }
-        // finally
-        // {
-            // //Response.Redirect("CreateSimulasi.aspx");
-            // BindData(no_simulasi);
-        // }
-    // }
-	
-	
     protected void btnUpload_Click(object sender, EventArgs e)
     {
         try
         {
-            // ===== VALIDASI WAJIB UPLOAD =====
-            if (!fileuploadpdf_dokumen_nasabah.HasFile)
-                throw new Exception("Dokumen Nasabah WAJIB di-upload.");
+            if (fileuploadpdf_dokumen_nasabah.HasFile)
+            {
+                finalPathDokumenNasabah = UploadPdf(
+                    fileuploadpdf_dokumen_nasabah,
+                    "~/Files/Kresun/FileKunjunganMarketing/DokumenNasabah/",
+                    "Dokumen"
+                );
 
-            //if (!fileuploadpdf_dokumen_aplikasi.HasFile)
-            //    throw new Exception("Dokumen Aplikasi WAJIB di-upload.");
+                if (finalPathDokumenNasabah == null)
+                    return;
+            }
 
-            // ===== PROSES UPLOAD =====
-            finalPathDokumenNasabah = UploadPdf(
-                fileuploadpdf_dokumen_nasabah,
-                "~/Files/Kresun/FileKunjunganMarketing/DokumenNasabah/",
-                "Dokumen"
-            );
 
-            if (string.IsNullOrEmpty(finalPathDokumenNasabah))
-                throw new Exception("Gagal upload Dokumen Nasabah.");
-
-            finalPathAplikasiNasabah = UploadPdf(
-                fileuploadpdf_dokumen_aplikasi,
-                "~/Files/Kresun/FileKunjunganMarketing/AplikasiNasabah/",
-                "Aplikasi"
-            );
-
-            //if (string.IsNullOrEmpty(finalPathAplikasiNasabah))
-            //    throw new Exception("Gagal upload Dokumen Aplikasi.");
-
-            // ===== SIMPAN KE DATABASE =====
             SaveData();
 
-            SweetAlert("File berhasil disimpan.");
+
         }
         catch (Exception ex)
         {
-            SweetAlert(ex.Message);
-            gb.SaveErroLog(
-                ex.Message,
-                Path.GetFileName(Request.Path),
-                SessLoginID,
-                Server.MapPath("~/ErrorLog/ErrorLog" +
-                    DateTime.Now.ToString("MMyyyy") + ".xml")
-            );
+            SweetAlert(ex.Message.ToString());
+            gb.SaveErroLog(ex.Message.ToString(), Path.GetFileName(Request.Path), SessLoginID, Server.MapPath("~/ErrorLog/" + "ErrorLog" + DateTime.Now.ToString("MM") + DateTime.Now.ToString("yyyy") + ".xml"));
         }
         finally
         {
+            //Response.Redirect("CreateSimulasi.aspx");
             BindData(no_simulasi);
         }
     }
 
-
-
-    // private string UploadPdf(FileUpload uploader, string relativeFolder, string suffix)
-    // {
-        // try
-        // {
-            // if (!IsPdf(uploader))
-            // {
-                // SweetAlert("File harus PDF!");
-                // return null;
-            // }
-
-            // if (uploader.PostedFile.ContentLength > MaxSize)
-            // {
-                // SweetAlert("Ukuran file maksimal 2 MB!");
-                // return null;
-            // }
-
-            // string folderPath = Server.MapPath(relativeFolder);
-            // if (!Directory.Exists(folderPath))
-                // Directory.CreateDirectory(folderPath);
-
-            // string fileBaseName = no_pensiun + "_" + no_simulasi + "_" + DateTime.Now.ToString("ddMMyyyyHHmmss") + "_" + suffix;
-            // string finalFileName = fileBaseName + ".pdf";
-            // string uploadedFile = Path.Combine(folderPath, finalFileName);
-            // string compressedFile = Path.Combine(folderPath, fileBaseName + "_tmp.pdf");
-
-            // uploader.SaveAs(uploadedFile);
-            // PdfHelper.CompressPdf(uploadedFile, compressedFile);
-            // File.Delete(uploadedFile);
-            // File.Move(compressedFile, uploadedFile);
-
-            // return relativeFolder + finalFileName;
-        // }
-        // catch (Exception ex)
-        // {
-            // throw ex;
-        // }
-    // }
-	
-	
     private string UploadPdf(FileUpload uploader, string relativeFolder, string suffix)
     {
         try
         {
             if (!IsPdf(uploader))
-                throw new Exception("File harus PDF!");
+            {
+                SweetAlert("File harus PDF!");
+                return null;
+            }
 
             if (uploader.PostedFile.ContentLength > MaxSize)
-                throw new Exception("Ukuran file maksimal 2 MB!");
+            {
+                SweetAlert("Ukuran file maksimal 4 MB!");
+                return null;
+            }
 
             string folderPath = Server.MapPath(relativeFolder);
             if (!Directory.Exists(folderPath))
                 Directory.CreateDirectory(folderPath);
 
-            string fileBaseName = no_pensiun + "_" + no_simulasi + "_" +
-                                  DateTime.Now.ToString("ddMMyyyyHHmmss") + "_" + suffix;
-
+            string fileBaseName = no_pensiun + "_" + no_simulasi + "_" + DateTime.Now.ToString("ddMMyyyyHHmmss") + "_" + suffix;
             string finalFileName = fileBaseName + ".pdf";
             string uploadedFile = Path.Combine(folderPath, finalFileName);
             string compressedFile = Path.Combine(folderPath, fileBaseName + "_tmp.pdf");
 
             uploader.SaveAs(uploadedFile);
             PdfHelper.CompressPdf(uploadedFile, compressedFile);
-
             File.Delete(uploadedFile);
             File.Move(compressedFile, uploadedFile);
 
@@ -316,11 +242,166 @@ public partial class MI_Master_UploadDokumenKunjunganAO : System.Web.UI.Page
         }
         catch (Exception ex)
         {
-            SweetAlert(ex.Message);
-            return null;
+            throw ex;
         }
     }
 
+    protected void btnViewPembukaan_Click(object sender, EventArgs e)
+    {
+        ReportDocument rprt = new ReportDocument();
+        try
+        {
+
+
+            
+                //DefaultClass.Global.SqlHelper[] var1 = new DefaultClass.Global.SqlHelper[2];
+                //var1[0] = gb.CreateSPParameter("@no_rekening", ParameterDirection.Input, SqlDbType.VarChar, 20, HDRekening.Value, typeof(string));
+                //var1[1] = gb.CreateSPParameter("@STATE", ParameterDirection.Input, SqlDbType.VarChar, 50, "CETAKSKPEMBIAYAANSENDIRI", typeof(string));
+                //var1[1] = gb.CreateSPParameter("@STATE", ParameterDirection.Input, SqlDbType.VarChar, 50, "CETAKSKPEMBIAYAANSENDIRINEW", typeof(string));
+
+                //ge.ListDataTable = gb.GetDataJustOutPut("KP_VIEWCETAKAN", var1, "constrmf").Tables[0];
+
+                rprt.Load(Server.MapPath("~/Kresun/Report/PembukaanRekeningKeanggotaanEmpty.rpt"));
+
+                //string sumberDana = HDSumberdana.Value;
+
+                //if (sumberDana == "Pembiayaan Sendiri")
+                //{
+                //    rprt.Load(Server.MapPath("~/Kresun/Report/SuratPernyataanPerbedaanIdentitas.rpt"));
+                //}
+                //else if (sumberDana == "BPRS HIK")
+                //{
+                //    rprt.Load(Server.MapPath("~/Kresun/Report/SuratPernyataanPerbedaanIdentitasHIK.rpt"));
+                //}
+                //else
+                //{
+                //    ScriptManager.RegisterStartupScript(this, this.GetType(), "Javascript", "javascript:SweetAlert('Tidak Tersedia Untuk Sumber Dana Ini');", true);
+                //}
+
+
+                rprt.SetDataSource(ge.ListDataTable);
+
+
+                //rprt.SetParameterValue("terbilangplafon", gb.Terbilang(decimal.Parse(HDPlafon.Value)));
+                //rprt.SetParameterValue("terbilangangsuran", gb.Terbilang(decimal.Parse(ge.ListDataTable.Rows[0][12].ToString())));
+                // rprt.SetParameterValue("jaminan", txtjaminan.Text);
+
+
+                Response.ClearContent();
+                Response.ClearHeaders();
+
+                Response.ContentType = "application/pdf";
+                rprt.ExportToHttpResponse(ExportFormatType.PortableDocFormat, Response, false, "ExportedFile");
+
+
+                Response.End();
+
+            }
+            
+
+        
+        catch (Exception X)
+        {
+            if (X.Message != "Thread was being aborted.")
+            {
+
+                ScriptManager.RegisterStartupScript(this, this.GetType(), "Javascript", "javascript:SweetAlert('" + X.Message.ToString() + "');", true);
+            }
+            else
+            {
+                rprt.Dispose();
+                rprt.Close();
+            }
+        }
+    }
+
+    protected void btnViewKuasa_Click(object sender, EventArgs e)
+    {
+
+        try
+        {
+            ReportDocument rprt = new ReportDocument();
+
+
+            //DefaultClass.Global.SqlHelper[] paramns = new DefaultClass.Global.SqlHelper[4];
+           // paramns[0] = gb.CreateSPParameter("@action", ParameterDirection.Input, SqlDbType.VarChar, 100, "KUASA_PEMBELIAN_BARANG_PREVIEW", typeof(string));
+            //paramns[1] = gb.CreateSPParameter("@no_nasabah", ParameterDirection.Input, SqlDbType.VarChar, 50, HDNasabah.Value, typeof(string));
+            //paramns[2] = gb.CreateSPParameter("@kode_cabang", ParameterDirection.Input, SqlDbType.VarChar, 20, SessBranchID, typeof(string));
+            //paramns[3] = gb.CreateSPParameter("@principal", ParameterDirection.Input, SqlDbType.VarChar, 50, txtkabis.Text, typeof(string));
+
+           // ge.ListDataTable = gb.GetDataJustOutPut("KPKuasaMembeliBarang", paramns, "constrmf").Tables[0];
+
+            var path = Server.MapPath("~/Kresun/Report/Report/KUASA/KuasaMembeliBarangEmpty.rpt");
+            if (!System.IO.File.Exists(path))
+            {
+                throw new FileNotFoundException("Report file not found", path);
+            }
+            rprt.Load(path);
+
+            rprt.SetDataSource(ge.ListDataTable);
+
+            Response.ClearContent();
+            Response.ClearHeaders();
+
+            Response.ContentType = "application/pdf";
+            rprt.ExportToHttpResponse(ExportFormatType.PortableDocFormat, Response, false, "KUASA_PEMBELIAN_BARANG");
+
+            Response.Flush();
+            HttpContext.Current.ApplicationInstance.CompleteRequest();
+
+        
+           
+
+            rprt.Close();
+            rprt.Dispose();
+
+        }
+
+        catch (Exception X)
+        {
+            ScriptManager.RegisterStartupScript(this, this.GetType(), "Javascript", "javascript:SweetAlert('" + X.Message.ToString() + "');", true);
+        }
+    }
+
+    private void ExportReportToPdf(string rptRelativePath)
+    {
+        ReportDocument rprt = new ReportDocument();
+        try
+        {
+            rprt.Load(Server.MapPath(rptRelativePath));
+
+            Response.ClearContent();
+            Response.ClearHeaders();
+            Response.ContentType = "application/pdf";
+            rprt.ExportToHttpResponse(ExportFormatType.PortableDocFormat, Response, false, "ExportedFile");
+        }
+        finally
+        {
+            rprt.Close();
+            rprt.Dispose(); // [BARU] bebaskan resource Crystal
+        }
+        Response.End();
+    }
+
+    protected void rptPinjaman(object sender, EventArgs e)
+    {
+        ExportReportToPdf("~/Kresun/Report/PermohonanPinjamanPensiun.rpt"); // [BARU]
+    }
+
+    protected void rptKesehatan(object sender, EventArgs e)
+    {
+        ExportReportToPdf("~/Kresun/Report/SuratPernyataanKesehatan.rpt"); // [BARU]
+    }
+
+    protected void rptButtonIdentitas(object sender, EventArgs e)
+    {
+        // [BARU] pilih file rpt berdasarkan sumber dana, default ke versi umum
+        string rptPath = HDSumberdana.Value == "BPRS HIK"
+            ? "~/Kresun/Report/SuratPernyataanPerbedaanIdentitasHIK.rpt"
+            : "~/Kresun/Report/SuratPernyataanPerbedaanIdentitas.rpt";
+
+        ExportReportToPdf(rptPath);
+    }
     private void SaveData()
     {
         gb.BeginTran("constrmf");

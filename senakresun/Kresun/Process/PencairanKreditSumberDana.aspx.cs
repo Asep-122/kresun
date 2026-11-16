@@ -2758,7 +2758,7 @@ public partial class AR_Process_PencairanKreditSumberDana: System.Web.UI.Page
                     PNLKELUARGA.Visible = false;
                     //PnlFooter.Visible = true;
                     btnCancel.Visible = true;
-                    PNLKARTU.Visible = true;
+                    // PNLKARTU.Visible = true;
                     Button2.Visible = false;
 
                     //ddldatasimulasi.SelectedValue = "B";
@@ -3146,7 +3146,7 @@ public partial class AR_Process_PencairanKreditSumberDana: System.Web.UI.Page
                                           .Replace(".", ",");
 
                         ddlprovisi.SelectedValue = provisi;
-                        ddlangsurandimuka.SelectedValue = txtangsurandimukakali.Text;
+                        ddlangsurandimuka.SelectedValue = ge.ListDataset.Tables[0].Rows[0]["angsuranmukaangsuran"].ToString();
                         ddlangsurandimukablokir.SelectedValue = txtangsuranblokirkali.Text;
                         txtmateraipcs.Text = kodematerai;
 
@@ -3459,7 +3459,7 @@ public partial class AR_Process_PencairanKreditSumberDana: System.Web.UI.Page
                     ddlmaterai.SelectedValue = "2";
                     ddlmaterai_SelectedIndexChanged(sender, e);
                     DdlAngsurandimuka();
-                    ddlangsurandimuka.SelectedValue = txtangsurandimukakali.Text;
+                    ddlangsurandimuka.SelectedValue = ge.ListDataset.Tables[0].Rows[0]["angsuranmukaangsuran"].ToString();
                     ddlangsurandimukablokir.SelectedValue = txtangsuranblokirkali.Text;
                     //PersenAngsuran();
                     //PersenSisaGaji();
@@ -3717,7 +3717,7 @@ public partial class AR_Process_PencairanKreditSumberDana: System.Web.UI.Page
             decimal hitung = 10000;
             decimal x = 0;
             ddlmaterai.Items.Clear();
-            for (int i = 1; i <= 5; i++)
+            for (int i = 1; i <= 20; i++)
             {
                 x = i * hitung;
                 ddlmaterai.Items.Add(new ListItem(x.ToString(), i.ToString()));
@@ -3744,7 +3744,7 @@ public partial class AR_Process_PencairanKreditSumberDana: System.Web.UI.Page
 
 
             ddlangsurandimuka.Items.Clear();
-            for (int i = 1; i <= 30; i++)
+            for (int i = 1; i <= 300; i++)
             {
                 ddlangsurandimuka.Items.Add(new ListItem(i.ToString(), i.ToString()));
 
@@ -3752,7 +3752,7 @@ public partial class AR_Process_PencairanKreditSumberDana: System.Web.UI.Page
             ddlangsurandimuka.Items.Insert(0, new ListItem("Pilih Angsuran Dimuka Angsuran", "0"));
 
             ddlangsurandimukablokir.Items.Clear();
-            for (int i = 1; i <= 30; i++)
+            for (int i = 1; i <= 300; i++)
             {
                 ddlangsurandimukablokir.Items.Add(new ListItem(i.ToString(), i.ToString()));
 
@@ -3760,7 +3760,7 @@ public partial class AR_Process_PencairanKreditSumberDana: System.Web.UI.Page
             ddlangsurandimukablokir.Items.Insert(0, new ListItem("Pilih Angsuran Blokir", "0"));
 
             ddlangsurandimukaasuransi.Items.Clear();
-            for (int i = 1; i <= 30; i++)
+            for (int i = 1; i <= 300; i++)
             {
                 ddlangsurandimukaasuransi.Items.Add(new ListItem(i.ToString(), i.ToString()));
 

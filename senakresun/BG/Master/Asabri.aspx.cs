@@ -1,12 +1,8 @@
 ﻿using DefaultClass;
 using EntitiesClass;
 using System;
-using System.Collections.Generic;
 using System.Data;
-using System.Globalization;
 using System.IO;
-using System.Linq;
-using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 
@@ -77,11 +73,16 @@ public partial class BG_Master_Asabri : System.Web.UI.Page
         pnlFilter.Visible = true;
         PnlFront.Visible = true;
         pnladd.Visible = false;
-        Grdtagihan.UseAccessibleHeader = true;
 
-        Grdtagihan.HeaderRow.TableSection = TableRowSection.TableHeader;
-        //Response.Redirect(Request.Url.AbsoluteUri);
+        // Tutup loader SETELAH panel benar-benar siap dirender
+        ScriptManager.RegisterStartupScript(
+            this,
+            this.GetType(),
+            "close-loader-after-back", "setTimeout(function () { if (window.hideLoading) hideLoading(); }, 300); ", 
+            true
+        );
     }
+
 
 
     protected void LinkButton1_Click(object sender, EventArgs e)
@@ -97,17 +98,7 @@ public partial class BG_Master_Asabri : System.Web.UI.Page
             //    CultureName = CultureInfo.CurrentCulture.TextInfo.CultureName;
             //    CultureName = "id-ID";
             //    BindGridEntity();
-
-
             //}
-            //GRData.UseAccessibleHeader = true;
-
-            //GRData.HeaderRow.TableSection = TableRowSection.TableHeader;
-
-
-
-          
-
 
             if (!IsPostBack)
             {
@@ -157,10 +148,15 @@ public partial class BG_Master_Asabri : System.Web.UI.Page
                 ddljenisjiwa.DataBind();
                 ddljenisjiwa.Items.Insert(0, new ListItem("Filter Jiwa", "ALL"));
 
-
-
-
             }
+
+            //if (Grdtagihan != null &&
+            //    Grdtagihan.Rows.Count > 0 &&
+            //    Grdtagihan.HeaderRow != null)
+            //{
+            //    Grdtagihan.UseAccessibleHeader = true;
+            //    Grdtagihan.HeaderRow.TableSection = TableRowSection.TableHeader;
+            //}
 
         }
         catch (System.Exception X)
@@ -170,44 +166,101 @@ public partial class BG_Master_Asabri : System.Web.UI.Page
 
         }
     }
-  
+
+    //public void BindGridEntity()
+    //{
+    //    try
+    //    {
+
+    //        DefaultClass.Global.SqlHelper[] var = new DefaultClass.Global.SqlHelper[9];
+    //        var[0] = gb.CreateSPParameter("@STATE", ParameterDirection.Input, SqlDbType.VarChar, 50, "BG_ASABRI", typeof(string));
+    //        var[1] = gb.CreateSPParameter("@produk", ParameterDirection.Input, SqlDbType.VarChar, 50, ddlcabangprodukAsrn.SelectedValue, typeof(string));
+    //        var[2] = gb.CreateSPParameter("@Kantorbayar", ParameterDirection.Input, SqlDbType.VarChar, 50, ddlKantor.SelectedValue, typeof(string));
+    //        var[3] = gb.CreateSPParameter("@jenispensiun", ParameterDirection.Input, SqlDbType.VarChar, 50, ddljenispensiun.SelectedValue, typeof(string));
+    //        var[4] = gb.CreateSPParameter("@jenisjiwa", ParameterDirection.Input, SqlDbType.VarChar, 50, ddljenisjiwa.SelectedValue, typeof(string));
+    //        var[5] = gb.CreateSPParameter("@jenisusia", ParameterDirection.Input, SqlDbType.VarChar, 50, ddljenisusia.SelectedValue, typeof(string));
+    //        var[6] = gb.CreateSPParameter("@alamat", ParameterDirection.Input, SqlDbType.VarChar, 100, txtalamat.Text, typeof(string));
+    //        var[7] = gb.CreateSPParameter("@nmdati4", ParameterDirection.Input, SqlDbType.VarChar, 100, txtnmdati4.Text, typeof(string));
+    //        var[8] = gb.CreateSPParameter("@kota", ParameterDirection.Input, SqlDbType.VarChar, 100, txtkotasearch.Text, typeof(string));
+
+
+    //        ge.ListDataset = gb.GetDataJustOutPut("BG_GetCabang_Login", var, "constrmf");
+
+    //        ge.ListDataset.Tables[0].DefaultView.Sort = "nopens asc";
+
+
+    //        Grdtagihan.DataSource = ge.ListDataset.Tables[0].DefaultView.ToTable();
+    //        Grdtagihan.DataBind();
+
+    //        Grdtagihan.UseAccessibleHeader = true;
+    //        Grdtagihan.HeaderRow.TableSection = TableRowSection.TableHeader;
+
+    //    }
+    //    catch (System.Exception X)
+    //    {
+    //        ScriptManager.RegisterStartupScript(this, this.GetType(), "Javascript", "javascript:SweetAlert('" + X.Message.ToString() + "');", true);
+    //        gb.SaveErroLog(X.Message.ToString(), Path.GetFileName(Request.Path), SessLoginID, Server.MapPath("~/ErrorLog/" + "ErrorLog" + DateTime.Now.ToString("MM") + DateTime.Now.ToString("yyyy") + ".xml"));
+
+    //    }
+
+    //}
+
     public void BindGridEntity()
     {
         try
         {
-
             DefaultClass.Global.SqlHelper[] var = new DefaultClass.Global.SqlHelper[9];
-        var[0] = gb.CreateSPParameter("@STATE", ParameterDirection.Input, SqlDbType.VarChar, 50, "BG_ASABRI", typeof(string));
-        var[1] = gb.CreateSPParameter("@produk", ParameterDirection.Input, SqlDbType.VarChar, 50, ddlcabangprodukAsrn.SelectedValue, typeof(string));
-        var[2] = gb.CreateSPParameter("@Kantorbayar", ParameterDirection.Input, SqlDbType.VarChar, 50, ddlKantor.SelectedValue, typeof(string));
-        var[3] = gb.CreateSPParameter("@jenispensiun", ParameterDirection.Input, SqlDbType.VarChar, 50, ddljenispensiun.SelectedValue, typeof(string));
-        var[4] = gb.CreateSPParameter("@jenisjiwa", ParameterDirection.Input, SqlDbType.VarChar, 50, ddljenisjiwa.SelectedValue, typeof(string));
-        var[5] = gb.CreateSPParameter("@jenisusia", ParameterDirection.Input, SqlDbType.VarChar, 50, ddljenisusia.SelectedValue, typeof(string));
-        var[6] = gb.CreateSPParameter("@alamat", ParameterDirection.Input, SqlDbType.VarChar, 100, txtalamat.Text, typeof(string));
-        var[7] = gb.CreateSPParameter("@nmdati4", ParameterDirection.Input, SqlDbType.VarChar, 100, txtnmdati4.Text, typeof(string));
-        var[8] = gb.CreateSPParameter("@kota", ParameterDirection.Input, SqlDbType.VarChar, 100, txtkotasearch.Text, typeof(string));
+            var[0] = gb.CreateSPParameter("@STATE", ParameterDirection.Input, SqlDbType.VarChar, 50, "BG_ASABRI", typeof(string));
+            var[1] = gb.CreateSPParameter("@produk", ParameterDirection.Input, SqlDbType.VarChar, 50, ddlcabangprodukAsrn.SelectedValue, typeof(string));
+            var[2] = gb.CreateSPParameter("@Kantorbayar", ParameterDirection.Input, SqlDbType.VarChar, 50, ddlKantor.SelectedValue, typeof(string));
+            var[3] = gb.CreateSPParameter("@jenispensiun", ParameterDirection.Input, SqlDbType.VarChar, 50, ddljenispensiun.SelectedValue, typeof(string));
+            var[4] = gb.CreateSPParameter("@jenisjiwa", ParameterDirection.Input, SqlDbType.VarChar, 50, ddljenisjiwa.SelectedValue, typeof(string));
+            var[5] = gb.CreateSPParameter("@jenisusia", ParameterDirection.Input, SqlDbType.VarChar, 50, ddljenisusia.SelectedValue, typeof(string));
+            var[6] = gb.CreateSPParameter("@alamat", ParameterDirection.Input, SqlDbType.VarChar, 100, txtalamat.Text, typeof(string));
+            var[7] = gb.CreateSPParameter("@nmdati4", ParameterDirection.Input, SqlDbType.VarChar, 100, txtnmdati4.Text, typeof(string));
+            var[8] = gb.CreateSPParameter("@kota", ParameterDirection.Input, SqlDbType.VarChar, 100, txtkotasearch.Text, typeof(string));
 
+            ge.ListDataset = gb.GetDataJustOutPut("BG_GetCabang_Login", var, "constrmf");
 
-        ge.ListDataset = gb.GetDataJustOutPut("BG_GetCabang_Login", var, "constrmf");
+            DataTable dt =
+                ge.ListDataset != null &&
+                ge.ListDataset.Tables.Count > 0
+                    ? ge.ListDataset.Tables[0]
+                    : new DataTable();
 
-        ge.ListDataset.Tables[0].DefaultView.Sort = "nopens asc";
+            dt.DefaultView.Sort = "nopens asc";
 
-
-        Grdtagihan.DataSource = ge.ListDataset.Tables[0].DefaultView.ToTable();
-        Grdtagihan.DataBind();
-
-        Grdtagihan.UseAccessibleHeader = true;
-
-        Grdtagihan.HeaderRow.TableSection = TableRowSection.TableHeader;
-
+            Grdtagihan.DataSource = dt;
+            Grdtagihan.DataBind();
         }
-        catch (System.Exception X)
+        catch (Exception X)
         {
-            ScriptManager.RegisterStartupScript(this, this.GetType(), "Javascript", "javascript:SweetAlert('" + X.Message.ToString() + "');", true);
-            gb.SaveErroLog(X.Message.ToString(), Path.GetFileName(Request.Path), SessLoginID, Server.MapPath("~/ErrorLog/" + "ErrorLog" + DateTime.Now.ToString("MM") + DateTime.Now.ToString("yyyy") + ".xml"));
+            ScriptManager.RegisterStartupScript(
+                this,
+                this.GetType(),
+                "err",
+                "SweetAlert('" + X.Message.Replace("'", "") + "');",
+                true
+            );
 
+            gb.SaveErroLog(
+                X.Message,
+                Path.GetFileName(Request.Path),
+                SessLoginID,
+                Server.MapPath("~/ErrorLog/ErrorLog" + DateTime.Now.ToString("MMyyyy") + ".xml")
+            );
         }
+    }
 
+
+    protected void Grdtagihan_PreRender(object sender, EventArgs e)
+    {
+        GridView grid = sender as GridView;
+        if (grid == null || grid.HeaderRow == null)
+            return;
+
+        grid.UseAccessibleHeader = true;
+        grid.HeaderRow.TableSection = TableRowSection.TableHeader;
     }
 
 
@@ -221,7 +274,7 @@ public partial class BG_Master_Asabri : System.Web.UI.Page
     }
     protected void ddlcabang_SelectedIndexChanged(object sender, EventArgs e)
     {
-        
+
         DefaultClass.Global.SqlHelper[] var1 = new DefaultClass.Global.SqlHelper[4];
         var1[0] = gb.CreateSPParameter("@STATE", ParameterDirection.Input, SqlDbType.VarChar, 50, "PRODUKASABARI", typeof(string));
         var1[1] = gb.CreateSPParameter("@Kdpersh", ParameterDirection.Input, SqlDbType.VarChar, 30, SessKdpersh, typeof(string));
@@ -235,6 +288,15 @@ public partial class BG_Master_Asabri : System.Web.UI.Page
         ddlcabangprodukAsrn.DataValueField = "kdcabang";
         ddlcabangprodukAsrn.DataBind();
         ddlcabangprodukAsrn.Items.Insert(0, new ListItem("Filter Produk", "ALL"));
+
+        //if (Grdtagihan != null &&
+        //    Grdtagihan.Rows.Count > 0 &&
+        //    Grdtagihan.HeaderRow != null)
+        //{
+        //    Grdtagihan.UseAccessibleHeader = true;
+        //    Grdtagihan.HeaderRow.TableSection = TableRowSection.TableHeader;
+        //}
+
     }
 
     protected void btnSimpan_Click(object sender, EventArgs e)
@@ -273,9 +335,9 @@ public partial class BG_Master_Asabri : System.Web.UI.Page
         //    var[9] = gb.CreateSPParameter("@STATE", ParameterDirection.Input, SqlDbType.VarChar, 50, STATE, typeof(string));
         //    var[10] = gb.CreateSPParameter("@ErrMsg", ParameterDirection.Output, SqlDbType.VarChar, 8000, ParameterDirection.Output, typeof(string));
 
-          
+
         //        ge.ListDataset = gb.GetDataJustOutPut("SN_PRODUK", var, "constrmf");
-             
+
 
 
         //    if (ge.ListDataset.Tables[0].Rows[0][0].ToString().Contains("Success"))
@@ -307,35 +369,43 @@ public partial class BG_Master_Asabri : System.Web.UI.Page
     }
     protected void lnkCari_Click(object sender, EventArgs e)
     {
-   
+        if (ddlcabang.SelectedIndex == 0)
+        {
+            ScriptManager.RegisterStartupScript(this, this.GetType(), "Javascript", "javascript:SweetAlert('Area tidak boleh kosong');", true);
+            return;
+        }
 
-      
+        if (ddlcabangprodukAsrn.SelectedIndex == 0)
+        {
+            ScriptManager.RegisterStartupScript(this, this.GetType(), "Javascript", "javascript:SweetAlert('Cabang Taspen tidak boleh kosong');", true);
+            return;
+        }
 
+        //if (ddlKantor.Text.Length == 0)
+        //{
+        //    ScriptManager.RegisterStartupScript(this, this.GetType(), "Javascript", "javascript:SweetAlert('Kantor Bayar tidak boleh kosong');", true);
+        //    return;
+        //}
 
+        //BindGridEntity();
 
-
-            if (ddlcabangprodukAsrn.Text.Length == 0)
-            {
-                ScriptManager.RegisterStartupScript(this, this.GetType(), "Javascript", "javascript:SweetAlert('Cabang Taspen tidak boleh kosong');", true);
-                return;
-            }
-
-            if (ddlcabang.Text.Length == 0)
-            {
-                ScriptManager.RegisterStartupScript(this, this.GetType(), "Javascript", "javascript:SweetAlert('Area tidak boleh kosong');", true);
-                return;
-            }
-            //if (ddlKantor.Text.Length == 0)
-            //{
-            //    ScriptManager.RegisterStartupScript(this, this.GetType(), "Javascript", "javascript:SweetAlert('Kantor Bayar tidak boleh kosong');", true);
-            //    return;
-            //}
+        //ScriptManager.RegisterStartupScript(
+        //    this,
+        //    this.GetType(),
+        //    "init-dt",
+        //    "InitGridTagihan();",
+        //    true
+        //);
 
         BindGridEntity();
 
+        ScriptManager.RegisterStartupScript(
+            this,
+            this.GetType(), "open-modal", "jv_openModal_root(); setTimeout(function(){ InitGridTagihan(); }, 200); ",
+            true
+        );
 
-   
-       
+
         ScriptManager.RegisterStartupScript(this, this.GetType(), "Javascript", "javascript:jv_openModal_root();", true);
     }
     protected void ddlcabangprodukAsrn_SelectedIndexChanged(object sender, EventArgs e)
@@ -392,21 +462,28 @@ public partial class BG_Master_Asabri : System.Web.UI.Page
         ddlKantor.DataBind();
         ddlKantor.Items.Insert(0, new ListItem("Filter K Bayar", "ALL"));
 
+        //if (Grdtagihan != null &&
+        //    Grdtagihan.Rows.Count > 0 &&
+        //    Grdtagihan.HeaderRow != null)
+        //{
+        //    Grdtagihan.UseAccessibleHeader = true;
+        //    Grdtagihan.HeaderRow.TableSection = TableRowSection.TableHeader;
+        //}
+
+
     }
     public void TampilFormTaspen(string xnourut)
     {
         string query = "";
 
-        
+
         DefaultClass.Global.SqlHelper[] Paramsc = new DefaultClass.Global.SqlHelper[1];
         Paramsc[0] = gb.CreateSPParameter("@Nosystem", ParameterDirection.Input, SqlDbType.VarChar, 50, xnourut, typeof(string));
 
         //ge.ListDataTable = gb.GetDataJustOutPut("dbo.BG_Get_Transaksi_TASPEN", Paramsc, "constrmf").Tables[0];
         ge.ListDataset = gb.GetDataJustOutPut("BG_Get_Transaksi_ASABRI", Paramsc, "constrmf");
         if (ge.ListDataset.Tables[0].Rows.Count > 0)
-        {        
-            
-    
+        {
 
             txtnopensasbri.Text = ge.ListDataset.Tables[0].Rows[0]["nopens"].ToString();
             txtnrpasbri.Text = ge.ListDataset.Tables[0].Rows[0]["nrp"].ToString();
@@ -450,29 +527,52 @@ public partial class BG_Master_Asabri : System.Web.UI.Page
     }
 
 
+    //protected void Grdtagihan_RowCommand(object sender, GridViewCommandEventArgs e)
+    //{
+
+    //    string urut;
+    //    urut = "";
+    //    switch (e.CommandName)
+    //    {
+
+    //        case "VIEW":
+
+    //            urut = ((Label)Grdtagihan.Rows[Convert.ToInt32(e.CommandArgument)].FindControl("lblnourut")).Text;
+    //            pnlFilter.Visible = false;
+    //            PnlFront.Visible = false;
+    //            pnladd.Visible = true;
+
+    //            Grdtagihan.UseAccessibleHeader = true;
+    //            Grdtagihan.HeaderRow.TableSection = TableRowSection.TableHeader;
+
+    //            TampilFormTaspen(urut);
+    //            ScriptManager.RegisterStartupScript(this, this.GetType(), "Javascript", "javascript:jv_openModal_root();", true);
+    //            break;
+
+
+    //    }
+    //}
+
     protected void Grdtagihan_RowCommand(object sender, GridViewCommandEventArgs e)
     {
+        if (e.CommandName != "VIEW") return;
 
-        string urut;
-        urut = "";
-        switch (e.CommandName)
-        {
+        string urut = Convert.ToString(e.CommandArgument);
+        if (string.IsNullOrEmpty(urut)) return;
 
-                case "VIEW":
+        pnlFilter.Visible = false;
+        PnlFront.Visible = false;
+        pnladd.Visible = true;
 
-                urut = ((Label)Grdtagihan.Rows[Convert.ToInt32(e.CommandArgument)].FindControl("lblnourut")).Text;
-                pnlFilter.Visible = false;
-                PnlFront.Visible = false;
-                pnladd.Visible = true;
-                Grdtagihan.UseAccessibleHeader = true;
+        TampilFormTaspen(urut);
 
-                Grdtagihan.HeaderRow.TableSection = TableRowSection.TableHeader;
-                TampilFormTaspen(urut);
-                ScriptManager.RegisterStartupScript(this, this.GetType(), "Javascript", "javascript:jv_openModal_root();", true);
-                break;
-
-
-        }
+        ScriptManager.RegisterStartupScript(
+            this,
+            this.GetType(),
+            "open-modal",
+            "jv_openModal_root();",
+            true
+        );
     }
 
 }

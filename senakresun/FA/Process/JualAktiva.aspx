@@ -10,7 +10,7 @@
     <meta content="Coderthemes" name="author" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
 
-     <!-- Plugins css-->
+    <!-- Plugins css-->
     <link href="/plugins/bootstrap-select/css/bootstrap-select.min.css" rel="stylesheet" />
 
     <!-- App css -->
@@ -37,25 +37,25 @@
 
     <script src="/Javascript/jquery-ui.js"></script>
 
-        <!-- Toastr css -->
+    <!-- Toastr css -->
     <link href="/plugins/jquery-toastr/jquery.toast.min.css" rel="stylesheet" />
-    
-        <!-- Modal -->
+
+    <!-- Modal -->
     <link href="/plugins/custombox/css/custombox.min.css" rel="stylesheet" />
-    
+
     <!-- Tooltipster css -->
     <link rel="stylesheet" href="/plugins/tooltipster/tooltipster.bundle.min.css" />
-        <!-- DataTables -->
+    <!-- DataTables -->
     <link href="/plugins/datatables/dataTables.bootstrap4.min.css" rel="stylesheet" type="text/css" />
     <link href="/plugins/datatables/buttons.bootstrap4.min.css" rel="stylesheet" type="text/css" />
     <!-- Responsive datatable examples -->
     <link href="/plugins/datatables/responsive.bootstrap4.min.css" rel="stylesheet" type="text/css" />
 
 
-   
-   
+
+
     <script type="text/javascript">
-         function Alert(h, t, p, i, fr) {
+        function Alert(h, t, p, i, fr) {
             setTimeout(function () {
                 $.toast({
                     heading: h,
@@ -70,7 +70,7 @@
                             setTimeout(function () { <%=btnreload()%>; }, 50);    //Save dan Edit
                         }
 
-                         if (fr == '2') {
+                        if (fr == '2') {
                             setTimeout(function () { <%=btnafterDelete()%>; }, 50); //Delete
                         }
                     }
@@ -187,7 +187,7 @@
             z = x * y;
             document.getElementById('txtjmlrp').value = z;
             document.getElementById('hfjmlrp').value = z;
-        } 
+        }
 
         function SweetAlert(errMsg) {
 
@@ -208,8 +208,8 @@
                 swal(
                     {
                         title: errMsg,
-                        text : "Kekurangan Debit atau kredit anda "+ kurang,
-                        type : "warning",
+                        text: "Kekurangan Debit atau kredit anda " + kurang,
+                        type: "warning",
                         confirmButtonClass: 'btn btn-confirm'
                     }
                 ).catch(swal.noop)
@@ -217,11 +217,11 @@
 
         }
 
-           function stringToArray(items) {
+        function stringToArray(items) {
             return items.replace(/'/g, '"');
         } // "
 
-        
+
 
         $(document).ready(InIEvent);
         function InIEvent() {
@@ -232,7 +232,7 @@
                 animation: 'grow'
             });
 
-            
+
             $('#txttglptkp').datepicker({
                 format: 'dd-mm-yyyy',
                 autoclose: true,
@@ -451,21 +451,22 @@
             return false;
         }
     </script>
-     <style type="text/css">
+    <style type="text/css">
         .form-control {
         }
     </style>
 </head>
 <body>
     <form id="form1" runat="server">
-        <asp:ScriptManager ID="ScriptManager1" runat="server"></asp:ScriptManager> 
+        <asp:ScriptManager ID="ScriptManager1" runat="server"></asp:ScriptManager>
         <script type="text/javascript">
             Sys.WebForms.PageRequestManager.getInstance().add_endRequest(InIEvent);
         </script>
         <asp:UpdatePanel ID="UpdatePanel1" runat="server" UpdateMode="Conditional">
             <ContentTemplate>
-                <asp:LinkButton ID="LinkButton1" runat="server" OnClick="LinkButton1_Click"></asp:LinkButton>   <!-- delete  -->
-                 <div class="container-fluid">
+                <asp:LinkButton ID="LinkButton1" runat="server" OnClick="LinkButton1_Click"></asp:LinkButton>
+                <!-- delete  -->
+                <div class="container-fluid">
                     <div class="row">
                         <div class="col-sm-12">
                             <div class="page-title-box">
@@ -481,51 +482,51 @@
                             </div>
                         </div>
                     </div>
-                     <!-- Panel Filter -->
+                    <!-- Panel Filter -->
                     <asp:Panel ID="pnlFilter" Visible="false" runat="server">
                         <div class="row">
                             <div class="col-12">
                                 <div class="card-box table-responsive">
                                     <h4 class="m-t-0 header-title">Filter</h4>
                                     <p class="text-muted font-14 m-b-30">
-                                    KeyTable provides Excel like cell navigation on any table. Events (focus, blur, action etc) can be assigned to individual cells, columns, rows or all cells.
+                                        KeyTable provides Excel like cell navigation on any table. Events (focus, blur, action etc) can be assigned to individual cells, columns, rows or all cells.
                                     </p>
                                 </div>
                             </div>
                         </div>
                     </asp:Panel>
-                     <!-- Panel Header -->
+                    <!-- Panel Header -->
                     <asp:Panel ID="pnlHeader" runat="server">
                         <div class="row">
-                           <div class="col-12">
-                               <div class="card-box table-responsive">
-                                  <!--  <h4 class="m-t-0 header-title">Header</h4>-->
-                                   <asp:Button ID="btnAdd" class="btn btn-success waves-light text-white" runat="server" Text="Add Kode Aktiva" OnClick="btnAdd_Click" />
-                               </div>
-                           </div>
+                            <div class="col-12">
+                                <div class="card-box table-responsive">
+                                    <!--  <h4 class="m-t-0 header-title">Header</h4>-->
+                                    <asp:Button ID="btnAdd" class="btn btn-success waves-light text-white" runat="server" Text="Add Kode Aktiva" OnClick="btnAdd_Click" />
+                                </div>
+                            </div>
                         </div>
                     </asp:Panel>
-                     <!-- Panel Front -->
+                    <!-- Panel Front -->
                     <asp:Panel ID="PnlFront" runat="server">
                         <div class="row">
                             <div class="col-md-12">
                                 <div class="card-box">
-                                    <h4 class="m-t-0 header-title">Data master Penjualan Aktiva </h4>                           
+                                    <h4 class="m-t-0 header-title">Data master Penjualan Aktiva </h4>
                                     <div class="form-row">
                                         <div class="form-group" style="width: 100%;">
-                                            <asp:GridView ID="GRData" runat="server" CssClass="table table-bordered table-striped table-hover js-basic-example dataTable" ShowHeaderWhenEmpty="True"  OnRowCommand="GRData_RowCommand"  AutoGenerateColumns="False" Width="625px">
+                                            <asp:GridView ID="GRData" runat="server" CssClass="table table-bordered table-striped table-hover js-basic-example dataTable" ShowHeaderWhenEmpty="True" OnRowCommand="GRData_RowCommand" AutoGenerateColumns="False" Width="625px">
                                                 <Columns>
                                                     <asp:TemplateField HeaderText="Kode Aktiva">
                                                         <ItemTemplate>
                                                             <asp:Label ID="lblkdaktiva" runat="server" Text='<%#DataBinder.Eval(Container.DataItem, "KodeAktiva")%>'></asp:Label>
-                                                         </ItemTemplate>
+                                                        </ItemTemplate>
                                                         <HeaderStyle Height="30px" CssClass="align-center"></HeaderStyle>
                                                         <ItemStyle HorizontalAlign="Center"></ItemStyle>
                                                     </asp:TemplateField>
                                                     <asp:TemplateField HeaderText="Nama Aktiva">
                                                         <ItemTemplate>
                                                             <asp:Label ID="lblnmaktiva" runat="server" Text='<%#DataBinder.Eval(Container.DataItem, "NamaAktiva")%>'></asp:Label>
-                                                         </ItemTemplate>
+                                                        </ItemTemplate>
                                                         <HeaderStyle Height="30px" CssClass="align-center"></HeaderStyle>
                                                         <ItemStyle HorizontalAlign="Center"></ItemStyle>
                                                     </asp:TemplateField>
@@ -587,19 +588,19 @@
                                                     </asp:TemplateField>
                                                     <asp:TemplateField HeaderText="Tanggal Mulai Susut">
                                                         <ItemTemplate>
-                                                            <asp:Label ID="lblmulaisusut" runat="server" Format="yyyy-mm-dd"  Text='<%#DataBinder.Eval(Container.DataItem, "tglawalSusut","{0:dd-MM-yyyy}")%>'></asp:Label>
+                                                            <asp:Label ID="lblmulaisusut" runat="server" Format="yyyy-mm-dd" Text='<%#DataBinder.Eval(Container.DataItem, "tglawalSusut","{0:dd-MM-yyyy}")%>'></asp:Label>
                                                         </ItemTemplate>
                                                         <HeaderStyle Height="30px" CssClass="align-center"></HeaderStyle>
                                                         <ItemStyle HorizontalAlign="Left"></ItemStyle>
                                                     </asp:TemplateField>
                                                     <asp:TemplateField HeaderText="Tanggal Akhir Susut">
                                                         <ItemTemplate>
-                                                            <asp:Label ID="lblakhirsusut" runat="server" Format="dd-mm-yyyy"  Text='<%#DataBinder.Eval(Container.DataItem, "tglsudahSusut","{0:dd-MM-yyyy}")%>'></asp:Label>
+                                                            <asp:Label ID="lblakhirsusut" runat="server" Format="dd-mm-yyyy" Text='<%#DataBinder.Eval(Container.DataItem, "tglsudahSusut","{0:dd-MM-yyyy}")%>'></asp:Label>
                                                         </ItemTemplate>
                                                         <HeaderStyle Height="30px" CssClass="align-center"></HeaderStyle>
                                                         <ItemStyle HorizontalAlign="Left"></ItemStyle>
                                                     </asp:TemplateField>
-                                                    <asp:TemplateField HeaderText="Action" >
+                                                    <asp:TemplateField HeaderText="Action">
                                                         <HeaderStyle Width="10%" CssClass="text-center"></HeaderStyle>
                                                         <ItemStyle HorizontalAlign="Center"></ItemStyle>
                                                         <ItemTemplate>
@@ -611,273 +612,278 @@
                                                 </Columns>
                                             </asp:GridView>
                                         </div>
-                                    </div> 
+                                    </div>
                                 </div>
                             </div>
                         </div>
                     </asp:Panel>
-                     <!-- Panel Edit -->
+                    <!-- Panel Edit -->
                     <asp:Panel ID="pnladd" Visible="false" runat="server">
                         <div class="row clearfix">
                             <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
-                                
+
                                 <div class="card-box">
                                     <div class="form-row">
                                         <%--//kiri--%>
-                                          <asp:HiddenField ID="hdmsusut" runat="server" />
+                                        <asp:HiddenField ID="hdmsusut" runat="server" />
                                         <asp:HiddenField ID="hdmtahun" runat="server" />
                                         <div class="form-group col-md-6">
-                                             <div class="form-row">
-									        <div class="form-group col-md-6">
-                                                <label class="col-form-label">No. Bukti</label>
-                                                <asp:TextBox ID="txtNoBukti" CssClass="form-control" runat="server" MaxLength="20" Enabled ="false"></asp:TextBox>
+                                            <div class="form-row">
+                                                <div class="form-group col-md-6">
+                                                    <label class="col-form-label">No. Bukti</label>
+                                                    <asp:TextBox ID="txtNoBukti" CssClass="form-control" runat="server" MaxLength="20" Enabled="false"></asp:TextBox>
+                                                </div>
+                                                <div class="form-group col-md-6">
+                                                    <label class="col-form-label">Type Transaksi</label>
+                                                    <asp:DropDownList ID="ddltype" Enabled="false" CssClass="selectpicker show-tick" runat="server" data-style="btn-custom" AutoPostBack="true" OnSelectedIndexChanged="ddltype_SelectedIndexChanged"></asp:DropDownList>
+                                                    <asp:TextBox ID="txttype" Enabled="false" CssClass="form-control" runat="server"></asp:TextBox>
+                                                </div>
                                             </div>
-									        <div class="form-group col-md-6">
-                                                <label class="col-form-label">Type Transaksi</label>
-                                                <asp:DropDownList ID="ddltype" Enabled="false" CssClass="selectpicker show-tick" runat="server" data-style="btn-custom" AutoPostBack="true"  OnSelectedIndexChanged ="ddltype_SelectedIndexChanged"   ></asp:DropDownList>   
-										        <asp:TextBox ID="txttype" Enabled ="false" CssClass="form-control"  runat="server"></asp:TextBox>
-                                            </div>
-                                                 </div>
 
-                                             <div class="form-row">
-                                            <div class="form-group col-md-3">
-                                                <asp:label ID="Label2" runat="server"  class="col-form-label">Tanggal Transaksi</asp:label>
-                                                <asp:TextBox ID="txttgltransaksi"  CssClass="form-control" runat="server" AutoPostBack="true" OnTextChanged="txtdate_TextChanged"  ></asp:TextBox>
+                                            <div class="form-row">
+                                                <div class="form-group col-md-3">
+                                                    <asp:Label ID="Label2" runat="server" class="col-form-label">Tanggal Transaksi</asp:Label>
+                                                    <asp:TextBox ID="txttgltransaksi" CssClass="form-control" runat="server" AutoPostBack="true" OnTextChanged="txtdate_TextChanged"></asp:TextBox>
+                                                </div>
+                                                
+                                                <div class="form-group col-md-3">
+                                                    <asp:Label ID="lblKdBank" runat="server" class="col-form-label">Kode Bank</asp:Label>
+                                                    <asp:DropDownList ID="ddlKdBank" CssClass="selectpicker show-tick" runat="server" data-style="btn-custom"></asp:DropDownList>
+                                                </div>
+                                                <div class="form-group col-md-3">
+                                                    <asp:Label ID="lblmulaisusut" runat="server" Visible="false" class="col-form-label">Tanggal Mulai Susut</asp:Label>
+                                                    <asp:TextBox ID="txtmulaisusut" Visible="false" CssClass="form-control" runat="server" AutoPostBack="true" OnTextChanged="txtmulaisusut_TextChanged"></asp:TextBox>
+
+                                                </div>
+                                                <div class="form-group col-md-3">
+                                                    <asp:Label ID="lbltglakhirsusut" runat="server" Visible="false" class="col-form-label">Tanggal Akhir Susut</asp:Label>
+                                                    <asp:TextBox ID="txtakhirsusut" Visible="false" CssClass="form-control" runat="server" Enabled="true"></asp:TextBox>
+                                                </div>
                                             </div>
-									        <div class="form-group col-md-3">
-                                                <asp:label ID="lblmulaisusut" runat="server" Visible="false" class="col-form-label">Tanggal Mulai Susut</asp:label>
-                                                <asp:TextBox ID="txtmulaisusut" Visible="false"  CssClass ="form-control" runat="server"  AutoPostBack="true"  OnTextChanged="txtmulaisusut_TextChanged"></asp:TextBox>
-                                            
+                                            <div class="form-row">
+                                                <div class="form-group col-md-6">
+                                                    <asp:Label ID="lblumur" runat="server" Visible="false" class="col-form-label">Umur Ekonomis (dalam Tahun)</asp:Label>
+                                                    <asp:TextBox ID="txtumur" Visible="false" CssClass="form-control" runat="server" MaxLength="3" onkeypress="return isnumerickey(event);" AutoPostBack="true" OnTextChanged="txtumur_TextChanged" Enabled="false"></asp:TextBox>
+                                                </div>
+                                                <div class="form-group col-md-6">
+                                                    <asp:Label ID="lblmasamanfaat" runat="server" Visible="false" class="col-form-label">Masa Manfaat (dalam Bulan)</asp:Label>
+                                                    <asp:TextBox ID="txtmasa" Visible="false" Enabled="false" CssClass="form-control" onkeypress="return isnumerickey(event);" runat="server" MaxLength="16" AutoPostBack="true" OnTextChanged="txtmasa_TextChanged"></asp:TextBox>
+                                                </div>
                                             </div>
-                                                 <div class="form-group col-md-3">
-                                                 <asp:label id="lbltglakhirsusut" runat="server" Visible="false" class="col-form-label">Tanggal Akhir Susut</asp:label>
-                                                 <asp:TextBox ID="txtakhirsusut" Visible="false"   CssClass="form-control" runat="server"  enabled ="true" ></asp:TextBox>
-                                            </div>
-                                                 </div>
-                                             <div class="form-row">
-                                            <div class="form-group col-md-6">
-                                                 <asp:label ID="lblumur" runat="server" Visible="false" class="col-form-label">Umur Ekonomis (dalam Tahun)</asp:label>
-                                                 <asp:TextBox ID="txtumur" Visible="false" CssClass="form-control"  runat="server" MaxLength="3"  onkeypress="return isnumerickey(event);"  AutoPostBack="true"   OnTextChanged="txtumur_TextChanged" Enabled="false"></asp:TextBox>
-                                            </div>
-                                            <div class="form-group col-md-6">
-                                                <asp:label id="lblmasamanfaat" runat="server" Visible="false" class="col-form-label">Masa Manfaat (dalam Bulan)</asp:label>
-                                                <asp:TextBox ID="txtmasa" visible="false"  Enabled="false" CssClass="form-control" onkeypress="return isnumerickey(event);" runat="server" MaxLength="16" AutoPostBack="true"   OnTextChanged="txtmasa_TextChanged"></asp:TextBox>
-                                            </div>
-                                                 </div>
-                                             <div class="form-row">
+                                            <div class="form-row">
                                                 <div class="form-group col-md-4">
-                                                <asp:label id="lblhargaperolehan" runat="server" Visible="false" class="col-form-label" >Harga Perolehan</asp:label>
-                                                <asp:TextBox ID="txtharga" Visible ="false" onkeyup="javascript:this.value=Comma(this.value);"  Text="0" onkeypress="return isnumerickey(event);"   onblur="checkTextField1(this);" CssClass="form-control autonumber"  runat="server" MaxLength="16" AutoPostBack="true"  OnTextChanged="txtharga_TextChanged" ></asp:TextBox>
+                                                    <asp:Label ID="lblhargaperolehan" runat="server" Visible="false" class="col-form-label">Harga Perolehan</asp:Label>
+                                                    <asp:TextBox ID="txtharga" Visible="false" onkeyup="javascript:this.value=Comma(this.value);" Text="0" onkeypress="return isnumerickey(event);" onblur="checkTextField1(this);" CssClass="form-control autonumber" runat="server" MaxLength="16" AutoPostBack="true" OnTextChanged="txtharga_TextChanged"></asp:TextBox>
+                                                </div>
+                                                <div class="form-group col-md-4">
+                                                    <asp:Label ID="lblakumulasi" Visible="false" runat="server" class="col-form-label">Akumulasi Susut</asp:Label>
+                                                    <asp:TextBox ID="txtakumulasisusut" Visible="false" onkeyup="javascript:this.value=Comma(this.value);" Text="0" onkeypress="return isnumerickey(event);" onblur="checkTextField1(this);" CssClass="form-control autonumber" runat="server" MaxLength="16" AutoPostBack="true" OnTextChanged="txtakumulasisusut_TextChanged"></asp:TextBox>
+                                                </div>
+                                                <div class="form-group col-md-4">
+                                                    <asp:Label ID="lblnilai" runat="server" Visible="false" class="col-form-label">Nilai Residu</asp:Label>
+                                                    <asp:TextBox ID="txtResidu" Visible="false" onkeyup="javascript:this.value=Comma(this.value);" Text="0" onkeypress="return isnumerickey(event);" onblur="checkTextField1(this);" CssClass="form-control autonumber" runat="server" MaxLength="16" AutoPostBack="true" OnTextChanged="txtresidu_TextChanged"></asp:TextBox>
+                                                </div>
                                             </div>
-                                            <div class="form-group col-md-4">
-                                                <asp:label ID="lblakumulasi" Visible ="false" runat="server" class="col-form-label">Akumulasi Susut</asp:label> 
-                                                <asp:TextBox ID="txtakumulasisusut" Visible ="false" onkeyup="javascript:this.value=Comma(this.value);"  Text="0" onkeypress="return isnumerickey(event);" onblur="checkTextField1(this);" CssClass="form-control autonumber"  runat="server" MaxLength="16" AutoPostBack="true"  OnTextChanged="txtakumulasisusut_TextChanged"></asp:TextBox>
-                                            </div>
-                                            <div class="form-group col-md-4">
-                                                <asp:label id="lblnilai" runat="server" Visible="false" class="col-form-label">Nilai Residu</asp:label>
-                                                <asp:TextBox ID="txtResidu" Visible ="false"  onkeyup="javascript:this.value=Comma(this.value);"   Text="0" onkeypress="return isnumerickey(event);" onblur="checkTextField1(this);" CssClass="form-control autonumber"  runat="server" MaxLength="16" AutoPostBack="true"  OnTextChanged="txtresidu_TextChanged" ></asp:TextBox>
-                                            </div>
-                                            </div>
-                                             <div class="form-row">
-                                            	    <div class="form-group col-md-6">
-                                                <asp:label ID="lbluniversal" Visible ="false" runat="server" class="col-form-label"></asp:label>
-                                                <asp:TextBox ID="txtbeli" Visible="false" Text="0" CssClass="form-control" required="required" runat="server" MaxLength="50" onkeypress="return kepo(event);"></asp:TextBox>
-                                            </div>
-                                            <div class="form-group col-md-6">
-                                                <asp:label ID="lbltanggalbeli" Visible ="false" runat="server" class="col-form-label">Tanggal Beli Pertama</asp:label>
-                                                <asp:TextBox ID="txttglpertama" Visible ="false"  CssClass="form-control" runat="server"  ></asp:TextBox>
-                                            </div>
-										    <div class="form-group col-md-6">
-                                                <asp:label ID="lbltanggalbeliakhir" Visible ="false" runat="server" class="col-form-label">Tanggal Beli Akhir</asp:label>
-                                                <asp:TextBox ID="txttglbeliakhir" Visible ="false"  CssClass="form-control" runat="server"  Type="date"></asp:TextBox>
-                                            </div>
-                                            </div>
-
-                                              <div class="form-group">
-                                                <asp:label ID="lblhargapembelian" Visible ="false" runat="server" class="col-form-label">Harga Pembelian</asp:label>
-                                                <asp:TextBox ID="txthargapembelian" Text="0" Visible ="false" onkeyup="javascript:this.value=Comma(this.value);" onblur="checkTextField1(this);" CssClass="form-control"  runat="server" MaxLength="16" ></asp:TextBox>
-                                            </div>
-                                            <div class="form-group">
-                                                <asp:label ID="lblpenambahanharga" Visible ="false" runat="server" class="col-form-label">Penambahan Harga</asp:label>
-                                                <asp:TextBox ID="txtpenambahanharga" Text="0" Visible ="false" onkeyup="javascript:this.value=Comma(this.value);" onblur="checkTextField1(this);" CssClass="form-control"  runat="server" MaxLength="16">0</asp:TextBox>
-                                            </div>
-                                            <div class="form-group">
-                                                <asplabel ID="lblpenguranganharga" Visible ="false" runat="server" class="col-form-label">Pengurangan Harga</asplabel>
-                                                <asp:TextBox ID="txtpenguranganharga" Text="0" Visible ="false" onkeyup="javascript:this.value=Comma(this.value);" onblur="checkTextField1(this);" CssClass="form-control"  runat="server" MaxLength="16">0</asp:TextBox>
+                                            <div class="form-row">
+                                                <div class="form-group col-md-6">
+                                                    <asp:Label ID="lbluniversal" Visible="false" runat="server" class="col-form-label"></asp:Label>
+                                                    <asp:TextBox ID="txtbeli" Visible="false" Text="0" CssClass="form-control" required="required" runat="server" MaxLength="50" onkeypress="return kepo(event);"></asp:TextBox>
+                                                </div>
+                                                <div class="form-group col-md-6">
+                                                    <asp:Label ID="lbltanggalbeli" Visible="false" runat="server" class="col-form-label">Tanggal Beli Pertama</asp:Label>
+                                                    <asp:TextBox ID="txttglpertama" Visible="false" CssClass="form-control" runat="server"></asp:TextBox>
+                                                </div>
+                                                <div class="form-group col-md-6">
+                                                    <asp:Label ID="lbltanggalbeliakhir" Visible="false" runat="server" class="col-form-label">Tanggal Beli Akhir</asp:Label>
+                                                    <asp:TextBox ID="txttglbeliakhir" Visible="false" CssClass="form-control" runat="server" Type="date"></asp:TextBox>
+                                                </div>
                                             </div>
 
                                             <div class="form-group">
-                                                <asp:label id="lblketerangan" runat="server" Visible="false" class="col-form-label">Keterangan</asp:label>
-                                                <asp:TextBox CssClass="form-control"  Visible="false" ID="txtketerangan" MaxLength="40" parsley-trigger="change"   runat="server" TextMode="MultiLine"></asp:TextBox>
-                                            </div>  
+                                                <asp:Label ID="lblhargapembelian" Visible="false" runat="server" class="col-form-label">Harga Pembelian</asp:Label>
+                                                <asp:TextBox ID="txthargapembelian" Text="0" Visible="false" onkeyup="javascript:this.value=Comma(this.value);" onblur="checkTextField1(this);" CssClass="form-control" runat="server" MaxLength="16"></asp:TextBox>
+                                            </div>
+                                            <div class="form-group">
+                                                <asp:Label ID="lblpenambahanharga" Visible="false" runat="server" class="col-form-label">Penambahan Harga</asp:Label>
+                                                <asp:TextBox ID="txtpenambahanharga" Text="0" Visible="false" onkeyup="javascript:this.value=Comma(this.value);" onblur="checkTextField1(this);" CssClass="form-control" runat="server" MaxLength="16">0</asp:TextBox>
+                                            </div>
+                                            <div class="form-group">
+                                                <asplabel id="lblpenguranganharga" visible="false" runat="server" class="col-form-label">Pengurangan Harga</asplabel>
+                                                <asp:TextBox ID="txtpenguranganharga" Text="0" Visible="false" onkeyup="javascript:this.value=Comma(this.value);" onblur="checkTextField1(this);" CssClass="form-control" runat="server" MaxLength="16">0</asp:TextBox>
+                                            </div>
+
+                                            <div class="form-group">
+                                                <asp:Label ID="lblketerangan" runat="server" Visible="false" class="col-form-label">Keterangan</asp:Label>
+                                                <asp:TextBox CssClass="form-control" Visible="false" ID="txtketerangan" MaxLength="40" parsley-trigger="change" runat="server" TextMode="MultiLine"></asp:TextBox>
+                                            </div>
                                         </div>
                                         <%--kanan--%>
                                         <div class="form-group col-md-6">
-                                            
-                                        
-                               
-                                        
-                                      <div class ="form-row">
-                                            <div class="form-group col-md-6">
-                                                <label class="col-form-label">Kode Aktiva</label>
-                                                <asp:DropDownList ID="ddlkdaktiva" CssClass="selectpicker show-tick" runat="server" data-style="btn-custom" AutoPostBack="true" OnSelectedIndexChanged ="ddlkdaktiva_SelectedIndexChanged" required="required"></asp:DropDownList> 
+
+
+
+
+                                            <div class="form-row">
+                                                <div class="form-group col-md-6">
+                                                    <label class="col-form-label">Kode Aktiva</label>
+                                                    <asp:DropDownList ID="ddlkdaktiva" CssClass="selectpicker show-tick" runat="server" data-style="btn-custom" AutoPostBack="true" OnSelectedIndexChanged="ddlkdaktiva_SelectedIndexChanged" required="required"></asp:DropDownList>
+                                                </div>
+                                                <div class="form-group col-md-6">
+                                                    <label class="col-form-label">Golongan Aktiva</label>
+                                                    <asp:DropDownList ID="ddlgolongan" Enabled="false" CssClass="selectpicker show-tick" runat="server" data-style="btn-custom"></asp:DropDownList>
+                                                </div>
+
                                             </div>
-                                            <div class="form-group col-md-6">
-                                                <label class="col-form-label">Golongan Aktiva</label>
-                                                <asp:DropDownList ID="ddlgolongan" Enabled="false" CssClass="selectpicker show-tick" runat="server" data-style="btn-custom" ></asp:DropDownList> 
+
+
+
+                                            <div class="form-row">
+
+                                                <div class="col-md-3">
+                                                    <p class="mb-1 mt-3 font-weight-bold ">Group Aktiva</p>
+
+                                                    <%--<asp:TextBox ID="TextBox2" CssClass="form-control" required="required" runat="server" MaxLength="20" Enabled ="false" Text="Gaji Pokok Max" OnTextChanged="TextBox6_TextChanged" ></asp:TextBox>--%>
+                                                </div>
+                                                <div class="col-md-8">
+                                                    <asp:DropDownList ID="ddlgroupaktiva" Enabled="false" CssClass="form-control" runat="server" MaxLength="50"></asp:DropDownList>
+                                                </div>
                                             </div>
 
-                                     </div>
+
+                                            <div class="form-row">
+
+                                                <div class="col-md-3">
+                                                    <p class="mb-1 mt-3 font-weight-bold ">Nama Aktiva</p>
+
+                                                    <%--<asp:TextBox ID="TextBox2" CssClass="form-control" required="required" runat="server" MaxLength="20" Enabled ="false" Text="Gaji Pokok Max" OnTextChanged="TextBox6_TextChanged" ></asp:TextBox>--%>
+                                                </div>
+                                                <div class="col-md-8">
+                                                    <asp:TextBox ID="txtnamaaktiva" Enabled="false" CssClass="form-control" runat="server" MaxLength="50"></asp:TextBox>
+                                                </div>
+                                            </div>
+
+                                            <div class="form-row">
+
+                                                <div class="col-md-3">
+                                                    <p class="mb-1 mt-3 font-weight-bold ">Kode Lokasi</p>
+
+                                                    <%--<asp:TextBox ID="TextBox2" CssClass="form-control" required="required" runat="server" MaxLength="20" Enabled ="false" Text="Gaji Pokok Max" OnTextChanged="TextBox6_TextChanged" ></asp:TextBox>--%>
+                                                </div>
+                                                <div class="col-md-8">
+                                                    <asp:DropDownList ID="ddllokasi" Enabled="false" CssClass="selectpicker show-tick" runat="server" data-style="btn-custom"></asp:DropDownList>
+                                                </div>
+                                            </div>
+
+
+                                            <div class="form-row">
+
+                                                <div class="col-md-3">
+                                                    <p class="mb-1 mt-3 font-weight-bold ">Nomor Assets</p>
+
+                                                    <%--<asp:TextBox ID="TextBox2" CssClass="form-control" required="required" runat="server" MaxLength="20" Enabled ="false" Text="Gaji Pokok Max" OnTextChanged="TextBox6_TextChanged" ></asp:TextBox>--%>
+                                                </div>
+                                                <div class="col-md-8">
+                                                    <asp:TextBox ID="txtnomoraktiva" Enabled="false" CssClass="form-control" runat="server" MaxLength="50"></asp:TextBox>
+                                                </div>
+                                            </div>
+
+                                            <div class="form-row">
+
+                                                <div class="col-md-3">
+                                                    <p class="mb-1 mt-3 font-weight-bold ">Spesifikasi</p>
+
+                                                    <%--<asp:TextBox ID="TextBox2" CssClass="form-control" required="required" runat="server" MaxLength="20" Enabled ="false" Text="Gaji Pokok Max" OnTextChanged="TextBox6_TextChanged" ></asp:TextBox>--%>
+                                                </div>
+                                                <div class="col-md-8">
+                                                    <asp:TextBox ID="txtspek" Enabled="false" CssClass="form-control" runat="server" MaxLength="50"></asp:TextBox>
+                                                </div>
+                                            </div>
+
+                                            <div class="form-row">
+
+                                                <div class="col-md-3">
+                                                    <p class="mb-1 mt-3 font-weight-bold ">Merk</p>
+
+                                                    <%--<asp:TextBox ID="TextBox2" CssClass="form-control" required="required" runat="server" MaxLength="20" Enabled ="false" Text="Gaji Pokok Max" OnTextChanged="TextBox6_TextChanged" ></asp:TextBox>--%>
+                                                </div>
+                                                <div class="col-md-8">
+                                                    <asp:TextBox ID="txtMerk" Enabled="false" CssClass="form-control" runat="server" MaxLength="50"></asp:TextBox>
+                                                </div>
+                                            </div>
+
+                                            <div class="form-row">
+
+                                                <div class="col-md-3">
+                                                    <p class="mb-1 mt-3 font-weight-bold ">Nomor Mesin</p>
+
+                                                    <%--<asp:TextBox ID="TextBox2" CssClass="form-control" required="required" runat="server" MaxLength="20" Enabled ="false" Text="Gaji Pokok Max" OnTextChanged="TextBox6_TextChanged" ></asp:TextBox>--%>
+                                                </div>
+                                                <div class="col-md-8">
+                                                    <asp:TextBox ID="txtmesin" Enabled="false" CssClass="form-control" runat="server" MaxLength="50"></asp:TextBox>
+                                                </div>
+                                            </div>
+
+
+                                            <div class="form-row">
+
+                                                <div class="col-md-3">
+                                                    <p class="mb-1 mt-3 font-weight-bold ">Nomor Chasis</p>
+
+                                                    <%--<asp:TextBox ID="TextBox2" CssClass="form-control" required="required" runat="server" MaxLength="20" Enabled ="false" Text="Gaji Pokok Max" OnTextChanged="TextBox6_TextChanged" ></asp:TextBox>--%>
+                                                </div>
+                                                <div class="col-md-8">
+                                                    <asp:TextBox ID="txtchasis" Enabled="false" CssClass="form-control" runat="server" MaxLength="50"></asp:TextBox>
+                                                </div>
+                                            </div>
 
 
 
-                                            <div class ="form-row">
-                                         
-                                                                <div class="col-md-3">
-                                                                    <p class="mb-1 mt-3 font-weight-bold ">Group Aktiva</p>
+                                            <div class="form-row">
 
-                                                                        <%--<asp:TextBox ID="TextBox2" CssClass="form-control" required="required" runat="server" MaxLength="20" Enabled ="false" Text="Gaji Pokok Max" OnTextChanged="TextBox6_TextChanged" ></asp:TextBox>--%> 
-                                                                </div>
-                                                                 <div class="col-md-8">
-                                                                    <asp:DropDownList ID="ddlgroupaktiva"  Enabled="false" CssClass="form-control" runat="server" MaxLength="50"></asp:DropDownList>
-                                                                </div>
-                                                            </div>
+                                                <div class="col-md-3">
+                                                    <p class="mb-1 mt-3 font-weight-bold ">Catatan Aktiva</p>
 
+                                                    <%--<asp:TextBox ID="TextBox2" CssClass="form-control" required="required" runat="server" MaxLength="20" Enabled ="false" Text="Gaji Pokok Max" OnTextChanged="TextBox6_TextChanged" ></asp:TextBox>--%>
+                                                </div>
+                                                <div class="col-md-8">
+                                                    <asp:TextBox ID="txtcatatan" Enabled="false" CssClass="form-control" runat="server" TextMode="MultiLine" Height="145px" MaxLength="100"></asp:TextBox>
+                                                </div>
+                                            </div>
 
-                      <div class ="form-row">
-                                         
-                                                                <div class="col-md-3">
-                                                                    <p class="mb-1 mt-3 font-weight-bold ">Nama Aktiva</p>
+                                            <div class="form-row">
+                                                <div class="form-group col-md-6">
+                                                    <label class="col-form-label">Tanggal Entry</label>
+                                                    <asp:TextBox ID="txttanggalentry" CssClass="form-control" runat="server" Enabled="false"></asp:TextBox>
+                                                </div>
+                                                <div class="form-group col-md-6">
+                                                    <label class="col-form-label">Entry Oleh</label>
+                                                    <asp:TextBox ID="txtentry" CssClass="form-control" required="required" runat="server" Enabled="false"></asp:TextBox>
+                                                </div>
 
-                                                                        <%--<asp:TextBox ID="TextBox2" CssClass="form-control" required="required" runat="server" MaxLength="20" Enabled ="false" Text="Gaji Pokok Max" OnTextChanged="TextBox6_TextChanged" ></asp:TextBox>--%> 
-                                                                </div>
-                                                                 <div class="col-md-8">
-                                                                    <asp:TextBox ID="txtnamaaktiva"  Enabled="false" CssClass="form-control" runat="server" MaxLength="50"></asp:TextBox>
-                                                                </div>
-                                                            </div>
-
-                                           <div class ="form-row">
-                                         
-                                                                <div class="col-md-3">
-                                                                    <p class="mb-1 mt-3 font-weight-bold ">Kode Lokasi</p>
-
-                                                                        <%--<asp:TextBox ID="TextBox2" CssClass="form-control" required="required" runat="server" MaxLength="20" Enabled ="false" Text="Gaji Pokok Max" OnTextChanged="TextBox6_TextChanged" ></asp:TextBox>--%> 
-                                                                </div>
-                                                                 <div class="col-md-8">
-                                                                       <asp:DropDownList ID="ddllokasi"  Enabled="false" CssClass="selectpicker show-tick" runat="server" data-style="btn-custom"></asp:DropDownList>
-                                                                </div>
-                                                            </div>
-                                            
-
-                                                <div class ="form-row">
-                                         
-                                                                <div class="col-md-3">
-                                                                    <p class="mb-1 mt-3 font-weight-bold ">Nomor Assets</p>
-
-                                                                        <%--<asp:TextBox ID="TextBox2" CssClass="form-control" required="required" runat="server" MaxLength="20" Enabled ="false" Text="Gaji Pokok Max" OnTextChanged="TextBox6_TextChanged" ></asp:TextBox>--%> 
-                                                                </div>
-                                                                 <div class="col-md-8">
-                                                                    <asp:TextBox ID="txtnomoraktiva"  Enabled="false" CssClass="form-control" runat="server" MaxLength="50"></asp:TextBox>
-                                                                </div>
-                                                            </div>         
-
-                                                <div class ="form-row">
-                                         
-                                                                <div class="col-md-3">
-                                                                    <p class="mb-1 mt-3 font-weight-bold ">Spesifikasi</p>
-
-                                                                        <%--<asp:TextBox ID="TextBox2" CssClass="form-control" required="required" runat="server" MaxLength="20" Enabled ="false" Text="Gaji Pokok Max" OnTextChanged="TextBox6_TextChanged" ></asp:TextBox>--%> 
-                                                                </div>
-                                                                 <div class="col-md-8">
-                                                                    <asp:TextBox ID="txtspek"  Enabled="false" CssClass="form-control" runat="server" MaxLength="50"></asp:TextBox>
-                                                                </div>
-                                                            </div>    
-
-                                                  <div class ="form-row">
-                                         
-                                                                <div class="col-md-3">
-                                                                    <p class="mb-1 mt-3 font-weight-bold ">Merk</p>
-
-                                                                        <%--<asp:TextBox ID="TextBox2" CssClass="form-control" required="required" runat="server" MaxLength="20" Enabled ="false" Text="Gaji Pokok Max" OnTextChanged="TextBox6_TextChanged" ></asp:TextBox>--%> 
-                                                                </div>
-                                                                 <div class="col-md-8">
-                                                                    <asp:TextBox ID="txtMerk"   Enabled="false" CssClass="form-control" runat="server" MaxLength="50"></asp:TextBox>
-                                                                </div>
-                                                            </div>   
-
-                                                   <div class ="form-row">
-                                         
-                                                                <div class="col-md-3">
-                                                                    <p class="mb-1 mt-3 font-weight-bold ">Nomor Mesin</p>
-
-                                                                        <%--<asp:TextBox ID="TextBox2" CssClass="form-control" required="required" runat="server" MaxLength="20" Enabled ="false" Text="Gaji Pokok Max" OnTextChanged="TextBox6_TextChanged" ></asp:TextBox>--%> 
-                                                                </div>
-                                                                 <div class="col-md-8">
-                                                                    <asp:TextBox ID="txtmesin"  Enabled="false" CssClass="form-control" runat="server" MaxLength="50"></asp:TextBox>
-                                                                </div>
-                                                            </div>  
-                                       
-                                          
-                                                   <div class ="form-row">
-                                         
-                                                                <div class="col-md-3">
-                                                                    <p class="mb-1 mt-3 font-weight-bold ">Nomor Chasis</p>
-
-                                                                        <%--<asp:TextBox ID="TextBox2" CssClass="form-control" required="required" runat="server" MaxLength="20" Enabled ="false" Text="Gaji Pokok Max" OnTextChanged="TextBox6_TextChanged" ></asp:TextBox>--%> 
-                                                                </div>
-                                                                 <div class="col-md-8">
-                                                                    <asp:TextBox ID="txtchasis"  Enabled="false" CssClass="form-control" runat="server" MaxLength="50"></asp:TextBox>
-                                                                </div>
-                                                            </div>  
-                                            
+                                            </div>
 
 
-                                                  <div class ="form-row">
-                                         
-                                                                <div class="col-md-3">
-                                                                    <p class="mb-1 mt-3 font-weight-bold ">Catatan Aktiva</p>
-
-                                                                        <%--<asp:TextBox ID="TextBox2" CssClass="form-control" required="required" runat="server" MaxLength="20" Enabled ="false" Text="Gaji Pokok Max" OnTextChanged="TextBox6_TextChanged" ></asp:TextBox>--%> 
-                                                                </div>
-                                                                 <div class="col-md-8">
-                                                                    <asp:TextBox ID="txtcatatan"  Enabled="false" CssClass="form-control" runat="server" TextMode="MultiLine" Height="145px" MaxLength="100"></asp:TextBox>
-                                                                </div>
-                                                            </div>  
-
-                                             <div class ="form-row">
-                                                    <div class="form-group col-md-6">
-                                                  <label class="col-form-label">Tanggal Entry</label>
-                                                  <asp:TextBox ID="txttanggalentry" CssClass="form-control" runat="server" Enabled="false"></asp:TextBox>
-                                             </div>
-                                            <div class="form-group col-md-6">
-                                                 <label class="col-form-label">Entry Oleh</label>
-                                                 <asp:TextBox ID="txtentry" CssClass="form-control" required="required" runat="server" Enabled="false"></asp:TextBox>
-                                             </div>
-
-                                           </div>
-
-                                           
                                         </div>
-                                 
-                                   
-                                        
-                                       
-                                            
-                                        </div>
+
+
+
+
+
                                     </div>
                                 </div>
-                                
-                       
+                            </div>
+
+
                         </div>
-			
+
                     </asp:Panel>
 
-          
 
-                    
-                
-                    
-                
+
+
+
+
+
                     <asp:Panel ID="Pnlfooter" Visible="false" runat="server">
                         <div class="row">
                             <div class="col-md-12">
@@ -885,41 +891,41 @@
                                     <div class="card-box table-responsive">
                                         <asp:Button ID="btnSimpan" class="btn btn-success waves-light text-white" Enabled="false" OnClientClick="return sweetAlertsave(this,'Apakah anda yakin ingin menyimpan data ini ?');" runat="server" Text="Save" OnClick="btnSimpanx_Click" />
                                         <asp:Button ID="btndelete" class="btn btn-success waves-light text-white" Enabled="false" OnClientClick="return sweetAlertsave(this,'Apakah anda yakin ingin menghapus data ini ?');" runat="server" Text="Delete" OnClick="btndelete_Click" Visible="false" />
-                                    <asp:LinkButton ID="btnCancel" CssClass="btn btn-success waves-light text-white" runat="server" Text="Back" OnClick="btnbackheader_Click" Width="65px" />
+                                        <asp:LinkButton ID="btnCancel" CssClass="btn btn-success waves-light text-white" runat="server" Text="Back" OnClick="btnbackheader_Click" Width="65px" />
                                     </div>
                                 </div>
                             </div>
                         </div>
                     </asp:Panel>
-                </div> 
-            <!-- end wrapper -->
+                </div>
+                <!-- end wrapper -->
             </ContentTemplate>
-            <Triggers> 
+            <Triggers>
                 <asp:PostBackTrigger ControlID="btnAdd" />
                 <asp:PostBackTrigger ControlID="btnSimpan" />
                 <asp:PostBackTrigger ControlID="btnCancel" />
-                <asp:PostBackTrigger ControlID="ddltype" /> 
-                <asp:PostBackTrigger ControlID="GRData" /> 
+                <asp:PostBackTrigger ControlID="ddltype" />
+                <asp:PostBackTrigger ControlID="GRData" />
 
 
 
-              
+
             </Triggers>
         </asp:UpdatePanel>
     </form>
 </body>
-  
-    
-    <!-- Parsley js -->
-    <script type="text/javascript" src="/plugins/parsleyjs/parsley.min.js"></script>
 
-    <script src="/plugins/bootstrap-select/js/bootstrap-select.js" type="text/javascript"></script>
 
-    <script src="/plugins/bootstrap-datepicker/js/bootstrap-datepicker.min.js"></script>
+<!-- Parsley js -->
+<script type="text/javascript" src="/plugins/parsleyjs/parsley.min.js"></script>
 
-    <!-- Sweet Alert Js  -->
-    <script src="/plugins/sweet-alert/sweetalert2.min.js"></script>
-    <!-- Tooltipster js -->
+<script src="/plugins/bootstrap-select/js/bootstrap-select.js" type="text/javascript"></script>
+
+<script src="/plugins/bootstrap-datepicker/js/bootstrap-datepicker.min.js"></script>
+
+<!-- Sweet Alert Js  -->
+<script src="/plugins/sweet-alert/sweetalert2.min.js"></script>
+<!-- Tooltipster js -->
 <script src="/plugins/tooltipster/tooltipster.bundle.min.js"></script>
 
 <!-- Required datatable js -->

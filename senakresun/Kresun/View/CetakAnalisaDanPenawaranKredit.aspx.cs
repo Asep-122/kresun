@@ -185,48 +185,54 @@ public partial class Kresun_View_CetakAnalisaDanPenawaranKredit : System.Web.UI.
         }
     }
     protected void btnSimpan_Click(object sender, EventArgs e)
-    {
-        string _noRekening = HDRekening.Value;
-
-
-        string reportPath = string.Empty;
-        using (ReportDocument rprt = new ReportDocument())
+    {	
+		try
         {
-            var paramList = new List<DefaultClass.Global.SqlHelper>
-            {
-                gb.CreateSPParameter("@action", ParameterDirection.Input, SqlDbType.VarChar, 50, "CETAK_ANALISA", typeof(string)),
-                gb.CreateSPParameter("@no_rekening", ParameterDirection.Input, SqlDbType.VarChar, 50, _noRekening, typeof(string)),
-                gb.CreateSPParameter("@session_id", ParameterDirection.Input, SqlDbType.VarChar, 50, SessLoginID, typeof(string)),
-                gb.CreateSPParameter("@session_branch_id", ParameterDirection.Input, SqlDbType.VarChar, 50, SessBranchID, typeof(string)),
-                gb.CreateSPParameter("@pejabat_1", ParameterDirection.Input, SqlDbType.VarChar, 100, txtpejabat1.Text, typeof(string)),
-                gb.CreateSPParameter("@pejabat_2", ParameterDirection.Input, SqlDbType.VarChar, 100, txtpejabat2.Text, typeof(string))
-            };
-            ge.ListDataTable = gb.GetDataJustOutPut("KP_CETAK_ANALISA_PERSETUJUAN_PEMBERIAN_KREDIT", paramList.ToArray(), "constrmf").Tables[0];
 
-            if (ge.ListDataTable.Rows[0]["sumberdana"].ToString() == "A001")
-            {
-                reportPath = Server.MapPath("~/Kresun/Report/AnalisaKredit/KP_ANALISA_DAN_PERSETUJUAN_PEMBIAYAAN.rpt");
-            }            
-            else if (ge.ListDataTable.Rows[0]["Jenis_produk"].ToString() == "5")
-            {
-                reportPath = Server.MapPath("~/Kresun/Report/AnalisaKredit/KP_ANALISA_DAN_PERSETUJUAN_PEMBIAYAAN_KONVEN_THT.rpt");
-            }
-            else
-            {
-                reportPath = Server.MapPath("~/Kresun/Report/AnalisaKredit/KP_ANALISA_DAN_PERSETUJUAN_PEMBIAYAAN_KONVEN.rpt");
-            }
+			string _noRekening = HDRekening.Value;
 
-            if (!System.IO.File.Exists(reportPath))
-                throw new FileNotFoundException("Report file not found", reportPath);
-            rprt.Load(reportPath);
+			string reportPath = string.Empty;
+			using (ReportDocument rprt = new ReportDocument())
+			{
+				var paramList = new List<DefaultClass.Global.SqlHelper>
+				{
+					gb.CreateSPParameter("@action", ParameterDirection.Input, SqlDbType.VarChar, 50, "CETAK_ANALISA", typeof(string)),
+					gb.CreateSPParameter("@no_rekening", ParameterDirection.Input, SqlDbType.VarChar, 50, _noRekening, typeof(string)),
+					gb.CreateSPParameter("@session_id", ParameterDirection.Input, SqlDbType.VarChar, 50, SessLoginID, typeof(string)),
+					gb.CreateSPParameter("@session_branch_id", ParameterDirection.Input, SqlDbType.VarChar, 50, SessBranchID, typeof(string)),
+					gb.CreateSPParameter("@pejabat_1", ParameterDirection.Input, SqlDbType.VarChar, 100, txtpejabat1.Text, typeof(string)),
+					gb.CreateSPParameter("@pejabat_2", ParameterDirection.Input, SqlDbType.VarChar, 100, txtpejabat2.Text, typeof(string))
+				};
+				ge.ListDataTable = gb.GetDataJustOutPut("KP_CETAK_ANALISA_PERSETUJUAN_PEMBERIAN_KREDIT", paramList.ToArray(), "constrmf").Tables[0];
 
-            rprt.SetDataSource(ge.ListDataTable);
+				if (ge.ListDataTable.Rows[0]["sumberdana"].ToString() == "A001")
+				{
+					reportPath = Server.MapPath("~/Kresun/Report/AnalisaKredit/KP_ANALISA_DAN_PERSETUJUAN_PEMBIAYAAN.rpt");
+				}            
+				else if (ge.ListDataTable.Rows[0]["Jenis_produk"].ToString() == "5")
+				{
+					reportPath = Server.MapPath("~/Kresun/Report/AnalisaKredit/KP_ANALISA_DAN_PERSETUJUAN_PEMBIAYAAN_KONVEN_THT.rpt");
+				}
+				else
+				{
+					reportPath = Server.MapPath("~/Kresun/Report/AnalisaKredit/KP_ANALISA_DAN_PERSETUJUAN_PEMBIAYAAN_KONVEN.rpt");
+				}
 
+				if (!System.IO.File.Exists(reportPath))
+					throw new FileNotFoundException("Report file not found", reportPath);
+				rprt.Load(reportPath);
 
+				rprt.SetDataSource(ge.ListDataTable);
 
-            Response.ClearContent();
-            Response.ClearHeaders();
-            ReportHelper.ExportPdfInline(rprt, "ANALISA_" + _noRekening, Response);
+				Response.ClearContent();
+				Response.ClearHeaders();
+				ReportHelper.ExportPdfInline(rprt, "ANALISA_" + _noRekening, Response);
+			}
+        }
+        catch (Exception X)
+        {
+            ScriptManager.RegisterStartupScript(this, this.GetType(), "Javascript", "javascript:SweetAlert('" + X.Message.ToString() + "');", true);
+            gb.SaveErroLog(X.Message.ToString(), Path.GetFileName(Request.Path), SessLoginID, Server.MapPath("~/ErrorLog/" + "ErrorLog" + DateTime.Now.ToString("MM") + DateTime.Now.ToString("yyyy") + ".xml"));
         }
     }
     /**

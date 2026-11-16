@@ -4,7 +4,259 @@
     <ID>1</ID>
     <ErrorText>Login Masuk </ErrorText>
     <FileError>Login.aspx</FileError>
+    <FromUser>999AKT1</FromUser>
+    <TglError>2025-12-08 10.28.36</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>2</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>101AKT1</FromUser>
+    <TglError>2025-12-08 10.29.03</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>3</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
     <FromUser>104AKT1</FromUser>
-    <TglError>2025-12-09 11.26.43</TglError>
+    <TglError>2025-12-08 10.45.06</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>4</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>104AKT1</FromUser>
+    <TglError>2025-12-08 11.20.30</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>5</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>104AKT1</FromUser>
+    <TglError>2025-12-08 13.31.16</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>6</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>104AKT1</FromUser>
+    <TglError>2025-12-08 15.03.54</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>7</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>104AKT1</FromUser>
+    <TglError>2025-12-08 16.25.07</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>8</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>104AKT1</FromUser>
+    <TglError>2025-12-09 08.32.40</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>9</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>104AKT1</FromUser>
+    <TglError>2025-12-09 09.51.11</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>10</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>104AKT1</FromUser>
+    <TglError>2025-12-09 10.55.46</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>11</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>104AKT1</FromUser>
+    <TglError>2025-12-09 13.30.17</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>12</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>104AKT1</FromUser>
+    <TglError>2025-12-09 15.41.21</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>13</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>104AKT1</FromUser>
+    <TglError>2025-12-10 09.38.49</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>14</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>104AKT1</FromUser>
+    <TglError>2025-12-10 10.48.56</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>15</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>104AKT1</FromUser>
+    <TglError>2025-12-10 11.34.03</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>16</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>104AKT1</FromUser>
+    <TglError>2025-12-10 13.36.38</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>17</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>104AKT1</FromUser>
+    <TglError>2025-12-10 16.45.12</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>18</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>104AKT1</FromUser>
+    <TglError>2025-12-11 08.52.12</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>19</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>104AKT1</FromUser>
+    <TglError>2025-12-11 09.20.42</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>20</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>104AKT1</FromUser>
+    <TglError>2025-12-11 10.29.20</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>21</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>104AKT1</FromUser>
+    <TglError>2025-12-11 13.53.10</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>22</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>101ADMIN1</FromUser>
+    <TglError>2025-12-11 14.35.39</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>23</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>101AKT1</FromUser>
+    <TglError>2025-12-11 14.36.02</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>24</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>104AKT1</FromUser>
+    <TglError>2025-12-12 08.45.31</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>25</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>104AKT1</FromUser>
+    <TglError>2025-12-12 09.49.14</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>26</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>104AKT1</FromUser>
+    <TglError>2025-12-12 10.56.33</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>27</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>104AKT1</FromUser>
+    <TglError>2025-12-12 14.39.37</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>28</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>104AKT1</FromUser>
+    <TglError>2025-12-12 15.24.14</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>29</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>104AKT1</FromUser>
+    <TglError>2025-12-12 16.40.46</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>30</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>104AKT1</FromUser>
+    <TglError>2025-12-15 08.34.09</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>31</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>104AKT1</FromUser>
+    <TglError>2025-12-15 10.08.18</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>32</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>104AKT1</FromUser>
+    <TglError>2025-12-15 16.31.10</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>33</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>104AKT1</FromUser>
+    <TglError>2025-12-16 10.09.51</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>34</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>999AKT1</FromUser>
+    <TglError>2025-12-17 14.10.18</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>35</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>104AKT1</FromUser>
+    <TglError>2025-12-18 14.58.12</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>36</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>101AKT1</FromUser>
+    <TglError>2025-12-31 13.42.15</TglError>
+  </UserLog>
+  <UserLog>
+    <ID>37</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>104AKT1</FromUser>
+    <TglError>2025-12-31 13.44.36</TglError>
   </UserLog>
 </DocumentElement>

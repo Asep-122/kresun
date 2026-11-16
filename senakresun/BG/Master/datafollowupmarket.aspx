@@ -106,29 +106,29 @@ opacity: 0.6;
     <script type="text/javascript" src="http://maps.googleapis.com/maps/api/js?sensor=false"></script> 
     
   <script type="text/javascript">  
-       function initialize() {
-var lat = document.getElementById('TextBox1').value;
-var lon = document.getElementById('TextBox2').value;
-var myLatlng = new google.maps.LatLng(lat, lon) // This is used to center the map to show our markers
-var mapOptions = {
-center: myLatlng,
-zoom: 6,
-mapTypeId: google.maps.MapTypeId.ROADMAP,
-marker: true
-};
-var map = new google.maps.Map(document.getElementById("map_canvas"), mapOptions);
-var marker = new google.maps.Marker({
-position: myLatlng
-});
-marker.setMap(map);
-}
-        function jv_openModal_root() {
-            setTimeout(function () { $('#lnkopenGroup').click(); $("div").remove(".tooltip"); window.top.cekResize(); }, 200);
-        }
+	function initialize() {
+		var lat = document.getElementById('TextBox1').value;
+		var lon = document.getElementById('TextBox2').value;
+		var myLatlng = new google.maps.LatLng(lat, lon) // This is used to center the map to show our markers
+		var mapOptions = {
+			center: myLatlng,
+			zoom: 6,
+			mapTypeId: google.maps.MapTypeId.ROADMAP,
+			marker: true
+		};
+		var map = new google.maps.Map(document.getElementById("map_canvas"), mapOptions);
+		var marker = new google.maps.Marker({
+			position: myLatlng
+		});
+		marker.setMap(map);
+	}
+	function jv_openModal_root() {
+		setTimeout(function () { $('#lnkopenGroup').click(); $("div").remove(".tooltip"); window.top.cekResize(); }, 200);
+	}
     <%--  function showProgress() {
-var updateProgress = $get("<%= UpdateProgress.ClientID %>");
-updateProgress.style.display = "block";
-}--%>
+	var updateProgress = $get("<%= UpdateProgress.ClientID %>");
+	updateProgress.style.display = "block";
+	}--%>
 
         function SweetAlert(errMsg) {
 
@@ -367,14 +367,15 @@ updateProgress.style.display = "block";
                                                                         <div class="col-9">
                                                                             <asp:DropDownList ID="ddlProduk" Visible="true" CssClass="selectpicker show-tick" runat="server" data-style=btn-custom></asp:DropDownList>
                                                                         </div>
-                                                                    </div>                                                                   
-                                                                    <div class="form-group row">
+                                                                    </div>   
+																	
+                                                                    <%--<div class="form-group row">
                                                                          <label for="inputpid" class="col-3 col-form-label">Area SENA</label>
                                                                         <div class="col-9">
                                                                             <asp:DropDownList ID="ddlAreaSena" CssClass="selectpicker show-tick" runat="server" data-style=btn-custom AutoPostBack="true" OnSelectedIndexChanged="ddlAreaSena_SelectedIndexChanged"></asp:DropDownList>
                                                                             <asp:DropDownList ID="ddlCabangSena" Visible="false" CssClass="selectpicker show-tick" runat="server" data-style=btn-custom  AutoPostBack="true" ></asp:DropDownList>
                                                                         </div>
-                                                                    </div>                                                                   
+                                                                    </div>--%>                                               
                                                                     
                                                                     <div class="form-group row">
                                                                         <label for="inputpid" class="col-3 col-form-label">Marketing</label>
@@ -1533,7 +1534,7 @@ updateProgress.style.display = "block";
          </div>
             </ContentTemplate>
             <Triggers>
-                <asp:PostBackTrigger  ControlID="ddlAreaSena" />
+                <%--<asp:PostBackTrigger  ControlID="ddlAreaSena" />--%>
                 <%--<asp:AsyncPostBackTrigger ControlID="ddlcabangprodukAsrn" />--%>
                 <%--<asp:AsyncPostBackTrigger ControlID="btnsearch" />--%>
                  <asp:PostBackTrigger ControlID="btnSearchFollowUp" />

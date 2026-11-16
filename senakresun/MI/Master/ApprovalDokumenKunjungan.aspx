@@ -677,7 +677,7 @@
 
                                             <div class="form-group mt-3">
                                                 <asp:Button ID="btnViewDokumenNasabah" CssClass="btn btn-success waves-light text-white" runat="server" Text="Dokumen Nasabah" OnClick="btnViewDokumenNasabah_Click" />
-                                                <asp:Button ID="btnViewAplikasiNasabah" CssClass="btn btn-success waves-light text-white" runat="server" Text="Aplikasi Nasabah" OnClick="btnViewAplikasiNasabah_Click" />
+                                               <!-- <asp:Button ID="btnViewAplikasiNasabah" CssClass="btn btn-success waves-light text-white" runat="server" Text="Aplikasi Nasabah" OnClick="btnViewAplikasiNasabah_Click" /> -->
                                                 <asp:Button ID="btnHide" CssClass="btn btn-success waves-light text-white" runat="server" Text="Hide" OnClick="btnHide_Click" />
                                             </div>
                                         </div>

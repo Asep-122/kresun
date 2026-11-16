@@ -12,45 +12,45 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
 
      <!-- Plugins css-->
-    <link href="../../plugins/bootstrap-select/css/bootstrap-select.min.css" rel="stylesheet" />
+    <link href="/plugins/bootstrap-select/css/bootstrap-select.min.css" rel="stylesheet" />
 
     <!-- App css -->
-    <link href="../../assets/css/bootstrap.min.css" rel="stylesheet" type="text/css" />
-    <link href="../../assets/css/icons.css" rel="stylesheet" type="text/css" />
-    <link href="../../assets/css/style.css" rel="stylesheet" type="text/css" />
+    <link href="/assets/css/bootstrap.min.css" rel="stylesheet" type="text/css" />
+    <link href="/assets/css/icons.css" rel="stylesheet" type="text/css" />
+    <link href="/assets/css/style.css" rel="stylesheet" type="text/css" />
 
-    <script src="../../assets/js/modernizr.min.js"></script>
+    <script src="/assets/js/modernizr.min.js"></script>
 
-    <link href="../../assets/css/jquery-ui.css" rel="stylesheet" />
+    <link href="/assets/css/jquery-ui.css" rel="stylesheet" />
 
-    <link href="../../plugins/bootstrap-datepicker/css/bootstrap-datepicker.min.css" rel="stylesheet" />
+    <link href="/plugins/bootstrap-datepicker/css/bootstrap-datepicker.min.css" rel="stylesheet" />
 
     <!-- Sweet Alert css -->
-    <link href="../../plugins/sweet-alert/sweetalert2.min.css" rel="stylesheet" type="text/css" />
+    <link href="/plugins/sweet-alert/sweetalert2.min.css" rel="stylesheet" type="text/css" />
 
 
     <!-- jQuery  -->
-    <script src="../../Javascript/jquery-1.12.0.min.js"></script>
-    <script src="../../assets/js/popper.min.js"></script>
-    <script src="../../assets/js/bootstrap.min.js"></script>
-    <script src="../../assets/js/waves.js"></script>
-    <script src="../../assets/js/jquery.slimscroll.js"></script>
+    <script src="/Javascript/jquery-1.12.0.min.js"></script>
+    <script src="/assets/js/popper.min.js"></script>
+    <script src="/assets/js/bootstrap.min.js"></script>
+    <script src="/assets/js/waves.js"></script>
+    <script src="/assets/js/jquery.slimscroll.js"></script>
 
-    <script src="../../Javascript/jquery-ui.js"></script>
+    <script src="/Javascript/jquery-ui.js"></script>
 
         <!-- Toastr css -->
-    <link href="../../plugins/jquery-toastr/jquery.toast.min.css" rel="stylesheet" />
+    <link href="/plugins/jquery-toastr/jquery.toast.min.css" rel="stylesheet" />
     
         <!-- Modal -->
-    <link href="../../plugins/custombox/css/custombox.min.css" rel="stylesheet" />
+    <link href="/plugins/custombox/css/custombox.min.css" rel="stylesheet" />
     
     <!-- Tooltipster css -->
-    <link rel="stylesheet" href="../../plugins/tooltipster/tooltipster.bundle.min.css" />
+    <link rel="stylesheet" href="/plugins/tooltipster/tooltipster.bundle.min.css" />
         <!-- DataTables -->
-    <link href="../../plugins/datatables/dataTables.bootstrap4.min.css" rel="stylesheet" type="text/css" />
-    <link href="../../plugins/datatables/buttons.bootstrap4.min.css" rel="stylesheet" type="text/css" />
+    <link href="/plugins/datatables/dataTables.bootstrap4.min.css" rel="stylesheet" type="text/css" />
+    <link href="/plugins/datatables/buttons.bootstrap4.min.css" rel="stylesheet" type="text/css" />
     <!-- Responsive datatable examples -->
-    <link href="../../plugins/datatables/responsive.bootstrap4.min.css" rel="stylesheet" type="text/css" />
+    <link href="/plugins/datatables/responsive.bootstrap4.min.css" rel="stylesheet" type="text/css" />
 
 
    
@@ -424,7 +424,7 @@
         function InIEvent() { 
 
             $("div").remove(".tooltip");
-            $.getScript("../assets/js/jquery.core.js");
+            $.getScript("/assets/js/jquery.core.js");
 
             $('#LnkAdd').tooltipster({
                 animation: 'grow'
@@ -2196,16 +2196,18 @@
                                                                 </div>
                                                             </div>
 
-                                                        <div class ="form-row">
+                                                        <div class ="form-row" >
                                                                 <div class="col-md-6">
                                                                     <p class="form-control">Staff Account Office (AO)</p>
                                                                         <%--<asp:TextBox ID="TextBox1" CssClass="form-control" required="required" runat="server" MaxLength="20" Enabled ="false" Text="Gaji Pokok/Bln" OnTextChanged="TextBox6_TextChanged" ></asp:TextBox>--%> 
                                                                 </div>
                                                                 <div class="col-md-6">
-                                                                      <asp:DropDownList ID="ddlAO" CssClass="selectpicker show-tick" runat="server" data-style="btn-custom" ></asp:DropDownList>
+                                                                      <asp:DropDownList ID="ddlAO" CssClass="selectpicker show-tick" runat="server" data-style="btn-custom">
+																	  
+																	  </asp:DropDownList>
                                                                 </div>
-                                                            </div>
-                                                     <div class ="form-row">
+														</div>
+                                                     <div class ="form-row" runat="Server" Visible="False">
                                                                 <div class="col-md-6">
                                                                     <p class="form-control">Staff Non Account Office (AO)</p>
                                                                         <%--<asp:TextBox ID="TextBox1" CssClass="form-control" required="required" runat="server" MaxLength="20" Enabled ="false" Text="Gaji Pokok/Bln" OnTextChanged="TextBox6_TextChanged" ></asp:TextBox>--%> 
@@ -2696,7 +2698,7 @@
                                                         <div class="form-group col-md-6">
 
                                                           <div class="form-group">
-                                                                <asp:label ID="Label7" runat="server" class="col-form-label">Foto 1</asp:label>
+                                                                <asp:label ID="Label7" runat="server" class="col-form-label">Foto KTP</asp:label>
                                                                  
                                                             </div> 
                                                             <div>
@@ -2717,7 +2719,7 @@
                                                               
                                                          
                                                             <div class="form-group">
-                                                                <asp:label ID="Label33" runat="server" class="col-form-label">Foto 2</asp:label>
+                                                                <asp:label ID="Label33" runat="server" class="col-form-label">Foto KK</asp:label>
                                                                 
                                                             </div> 
                                                             <div>
@@ -2736,7 +2738,7 @@
                                                             </div>
 
                                                                <div class="form-group">
-                                                                <asp:label ID="Label73" runat="server" class="col-form-label">Foto 3</asp:label>
+                                                                <asp:label ID="Label73" runat="server" class="col-form-label">Foto Berdiri Sehat</asp:label>
                                                                 
                                                             </div> 
                                                             <div>
@@ -2764,7 +2766,7 @@
                                                          <div class="form-group col-md-6">
         
                                                             <div class="form-group">
-                                                                <asp:label ID="Label74" runat="server" class="col-form-label">Foto 4</asp:label>
+                                                                <asp:label ID="Label74" runat="server" class="col-form-label">Foto Pegang KTP</asp:label>
                                                                 
                                                             </div> 
                                                             <div>
@@ -2784,7 +2786,7 @@
 
                                                            
                                                             <div class="form-group">
-                                                                <asp:label ID="Label75" runat="server" class="col-form-label">Foto 5</asp:label>
+                                                                <asp:label ID="Label75" runat="server" class="col-form-label">Foto Survei</asp:label>
                                                                 
                                                             </div> 
                                                             <div>
@@ -3022,32 +3024,32 @@
   
     
         <!-- Parsley js -->
-        <script type="text/javascript" src="../../plugins/parsleyjs/parsley.min.js"></script>
+        <script type="text/javascript" src="/plugins/parsleyjs/parsley.min.js"></script>
 
-        <script src="../../plugins/bootstrap-select/js/bootstrap-select.js" type="text/javascript"></script>
+        <script src="/plugins/bootstrap-select/js/bootstrap-select.js" type="text/javascript"></script>
 
-        <script src="../../plugins/bootstrap-datepicker/js/bootstrap-datepicker.min.js"></script>
+        <script src="/plugins/bootstrap-datepicker/js/bootstrap-datepicker.min.js"></script>
 
         <!-- Sweet Alert Js  -->
-        <script src="../../plugins/sweet-alert/sweetalert2.min.js"></script>
+        <script src="/plugins/sweet-alert/sweetalert2.min.js"></script>
         <!-- Tooltipster js -->
-        <script src="../../plugins/tooltipster/tooltipster.bundle.min.js"></script>
+        <script src="/plugins/tooltipster/tooltipster.bundle.min.js"></script>
 
         <!-- Required datatable js -->
-        <script src="../../plugins/datatables/jquery.dataTables.min.js"></script>
-        <script src="../../plugins/datatables/dataTables.bootstrap4.min.js"></script>
+        <script src="/plugins/datatables/jquery.dataTables.min.js"></script>
+        <script src="/plugins/datatables/dataTables.bootstrap4.min.js"></script>
 
         <!-- Responsive examples -->
-        <script src="../../plugins/datatables/dataTables.responsive.min.js"></script>
-        <script src="../../plugins/datatables/responsive.bootstrap4.min.js"></script>
+        <script src="/plugins/datatables/dataTables.responsive.min.js"></script>
+        <script src="/plugins/datatables/responsive.bootstrap4.min.js"></script>
 
         <!-- App js -->
-        <script src="../../assets/js/jquery.app.js"></script>
+        <script src="/assets/js/jquery.app.js"></script>
 
 
 
         <!-- Toastr js -->
-        <script src="../../plugins/jquery-toastr/jquery.toast.min.js" type="text/javascript"></script>
+        <script src="/plugins/jquery-toastr/jquery.toast.min.js" type="text/javascript"></script>
 
 
 </html>

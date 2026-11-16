@@ -220,8 +220,11 @@ public partial class SS_Process_Sukarela_PermohonanSukarela : System.Web.UI.Page
                 InsertCombo();
                 BindGridEntity();
             }
-            GRData.UseAccessibleHeader = true;
-            GRData.HeaderRow.TableSection = TableRowSection.TableHeader;
+			if (GRData.HeaderRow != null)
+			{
+				GRData.UseAccessibleHeader = true;
+				GRData.HeaderRow.TableSection = TableRowSection.TableHeader;
+			}
 
         }
         catch (System.Exception X)

@@ -556,7 +556,7 @@ public partial class CL_Transaksi_PelunasanNasabahClaim : System.Web.UI.Page
                     btnSimpan.Visible = false;
 
                     nobuktidb = ge.ListDataset.Tables[0].Rows[0][1].ToString();
-                    ScriptManager.RegisterStartupScript(this, this.GetType(), "Javascript", "javascript:AlertSuccess('Delete Done!','zzzzzz','bottom-center','success','true');", true);
+                    ScriptManager.RegisterStartupScript(this, this.GetType(), "Javascript", "javascript:AlertSuccess('Delete Done!','','bottom-center','success','true');", true);
 
                 }
 
@@ -762,7 +762,7 @@ public partial class CL_Transaksi_PelunasanNasabahClaim : System.Web.UI.Page
                     btnSimpan.Visible = false;
 
                     nobuktidb = ge.ListDataset.Tables[0].Rows[0][1].ToString();
-                    ScriptManager.RegisterStartupScript(this, this.GetType(), "Javascript", "javascript:AlertSuccess('Save Done!','zzzzzz','bottom-center','success','true');", true);
+                    ScriptManager.RegisterStartupScript(this, this.GetType(), "Javascript", "javascript:AlertSuccess('Save Done!','','bottom-center','success','true');", true);
 
                 }
 

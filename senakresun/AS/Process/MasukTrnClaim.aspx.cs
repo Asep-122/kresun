@@ -759,9 +759,8 @@ public partial class AS_Process_MasukTrnClaim : System.Web.UI.Page
             lbltotaldenda.Text = string.Format("{0:N2}", denda); 
         }
 
-        decimal nilai_claim = pokok - angsuranpokok;
-
-        TxtnilaiClaim.Text = string.Format("{0:N2}", nilai_claim);
+        // decimal nilai_claim = pokok - angsuranpokok;
+        // TxtnilaiClaim.Text = string.Format("{0:N2}", nilai_claim);
 
     }
     protected void XXXTxt01_TextChanged(object sender, EventArgs e)
@@ -905,7 +904,7 @@ public partial class AS_Process_MasukTrnClaim : System.Web.UI.Page
                 Params[12] = gb.CreateSPParameter("@keterangan", ParameterDirection.Input, SqlDbType.VarChar, 150, txtKeterangan.Text, typeof(string));
                 Params[13] = gb.CreateSPParameter("@Nobukti", ParameterDirection.Input, SqlDbType.VarChar, 30, txtnobukti.Text, typeof(string));
                 Params[14] = gb.CreateSPParameter("@kodejournal", ParameterDirection.Input, SqlDbType.VarChar, 30, "AS002", typeof(string));
-                Params[15] = gb.CreateSPParameter("@STATE", ParameterDirection.Input, SqlDbType.VarChar, 30, "c", typeof(string));
+                Params[15] = gb.CreateSPParameter("@STATE", ParameterDirection.Input, SqlDbType.VarChar, 30, "INSERT", typeof(string));
                 Params[16] = gb.CreateSPParameter("@Norekening", ParameterDirection.Input, SqlDbType.VarChar, 30, Txtnorekening.Text, typeof(string));
                 Params[17] = gb.CreateSPParameter("@tgljthtmp", ParameterDirection.Input, SqlDbType.SmallDateTime, 0, txttgljthtmp.Text, typeof(DateTime));
                 //Params[18] = gb.CreateSPParameter("@angsuranke", ParameterDirection.Input, SqlDbType.VarChar, 30, txtangske.Text, typeof(string));
@@ -991,7 +990,9 @@ public partial class AS_Process_MasukTrnClaim : System.Web.UI.Page
 
         //txtangske.Text = ge.ListDataset.Tables[0].Rows[0]["angs_ke"].ToString();
         //txtdenda.Text = ge.ListDataset.Tables[0].Rows[0]["denda_angs"].ToString();
-        TxtnilaiClaim.Text = string.Format("{0:N2}", decimal.Parse(ge.ListDataset.Tables[0].Rows[0]["sisapk"].ToString()));
+        // TxtnilaiClaim.Text = string.Format("{0:N2}", decimal.Parse(ge.ListDataset.Tables[0].Rows[0]["sisapk"].ToString()));
+        TxtnilaiClaim.Text = string.Format("{0:N2}", decimal.Parse(ge.ListDataset.Tables[0].Rows[0]["sum_pokok"].ToString()));
+		
 
         DefaultClass.Global.SqlHelper[] var = new DefaultClass.Global.SqlHelper[6];
         var[0] = gb.CreateSPParameter("@kodelgn", ParameterDirection.Input, SqlDbType.VarChar, 30, kodelgn, typeof(string));
@@ -1002,8 +1003,6 @@ public partial class AS_Process_MasukTrnClaim : System.Web.UI.Page
         var[5] = gb.CreateSPParameter("@norekening", ParameterDirection.Input, SqlDbType.VarChar, 30, HDNoRekening.Value, typeof(string));
         ge.ListDataset = gb.GetDataJustOutPut("AS_Trn_Claim", var, "constrmf");
         if (ge.ListDataset.Tables[0].Rows.Count > 0)
-
-            
         {
             txtkodelgn.Text = kodelgn;
             txtNmSup.Text = ge.ListDataset.Tables[0].Rows[0]["NamaNasabah"].ToString();
@@ -1199,7 +1198,9 @@ public partial class AS_Process_MasukTrnClaim : System.Web.UI.Page
 
             //txtangske.Text = ge.ListDataset.Tables[0].Rows[0]["angs_ke"].ToString();
             //txtdenda.Text = ge.ListDataset.Tables[0].Rows[0]["denda_angs"].ToString();
-            var claim = string.Format("{0:N2}", decimal.Parse(ge.ListDataset.Tables[0].Rows[0]["sisapk"].ToString()));
+            //var claim = string.Format("{0:N2}", decimal.Parse(ge.ListDataset.Tables[0].Rows[0]["sisapk"].ToString()));
+			
+			var claim = string.Format("{0:N2}", decimal.Parse(ge.ListDataset.Tables[0].Rows[0]["sum_pokok"].ToString()));
 
             TxtnilaiClaim.Text = claim;
 

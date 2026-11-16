@@ -109,13 +109,17 @@ public partial class CL_Process_MasukTrnKeanggotaan: System.Web.UI.Page
                 ddlteller.Items.Insert(0, new ListItem("ALL", "ALL"));
 
                 ddlteller.SelectedValue = SessLoginID;
-                if (SessLoginID.Substring(3, 3) == "TL1")
+                if(SessLoginID.Length >= 6)
                 {
-                    ddlteller.Enabled = true;
-                }
-                else
-                {
-                    ddlteller.Enabled = false;
+                    if (SessLoginID.Substring(3, 3) == "TL1")
+                    {
+                        ddlteller.Enabled = true;
+                    }
+                    else
+                    {
+                        ddlteller.Enabled = false;
+                    }
+
                 }
                 BindGridEntity();
 
@@ -639,11 +643,6 @@ public partial class CL_Process_MasukTrnKeanggotaan: System.Web.UI.Page
             if (xsf != "0")
             {
                 ScriptManager.RegisterStartupScript(this, this.GetType(), "Javascript", "javascript:SweetAlert('" + xnotifikasi + "');", true);
-                btnSimpan.Enabled = true;
-            }
-            else if (SessLoginIDx != "TL")
-            {
-                ScriptManager.RegisterStartupScript(this, this.GetType(), "Javascript", "javascript:SweetAlert('User Login bukan user teller / Head teller,logoff dan login kembali');", true);
                 btnSimpan.Enabled = true;
             }
             else

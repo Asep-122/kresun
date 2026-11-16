@@ -736,6 +736,7 @@ function sweetAlertsave(btnSimpan,errMsg) {
                                             <div class="col-8">
                                                 <asp:DropDownList ID="ddlfilter" CssClass="selectpicker show-tick col-12" runat="server" data-style="btn-custom" OnSelectedIndexChanged="ddlfilter_SelectedIndexChanged" AutoPostBack="true">
                                                     <asp:ListItem Text="Periode" Value="Periode"></asp:ListItem>
+													<asp:ListItem Text="ALL" Value="ALL"></asp:ListItem>
                                                 </asp:DropDownList>
                                             </div>
                                         </div>

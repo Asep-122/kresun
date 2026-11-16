@@ -31,7 +31,16 @@ public partial class Report_datamarketing : System.Web.UI.Page
         set { ViewState["CultureName"] = value; }
 
     }
-
+    public int MinGetData
+    {
+        get { return (int)(ViewState["MinGetData"] ?? 0); }
+        set { ViewState["MinGetData"] = value; }
+    }
+    public int MaxGetData
+    {
+        get { return (int)(ViewState["MaxGetData"] ?? 0); }
+        set { ViewState["MaxGetData"] = value; }
+    }
 
     Global gb = new DefaultClass.Global();
     GlobalEntities ge = new GlobalEntities();
@@ -58,6 +67,7 @@ public partial class Report_datamarketing : System.Web.UI.Page
                 ddljenispensiun.DataValueField = "kodepensiun";
                 ddljenispensiun.DataBind();
                 ddljenispensiun.Items.Insert(0, new ListItem("Filter Jenis", "ALL"));
+                ddlbahan.SelectedValue = "TASPEN";
 
                 DefaultClass.Global.SqlHelper[] var2 = new DefaultClass.Global.SqlHelper[3];
                 var2[0] = gb.CreateSPParameter("@STATE", ParameterDirection.Input, SqlDbType.VarChar, 50, "JENISJIWA", typeof(string));
@@ -104,18 +114,46 @@ public partial class Report_datamarketing : System.Web.UI.Page
 
 				BindDdlCabangProduk();
 
-                DefaultClass.Global.SqlHelper[] varx2 = new DefaultClass.Global.SqlHelper[3];
-                varx2[0] = gb.CreateSPParameter("@STATE", ParameterDirection.Input, SqlDbType.VarChar, 50, "MINIMALBAHAN", typeof(string));
+                // DefaultClass.Global.SqlHelper[] varx2 = new DefaultClass.Global.SqlHelper[3];
+                // varx2[0] = gb.CreateSPParameter("@STATE", ParameterDirection.Input, SqlDbType.VarChar, 50, "MINIMALBAHAN", typeof(string));
+                // varx2[1] = gb.CreateSPParameter("@Kdpersh", ParameterDirection.Input, SqlDbType.VarChar, 30, SessKdpersh, typeof(string));
+                // varx2[2] = gb.CreateSPParameter("@kodeArea", ParameterDirection.Input, SqlDbType.VarChar, 30, SessBranchID, typeof(string));
+
+                // ge.ListDataset = gb.GetDataJustOutPut("BG_GetDATA_SALES", varx2, "constrmf");
+				
+				DefaultClass.Global.SqlHelper[] varx2 = new DefaultClass.Global.SqlHelper[3];
+                varx2[0] = gb.CreateSPParameter("@STATE", ParameterDirection.Input, SqlDbType.VarChar, 50, "MAXBAHAN", typeof(string));
                 varx2[1] = gb.CreateSPParameter("@Kdpersh", ParameterDirection.Input, SqlDbType.VarChar, 30, SessKdpersh, typeof(string));
                 varx2[2] = gb.CreateSPParameter("@kodeArea", ParameterDirection.Input, SqlDbType.VarChar, 30, SessBranchID, typeof(string));
-
                 ge.ListDataset = gb.GetDataJustOutPut("BG_GetDATA_SALES", varx2, "constrmf");
+                if (ge.ListDataset != null && ge.ListDataset.Tables.Count > 0 && ge.ListDataset.Tables[0].Rows.Count > 0)
+                {
+                    MaxGetData = Convert.ToInt32(ge.ListDataset.Tables[0].Rows[0][0]);
+                }
+
+                DefaultClass.Global.SqlHelper[] varxmn = new DefaultClass.Global.SqlHelper[3];
+                varxmn[0] = gb.CreateSPParameter("@STATE", ParameterDirection.Input, SqlDbType.VarChar, 50, "MINIMALBAHAN", typeof(string));
+                varxmn[1] = gb.CreateSPParameter("@Kdpersh", ParameterDirection.Input, SqlDbType.VarChar, 30, SessKdpersh, typeof(string));
+                varxmn[2] = gb.CreateSPParameter("@kodeArea", ParameterDirection.Input, SqlDbType.VarChar, 30, SessBranchID, typeof(string));
+                ge.ListDataset = gb.GetDataJustOutPut("BG_GetDATA_SALES", varxmn, "constrmf");
+                if (ge.ListDataset != null && ge.ListDataset.Tables.Count > 0 && ge.ListDataset.Tables[0].Rows.Count > 0)
+                {
+                    MinGetData = Convert.ToInt32(ge.ListDataset.Tables[0].Rows[0][0]);
+                }
 
                 //DataTable dtwrs = GetData(query);
-                Lblminimal.Text = ge.ListDataset.Tables[0].Rows[0][0].ToString();
-                Lblminimal.Text = String.Format("{0:#,###0}", Convert.ToInt32(Lblminimal.Text));
+                // Lblminimal.Text = ge.ListDataset.Tables[0].Rows[0][0].ToString();
+                // Lblminimal.Text = String.Format("{0:#,###0}", Convert.ToInt32(Lblminimal.Text));
+				Lblminimal.Text = String.Format("{0:#,###0}", MinGetData);
+				
+				if (bahanhariini >= MaxGetData)
+				{
+					//throw new Exception("Bahan Tidak Boleh Lebih Dari 20");
+					ScriptManager.RegisterStartupScript(this, this.GetType(), "Javascript", "javascript:SweetAlert('Data Bahan sudah melebihi dari ketentuan per hari!');", true);
+					return;
+				}
 
-                if (bahanhariini < 5) //minimal ketentuan harian data yang bisa diambil
+                if (bahanhariini < MinGetData) //minimal ketentuan harian data yang bisa diambil
                 {
 
                     DefaultClass.Global.SqlHelper[] varx = new DefaultClass.Global.SqlHelper[3];
@@ -151,12 +189,12 @@ public partial class Report_datamarketing : System.Web.UI.Page
                     //Lblminimal.Text = ge.ListDataset.Tables[0].Rows[0][0].ToString();
                     //Lblminimal.Text = String.Format("{0:#,###0}", Convert.ToInt32(Lblminimal.Text));
                 }
-                else
-                {
-                    ScriptManager.RegisterStartupScript(this, this.GetType(), "Javascript", "javascript:SweetAlert('Data Bahan sudah melebihi dari ketentuan per hari!');", true);
-                }
+                // else
+                // {
+                    // ScriptManager.RegisterStartupScript(this, this.GetType(), "Javascript", "javascript:SweetAlert('Data Bahan sudah melebihi dari ketentuan per hari!');", true);
+                // }
             }
-
+            ddlcabangprodukAsrn_SelectedIndexChanged(sender, e);
             SetGridHeader(Grdtagihan);
             SetGridHeader(Grdasabri);
             SetGridHeader(Grdtunggakan);
@@ -395,9 +433,9 @@ public partial class Report_datamarketing : System.Web.UI.Page
                 return;
             }
             // if (Convert.ToInt32(LblBahan.Text) > Convert.ToInt32("20"))
-            if (Convert.ToInt32(LblBahan.Text) > Convert.ToInt32("100"))
+            if (Convert.ToInt32(LblBahan.Text) > MaxGetData)
             {
-                ScriptManager.RegisterStartupScript(this, this.GetType(), "Javascript", "javascript:SweetAlert('Bahan tidak boleh lebih dari 100 setiap hari ');", true);
+                ScriptManager.RegisterStartupScript(this, this.GetType(), "Javascript", "javascript:SweetAlert('Bahan tidak boleh lebih dari "+MaxGetData.ToString()+" setiap hari ');", true);
                 //Grdtunggakan.UseAccessibleHeader = true;
                 //Grdtunggakan.HeaderRow.TableSection = TableRowSection.TableHeader;
                 SetGridHeader(Grdtagihan);
@@ -514,10 +552,17 @@ public partial class Report_datamarketing : System.Web.UI.Page
 
                     int bahan = string.IsNullOrEmpty(LblBahan.Text) ? 0 : int.Parse(LblBahan.Text);
 
-                    if (bahan >= 20)
+                    if (bahanhariini >= MaxGetData)
                     {
                         //throw new Exception("Bahan Tidak Boleh Lebih Dari 20");
-                        ScriptManager.RegisterStartupScript(this, this.GetType(), "Javascript", "javascript:SweetAlert('Bahan Tidak Boleh Lebih Dari 20');", true);
+                        ScriptManager.RegisterStartupScript(this, this.GetType(), "Javascript", "javascript:SweetAlert('Data Bahan sudah melebihi dari ketentuan per hari!');", true);
+                        return;
+                    }
+
+                    if (bahan >= MaxGetData)
+                    {
+                        //throw new Exception("Bahan Tidak Boleh Lebih Dari 20");
+                        ScriptManager.RegisterStartupScript(this, this.GetType(), "Javascript", "javascript:SweetAlert('Bahan Tidak Boleh Lebih Dari "+MaxGetData.ToString()+"');", true);
                         return;
                     }
 
@@ -614,7 +659,14 @@ public partial class Report_datamarketing : System.Web.UI.Page
                         // return;
                     // }
 					
-					if (bahan >= 100)
+                    if (bahanhariini >= MaxGetData)
+                    {
+                        //throw new Exception("Bahan Tidak Boleh Lebih Dari 20");
+                        ScriptManager.RegisterStartupScript(this, this.GetType(), "Javascript", "javascript:SweetAlert('Data Bahan sudah melebihi dari ketentuan per hari!');", true);
+                        return;
+                    }
+					
+					if (bahan >= MaxGetData)
                     {
                         //throw new Exception("Bahan Tidak Boleh Lebih Dari 20");
                         ScriptManager.RegisterStartupScript(this, this.GetType(), "Javascript", "javascript:SweetAlert('Bahan Tidak Boleh Lebih Dari 100');", true);
@@ -698,7 +750,7 @@ public partial class Report_datamarketing : System.Web.UI.Page
     public void TampilFormTaspen(string xnourut)
     {
 
-
+        ClearTextBoxes(pnlformattaspen);
         DefaultClass.Global.SqlHelper[] Paramsc = new DefaultClass.Global.SqlHelper[2];
         Paramsc[0] = gb.CreateSPParameter("@nourut", ParameterDirection.Input, SqlDbType.VarChar, 50, xnourut, typeof(string));
         Paramsc[1] = gb.CreateSPParameter("@state", ParameterDirection.Input, SqlDbType.VarChar, 50, "TAMPILTASPEN", typeof(string));
@@ -893,10 +945,21 @@ public partial class Report_datamarketing : System.Web.UI.Page
         SetGridHeader(Grdtunggakan);
 
     }
+
+    private void ClearTextBoxes(Control parent)
+    {
+        foreach (Control child in parent.Controls)
+        {
+            if (child is TextBox)
+                ((TextBox)child).Text = string.Empty;
+            else if (child.HasControls())
+                ClearTextBoxes(child);
+        }
+    }
     public void TampilFormAsabri(string xnourut)
     {
 
-
+        ClearTextBoxes(pnlformatasabri);
         DefaultClass.Global.SqlHelper[] Paramsc = new DefaultClass.Global.SqlHelper[2];
         Paramsc[0] = gb.CreateSPParameter("@nourut", ParameterDirection.Input, SqlDbType.VarChar, 50, xnourut, typeof(string));
         Paramsc[1] = gb.CreateSPParameter("@state", ParameterDirection.Input, SqlDbType.VarChar, 50, "TAMPILASABRI", typeof(string));

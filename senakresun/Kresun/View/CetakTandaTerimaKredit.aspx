@@ -327,15 +327,15 @@
                                     <div class="form-row">
                                         <div class="form-group col-md-6">
                                             <div class="form-group">
-                                                <asp:Label ID="Label1" runat="server" class="col-form-label">Nama Pejabat I</asp:Label>
+                                                <asp:Label ID="Label1" runat="server" class="col-form-label">Manager Cabang</asp:Label>
                                                 <asp:TextBox CssClass="form-control" ID="txtpejabat1" runat="server" required="required"></asp:TextBox>
                                             </div>
                                             <div class="form-group">
-                                                <asp:Label ID="Label3" runat="server" class="col-form-label">Nama Pejabat II</asp:Label>
+                                                <asp:Label ID="Label3" runat="server" class="col-form-label">Admin Area</asp:Label>
                                                 <asp:TextBox CssClass="form-control" ID="txtpejabat2" runat="server" required="required"></asp:TextBox>
                                             </div>
                                             <div class="form-group">
-                                                <asp:Label ID="Label2" runat="server" class="col-form-label">Nama Pejabat III</asp:Label>
+                                                <asp:Label ID="Label2" runat="server" class="col-form-label">Area Manager</asp:Label>
                                                 <asp:TextBox CssClass="form-control" ID="txtpejabat3" runat="server" required="required"></asp:TextBox>
                                             </div>
                                         </div>

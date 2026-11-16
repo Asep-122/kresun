@@ -456,7 +456,7 @@
                                                                 <HeaderStyle Height="30px" CssClass="align-center"></HeaderStyle>
                                                                 <ItemStyle HorizontalAlign="left"></ItemStyle>
                                                             </asp:TemplateField>
-                                                              <asp:TemplateField HeaderText="No Rekening CBS">
+                                                              <asp:TemplateField HeaderText="No Rekening CBS" Visible="false">
                                                                 <ItemTemplate>
                                                                     <asp:Label ID="lblao1x" runat="server" Text='<%#DataBinder.Eval(Container.DataItem, "no_rekening_cbs")%>'></asp:Label>
                                                                 </ItemTemplate>

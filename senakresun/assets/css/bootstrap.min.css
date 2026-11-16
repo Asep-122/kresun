@@ -3001,19 +3001,6 @@ input[type=button].btn-block, input[type=reset].btn-block, input[type=submit].bt
     border-left: .3em solid transparent
 }
 
-/*.bootstrap-select .dropdown-toggle::after {
-    content: "\f107";*/ /* FontAwesome chevron-down */
-    /*font-family: "Font Awesome 5 Free";
-    font-weight: 900;
-    border: none;
-    position: absolute;
-    right: 12px;
-    top: 50%;
-    transform: translateY(-50%);
-    pointer-events: none;
-}*/
-
-
 .dropdown-toggle:empty::after {
     margin-left: 0
 }

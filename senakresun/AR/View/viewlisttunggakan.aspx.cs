@@ -77,6 +77,12 @@ public partial class Report_viewlisttunggakan : System.Web.UI.Page
                     ddlcabang.DataBind();
                     ddlcabang.SelectedValue = SessBranchID;
 
+                    ddlcabang.Enabled = true;
+
+
+
+
+
                     // COMBO MASTER MO
                     DefaultClass.Global.SqlHelper[] var1 = new DefaultClass.Global.SqlHelper[3];
                     var1[0] = gb.CreateSPParameter("KodeCabang", ParameterDirection.Input, SqlDbType.VarChar, 50, SessBranchID, typeof(string));
@@ -89,6 +95,9 @@ public partial class Report_viewlisttunggakan : System.Web.UI.Page
                     ddlmarketing.DataTextField = "namaAO";
                     ddlmarketing.DataValueField = "NIK";
                     ddlmarketing.DataBind();
+
+                    ddlmarketing.Items.Insert(0, new ListItem("All Marketing", "ALL"));
+                    ddlmarketing.SelectedValue = "ALL";
 
                     ddlmarketing2.DataSource = ge.ListDataset.Tables[0].DefaultView.ToTable();
                     ddlmarketing2.DataTextField = "namaAO";

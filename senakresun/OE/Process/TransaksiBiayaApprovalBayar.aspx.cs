@@ -142,19 +142,6 @@ public partial class OE_Process_TransaksiBiayaApprovalBayar : System.Web.UI.Page
                 ddlKdBank.DataBind();
              
                 ddlKdBank.SelectedValue = "110191";
-
-                //KODEBANK
-                DefaultClass.Global.SqlHelper[] varx = new DefaultClass.Global.SqlHelper[2];
-                varx[0] = gb.CreateSPParameter("@STATE", ParameterDirection.Input, SqlDbType.VarChar, 50, "LISTCABANG", typeof(string));
-                varx[1] = gb.CreateSPParameter("@ErrMsg", ParameterDirection.Output, SqlDbType.VarChar, 8000, ParameterDirection.Output, typeof(string));
-                ge.ListDataset = gb.GetDataJustOutPut("CL_Trn_Antar_Bank", varx, "constrmf");
-
-                ge.ListDataset.Tables[0].DefaultView.Sort = "kode_cabang asc";
-
-                ddlTokdcabang.DataSource = ge.ListDataset.Tables[0].DefaultView.ToTable();
-                ddlTokdcabang.DataTextField = "nama_cabang";
-                ddlTokdcabang.DataValueField = "kode_cabang";
-                ddlTokdcabang.DataBind();
                 BindGridEntity();
 
             }
@@ -748,7 +735,7 @@ public partial class OE_Process_TransaksiBiayaApprovalBayar : System.Web.UI.Page
             //}
             else
             {
-                DefaultClass.Global.SqlHelper[] var = new DefaultClass.Global.SqlHelper[11];
+                DefaultClass.Global.SqlHelper[] var = new DefaultClass.Global.SqlHelper[10];
                 var[0] = gb.CreateSPParameter("@nobukti", ParameterDirection.Input, SqlDbType.VarChar, 50, txtnobukti.Text, typeof(string));
                 var[1] = gb.CreateSPParameter("@Kdpersh", ParameterDirection.Input, SqlDbType.VarChar, 50, SessKdpersh, typeof(string));
                 var[2] = gb.CreateSPParameter("@Kodecabang", ParameterDirection.Input, SqlDbType.VarChar, 10, SessBranchID, typeof(string));
@@ -759,7 +746,6 @@ public partial class OE_Process_TransaksiBiayaApprovalBayar : System.Web.UI.Page
                 var[7] = gb.CreateSPParameter("@jumlahtrn", ParameterDirection.Input, SqlDbType.Decimal, 0, txtbayar.Text, typeof(decimal));
                 var[8] = gb.CreateSPParameter("@Kodebank", ParameterDirection.Input, SqlDbType.VarChar, 10, ddlKdBank.SelectedValue, typeof(string));
                 var[9] = gb.CreateSPParameter("@catatan", ParameterDirection.Input, SqlDbType.VarChar, 150, txtnote.Text, typeof(string));
-                var[10] = gb.CreateSPParameter("@catatan", ParameterDirection.Input, SqlDbType.VarChar, 150, ddlTokdcabang.SelectedValue, typeof(string));
 
                 ge.ListDataset = gb.GetDataJustOutPut("OE_Biaya_APPROVAL_BAYAR", var, "constrmf");
                 if (ge.ListDataset.Tables[0].Rows[0][0].ToString().Contains("Success"))

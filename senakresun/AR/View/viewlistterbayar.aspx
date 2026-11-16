@@ -414,7 +414,7 @@
                                                                 <HeaderStyle Height="30px" CssClass="align-center"></HeaderStyle>
                                                                 <ItemStyle HorizontalAlign="Right"></ItemStyle>
                                                             </asp:TemplateField>
-                                                            <asp:TemplateField HeaderText="Denda">
+                                                            <asp:TemplateField HeaderText="Denda" Visible="false">
                                                                 <ItemTemplate>
                                                                     <asp:Label ID="lbldenda" CssClass="" runat="server" Text='<%#Eval("denda","{0:N0}")%>'></asp:Label>
                                                                 </ItemTemplate>
@@ -434,7 +434,7 @@
                                                                 <HeaderStyle Height="30px" CssClass="align-center"></HeaderStyle>
                                                                 <ItemStyle HorizontalAlign="Right"></ItemStyle>
                                                             </asp:TemplateField>
-                                                            <asp:TemplateField HeaderText="Cadangan">
+                                                            <asp:TemplateField HeaderText="Cadangan" Visible="false">
                                                                 <ItemTemplate>
                                                                     <asp:Label ID="lblcadangan" CssClass="" runat="server" Text='<%#Eval("by_cadangan","{0:N0}")%>'></asp:Label>
                                                                 </ItemTemplate>
@@ -462,7 +462,7 @@
                                                                 <HeaderStyle Height="30px" CssClass="align-center"></HeaderStyle>
                                                                 <ItemStyle HorizontalAlign="left"></ItemStyle>
                                                             </asp:TemplateField>
-                                                              <asp:TemplateField HeaderText="No Rekening CBS">
+                                                              <asp:TemplateField HeaderText="No Rekening CBS" Visible="false">
                                                                 <ItemTemplate>
                                                                     <asp:Label ID="lblao1x" runat="server" Text='<%#DataBinder.Eval(Container.DataItem, "no_rekening_cbs")%>'></asp:Label>
                                                                 </ItemTemplate>
@@ -476,7 +476,7 @@
                                                                 <HeaderStyle Height="30px" CssClass="align-center"></HeaderStyle>
                                                                 <ItemStyle HorizontalAlign="left"></ItemStyle>
                                                             </asp:TemplateField>
-                                                            <asp:TemplateField HeaderText="Hari">
+                                                            <asp:TemplateField HeaderText="Hari" Visible="false">
                                                                 <ItemTemplate>
                                                                     <asp:Label ID="lblhari" runat="server" Text='<%#DataBinder.Eval(Container.DataItem, "hari_tagih")%>'></asp:Label>
                                                                 </ItemTemplate>
@@ -526,7 +526,7 @@
                                                                 <HeaderStyle Height="30px" CssClass="align-center"></HeaderStyle>
                                                                 <ItemStyle HorizontalAlign="Right"></ItemStyle>
                                                             </asp:TemplateField>
-                                                            <asp:TemplateField HeaderText="Denda">
+                                                            <asp:TemplateField HeaderText="Denda" Visible="false">
                                                                 <ItemTemplate>
                                                                     <asp:Label ID="lbldenda1" CssClass="" runat="server" Text='<%#Eval("denda","{0:N2}")%>'></asp:Label>
                                                                 </ItemTemplate>
@@ -546,7 +546,7 @@
                                                                 <HeaderStyle Height="30px" CssClass="align-center"></HeaderStyle>
                                                                 <ItemStyle HorizontalAlign="Right"></ItemStyle>
                                                             </asp:TemplateField>
-                                                            <asp:TemplateField HeaderText="Cadangan">
+                                                            <asp:TemplateField HeaderText="Cadangan" Visible="false">
                                                                 <ItemTemplate>
                                                                     <asp:Label ID="lblcadangan1" CssClass="" runat="server" Text='<%#Eval("by_cadangan","{0:N0}")%>'></asp:Label>
                                                                 </ItemTemplate>

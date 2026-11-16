@@ -139,6 +139,9 @@ public partial class CL_Transaksi_PelunasanLanjut : System.Web.UI.Page
         //txtbiayapinalty.Text = string.Format("{0:N2}", total);
         piutang = decimal.Parse(txttotalpiutang.Text);
         txtJlhpelunasan.Text = string.Format("{0:N2}", (piutang + total));
+		
+		GRTP.UseAccessibleHeader = true;
+		GRTP.HeaderRow.TableSection = TableRowSection.TableHeader;
     }
     protected void LinkButton1_Click(object sender, EventArgs e)
     {
@@ -670,14 +673,61 @@ public partial class CL_Transaksi_PelunasanLanjut : System.Web.UI.Page
             }
             //invoce yg dibayarkan 
 
-            if (ddlKdBank.SelectedValue == "-")
-            {
-                ScriptManager.RegisterStartupScript(this, this.GetType(), "Javascript", "javascript:SweetAlert('Kode Bank Masih Kosong!');", true);
-            }
-            else
-            {
+            // if (ddlKdBank.SelectedValue == "-")
+            // {
+                // ScriptManager.RegisterStartupScript(this, this.GetType(), "Javascript", "javascript:SweetAlert('Kode Bank Masih Kosong!');", true);
+            // }
+            // else
+            // {
 
 
+                // DefaultClass.Global.SqlHelper[] Params = new DefaultClass.Global.SqlHelper[14];
+                // Params[0] = gb.CreateSPParameter("@KodeKonter", ParameterDirection.Input, SqlDbType.VarChar, 50, KodeKonter, typeof(string));
+                // Params[1] = gb.CreateSPParameter("@tgltrn", ParameterDirection.Input, SqlDbType.SmallDateTime, 0, txttgltrn.Text, typeof(DateTime));
+                // Params[2] = gb.CreateSPParameter("@jumlahtrn", ParameterDirection.Input, SqlDbType.Decimal, 0, txtJlhpelunasan.Text, typeof(decimal));
+                // Params[3] = gb.CreateSPParameter("@kdbank", ParameterDirection.Input, SqlDbType.VarChar, 30, ddlKdBank.SelectedValue, typeof(string));
+                // Params[4] = gb.CreateSPParameter("@Kodelgn", ParameterDirection.Input, SqlDbType.VarChar, 30, hdncustomer.Value, typeof(string));
+                // Params[5] = gb.CreateSPParameter("@NoRekening", ParameterDirection.Input, SqlDbType.VarChar, 30, HDNoRekening.Value, typeof(string));
+                // Params[6] = gb.CreateSPParameter("@Kodesumber", ParameterDirection.Input, SqlDbType.VarChar, 20, kodesumber, typeof(string));
+                // Params[7] = gb.CreateSPParameter("@userlogin", ParameterDirection.Input, SqlDbType.VarChar, 20, SessLoginID, typeof(string));
+                // Params[8] = gb.CreateSPParameter("@KodeCabang", ParameterDirection.Input, SqlDbType.VarChar, 10, SessBranchID, typeof(string));
+                // Params[9] = gb.CreateSPParameter("@Kdpersh", ParameterDirection.Input, SqlDbType.VarChar, 10, SessKdpersh, typeof(string));
+                // Params[10] = gb.CreateSPParameter("@ErrMsg", ParameterDirection.Output, SqlDbType.VarChar, 8000, ParameterDirection.Output, typeof(string));
+                // Params[11] = gb.CreateSPParameter("@Form", ParameterDirection.Input, SqlDbType.VarChar, 10, form, typeof(string));
+                // //Params[12] = gb.CreateSPParameter("@kodecabangf", ParameterDirection.Input, SqlDbType.VarChar, 30, Txtkodecabang.Text, typeof(string));
+                // Params[12] = gb.CreateSPParameter("@Nobukti", ParameterDirection.Input, SqlDbType.VarChar, 30, txtnobukti.Text, typeof(string));
+                // Params[13] = gb.CreateSPParameter("@CL_AR_Kartu_Pinjaman", ParameterDirection.Input, SqlDbType.Structured, 0, dtBayar, typeof(DataTable));
+                // ge.ListDataset = gb.GetDataJustOutPut("CL_Trn_AR_Delete_PelunasanLanjut", Params, "constrmf");
+                // if (ge.ListDataset.Tables[0].Rows[0][0].ToString().Contains("Closing"))
+                // {
+                    // ScriptManager.RegisterStartupScript(this, this.GetType(), "Javascript", "javascript:SweetAlert('Transaksi Tersebut Sudah Diclosing!');", true);
+
+                // }
+                // else if (ge.ListDataset.Tables[0].Rows[0][0].ToString().Contains("Selisih"))
+                // {
+                    // ScriptManager.RegisterStartupScript(this, this.GetType(), "Javascript", "javascript:SweetAlert('Transaksi Debit dan Kredit Selisih!');", true);
+
+                // }
+
+                // else if (ge.ListDataset.Tables[0].Rows[0][0].ToString().Contains("Success"))
+                // {
+                    // btnSimpan.Visible = false;
+
+                    // nobuktidb = ge.ListDataset.Tables[0].Rows[0][1].ToString();
+                    // ScriptManager.RegisterStartupScript(this, this.GetType(), "Javascript", "javascript:AlertSuccess('Delete Done!','Data Berhasil Terhapus','bottom-center','success','true');", true);
+
+                // }
+
+                // else
+                // {
+
+                    // ScriptManager.RegisterStartupScript(this, this.GetType(), "Javascript", "javascript:SweetAlert('" + ge.ListDataset.Tables[0].Rows[0][0].ToString() + "');", true);
+                    // gb.SaveErroLog(ge.ListDataset.Tables[0].Rows[0][0].ToString(), Path.GetFileName(Request.Path), SessLoginID, Server.MapPath("~/ErrorLog/" + "ErrorLog" + DateTime.Now.ToString("MM") + DateTime.Now.ToString("yyyy") + ".xml"));
+
+                // }
+            // }
+			
+			
                 DefaultClass.Global.SqlHelper[] Params = new DefaultClass.Global.SqlHelper[14];
                 Params[0] = gb.CreateSPParameter("@KodeKonter", ParameterDirection.Input, SqlDbType.VarChar, 50, KodeKonter, typeof(string));
                 Params[1] = gb.CreateSPParameter("@tgltrn", ParameterDirection.Input, SqlDbType.SmallDateTime, 0, txttgltrn.Text, typeof(DateTime));
@@ -722,7 +772,6 @@ public partial class CL_Transaksi_PelunasanLanjut : System.Web.UI.Page
                     gb.SaveErroLog(ge.ListDataset.Tables[0].Rows[0][0].ToString(), Path.GetFileName(Request.Path), SessLoginID, Server.MapPath("~/ErrorLog/" + "ErrorLog" + DateTime.Now.ToString("MM") + DateTime.Now.ToString("yyyy") + ".xml"));
 
                 }
-            }
         }
 
         catch (Exception X)

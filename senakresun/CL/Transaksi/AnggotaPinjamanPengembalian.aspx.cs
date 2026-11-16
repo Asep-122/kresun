@@ -162,7 +162,7 @@ public partial class AR_Process_AnggotaPinjamanPengembalian : System.Web.UI.Page
                     Pnlfooter4.Visible = true;
                     pnlFilter.Visible = false;
 
-                    btndelete.Visible = false;  
+                    btndelete.Visible = false;
                     btnSimpan.Visible = false;
                     txtnobukti.Text = "";
                     PnlListdata.Visible = false;

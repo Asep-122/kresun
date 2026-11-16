@@ -359,7 +359,7 @@
         </script>
         <asp:UpdatePanel ID="UpdatePanel1" runat="server" UpdateMode="Conditional">
             <ContentTemplate>
-
+                <asp:HiddenField ID="HDSumberdana" runat="server" />
                 <%--<asp:LinkButton ID="LinkButton1" runat="server" OnClick="LinkButton1_Click"></asp:LinkButton>--%>
                 <!-- delete  -->
                 <div class="container-fluid">
@@ -453,11 +453,11 @@
                                                 <asp:TextBox ID="txtPdfDokumenNasabah" CssClass="form-control mt-2" Enabled="false" runat="server" MaxLength="400">-</asp:TextBox>
                                             </div>
 
-                                            <div class="form-group">
+                                             <!--  <div class="form-group">
                                                 <asp:Label ID="LabelPdf2" runat="server" CssClass="col-form-label">File PDF Dokumen Aplikasi</asp:Label>
                                                 <asp:FileUpload ID="fileuploadpdf_dokumen_aplikasi" runat="server" accept=".pdf,application/pdf" CssClass="form-control" />
                                                 <asp:TextBox ID="txtPdfDokumenApliaksi" CssClass="form-control mt-2" Enabled="false" runat="server" MaxLength="400">-</asp:TextBox>
-                                            </div>
+                                            </div>  -->
                                         </div>
 
                                         <!-- KANAN: Grid History -->
@@ -501,6 +501,18 @@
                                         </div>
                                     </div>
 
+                                    <!-- <div class="row mb-2">
+                                        <div class="col-12 d-flex flex-wrap"> 
+
+                                            <asp:Button ID="btnSimpan" CssClass="btn btn-success btn-sm waves-light text-white mr-1 mb-1" runat="server" Text="CETAK Permohonan Pinjaman" OnClick="rptPinjaman" OnClientClick="return sweetAlertsave(this,'Apakah anda yakin ingin cetak?');" />
+                                            <asp:Button ID="Button1" CssClass="btn btn-success btn-sm waves-light text-white mr-1 mb-1" runat="server" Text="CETAK Permohonan Kesehatan" OnClick="rptKesehatan" OnClientClick="return sweetAlertsave(this,'Apakah anda yakin ingin cetak?');" />
+                                            <asp:Button ID="Button2" CssClass="btn btn-success btn-sm waves-light text-white mr-1 mb-1" runat="server" Text="CETAK Permohonan Identitas" OnClick="rptButtonIdentitas" OnClientClick="return sweetAlertsave(this,'Apakah anda yakin ingin cetak?');" />
+                                            <asp:Button ID="btnViewKuasa" CssClass="btn btn-success btn-sm waves-light text-white mr-1 mb-1" runat="server" Text="CETAK SURAT Kuasa" OnClick="btnViewKuasa_Click" />
+                                            <asp:Button ID="Button3" CssClass="btn btn-success btn-sm waves-light text-white mr-1 mb-1" runat="server" Text="CETAK Pembukaan Rekening Anggota" OnClick="btnViewPembukaan_Click" OnClientClick="return sweetAlertsave(this,'Apakah anda yakin ingin Menyimpan data ini ?');" />
+
+                                        </div>
+                                    </div> -->
+
                                     <!-- Tombol -->
                                     <div class="form-group mt-3">
                                         <asp:Button ID="btnUpload" CssClass="btn btn-custom waves-light text-white" runat="server" Text="Upload" ValidationGroup="UploadGroup" OnClick="btnUpload_Click" />
@@ -517,7 +529,12 @@
                 <!-- end wrapper -->
             </ContentTemplate>
             <Triggers>
-                <%--<asp:PostBackTrigger ControlID="btnUpload" />--%>
+                <%--<asp:PostBackTrigger ControlID="btnUpload" />
+                <asp:PostBackTrigger ControlID="btnSimpan" /> 
+                <asp:PostBackTrigger ControlID="Button1" />   
+                <asp:PostBackTrigger ControlID="Button2" />    
+                <asp:PostBackTrigger ControlID="Button3" />    
+                <asp:PostBackTrigger ControlID="btnViewKuasa" /> --%>    
             </Triggers>
         </asp:UpdatePanel>
     </form>

@@ -2,6 +2,7 @@
 using CrystalDecisions.Shared;
 using DefaultClass;
 using EntitiesClass;
+using iTextSharp.text.pdf;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -12,7 +13,7 @@ using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 
-public partial class FA_Process_BeliAktivaAwal: System.Web.UI.Page
+public partial class FA_Process_BeliAktivaAwal : System.Web.UI.Page
 {
     public double masa = 0;
     double nilai_residu = 0;
@@ -59,7 +60,7 @@ public partial class FA_Process_BeliAktivaAwal: System.Web.UI.Page
     {
         try
         {
-           
+
             if (!Page.IsPostBack)
             {
 
@@ -209,14 +210,14 @@ public partial class FA_Process_BeliAktivaAwal: System.Web.UI.Page
 
         }
     }
-   
+
     protected void ddltype_SelectedIndexChanged(object sender, EventArgs e)
     {
         try
         {
-            if(ddltype.SelectedValue == "-")
+            if (ddltype.SelectedValue == "-")
             {
-               
+
                 pnlHeader.Visible = false;
                 PnlFront.Visible = false;
                 pnladd.Visible = true;
@@ -447,8 +448,8 @@ public partial class FA_Process_BeliAktivaAwal: System.Web.UI.Page
                     //    txtmasa.Text = masa.ToString();
 
                     //}
-               
-                
+
+
                 }
                 else if (ddltype.SelectedValue == "K")
                 {
@@ -654,74 +655,75 @@ public partial class FA_Process_BeliAktivaAwal: System.Web.UI.Page
     }
     protected void txtmasa_TextChanged(object sender, EventArgs e)
     {
-        try { 
-        if (txtmasa.Text == "")
+        try
         {
-            ScriptManager.RegisterStartupScript(this, this.GetType(), "Javascript", "javascript:SweetAlert('Masa Manfaat harus di isi');", true);
-
-        }
-        else
-        {
-            if (txtumur.Text == "0")
+            if (txtmasa.Text == "")
             {
-                masa = int.Parse(txtmasa.Text);
-                if (masa <= 11)
-                {
-
-                    //DateTime date = new DateTime();
-
-                    string year = txtmulaisusut.Text.ToString().Substring(0, 4);
-                    string month = txtmulaisusut.Text.ToString().Substring(5, 2);
-                    string hari = txtmulaisusut.Text.ToString().Substring(8, 2);
-
-                    //int tahun = int.Parse(year);
-                    //int bulan = (int.Parse(month) + int.Parse(txtmasa.Text)) - 1;
-
-                    //date = date.AddMonths(bulan);
-
-                    //int day = DateTime.DaysInMonth(tahun, date);
-
-                    //txtakhirsusut.Text = tahun + "-" + date + "-" + day;
-
-                    DateTime now = new DateTime(int.Parse(year), int.Parse(month), int.Parse(hari));
-
-                    DateTime akhirmasasusut = now.AddMonths(int.Parse(txtmasa.Text) - 1);
-
-
-                    txtakhirsusut.Text = akhirmasasusut.ToShortDateString();
-
-                }
-                else
-                {
-                    ScriptManager.RegisterStartupScript(this, this.GetType(), "Javascript", "javascript:SweetAlert('Masa Manfaat tidak boleh lebih dari 11 bulan');", true);
-
-                }
-
+                ScriptManager.RegisterStartupScript(this, this.GetType(), "Javascript", "javascript:SweetAlert('Masa Manfaat harus di isi');", true);
 
             }
             else
             {
-                string year = txtmulaisusut.Text.ToString().Substring(0, 4);
-                string month = txtmulaisusut.Text.ToString().Substring(5, 2);
-                string hari = txtmulaisusut.Text.ToString().Substring(8, 2);
+                if (txtumur.Text == "0")
+                {
+                    masa = int.Parse(txtmasa.Text);
+                    if (masa <= 11)
+                    {
 
-                int tahun = int.Parse(year) + int.Parse(txtumur.Text);
+                        //DateTime date = new DateTime();
 
-                int day = DateTime.DaysInMonth(tahun, (int.Parse(month) - 1));
+                        string year = txtmulaisusut.Text.ToString().Substring(0, 4);
+                        string month = txtmulaisusut.Text.ToString().Substring(5, 2);
+                        string hari = txtmulaisusut.Text.ToString().Substring(8, 2);
 
-                txtakhirsusut.Text = tahun + "-" + (int.Parse(month) - 1) + "-" + day;
+                        //int tahun = int.Parse(year);
+                        //int bulan = (int.Parse(month) + int.Parse(txtmasa.Text)) - 1;
 
-                masa = double.Parse(hdmtahun.Value) * 12;
-                txtmasa.Text = masa.ToString();
+                        //date = date.AddMonths(bulan);
 
+                        //int day = DateTime.DaysInMonth(tahun, date);
+
+                        //txtakhirsusut.Text = tahun + "-" + date + "-" + day;
+
+                        DateTime now = new DateTime(int.Parse(year), int.Parse(month), int.Parse(hari));
+
+                        DateTime akhirmasasusut = now.AddMonths(int.Parse(txtmasa.Text) - 1);
+
+
+                        txtakhirsusut.Text = akhirmasasusut.ToShortDateString();
+
+                    }
+                    else
+                    {
+                        ScriptManager.RegisterStartupScript(this, this.GetType(), "Javascript", "javascript:SweetAlert('Masa Manfaat tidak boleh lebih dari 11 bulan');", true);
+
+                    }
+
+
+                }
+                else
+                {
+                    string year = txtmulaisusut.Text.ToString().Substring(0, 4);
+                    string month = txtmulaisusut.Text.ToString().Substring(5, 2);
+                    string hari = txtmulaisusut.Text.ToString().Substring(8, 2);
+
+                    int tahun = int.Parse(year) + int.Parse(txtumur.Text);
+
+                    int day = DateTime.DaysInMonth(tahun, (int.Parse(month) - 1));
+
+                    txtakhirsusut.Text = tahun + "-" + (int.Parse(month) - 1) + "-" + day;
+
+                    masa = double.Parse(hdmtahun.Value) * 12;
+                    txtmasa.Text = masa.ToString();
+
+                }
             }
-        }
         }
 
         catch (Exception X)
         {
             ScriptManager.RegisterStartupScript(this, this.GetType(), "Javascript", "javascript:SweetAlert('" + X.Message.ToString().Replace("'", "") + "');", true);
-    gb.SaveErroLog(X.Message.ToString(), Path.GetFileName(Request.Path), SessLoginID, Server.MapPath("~/ErrorLog/" + "ErrorLog" + DateTime.Now.ToString("MM") + DateTime.Now.ToString("yyyy") + ".xml"));
+            gb.SaveErroLog(X.Message.ToString(), Path.GetFileName(Request.Path), SessLoginID, Server.MapPath("~/ErrorLog/" + "ErrorLog" + DateTime.Now.ToString("MM") + DateTime.Now.ToString("yyyy") + ".xml"));
 
         }
 
@@ -810,7 +812,7 @@ public partial class FA_Process_BeliAktivaAwal: System.Web.UI.Page
     }
 
 
-    
+
     protected void btnBack_ServerClick(object sender, EventArgs e)
     {
         Response.Redirect(Request.Url.AbsoluteUri);
@@ -844,10 +846,10 @@ public partial class FA_Process_BeliAktivaAwal: System.Web.UI.Page
             ddlkdaktiva.Items.Insert(0, new ListItem("Pilih Data", ""));
 
             pnlHeader.Visible = false;
-        PnlFront.Visible = false;
-        pnladd.Visible = true;
-     
-        Pnlfooter.Visible = true;
+            PnlFront.Visible = false;
+            pnladd.Visible = true;
+
+            Pnlfooter.Visible = true;
             btnSimpan.Visible = true;
             btnSimpan.Enabled = true;
 
@@ -868,8 +870,8 @@ public partial class FA_Process_BeliAktivaAwal: System.Web.UI.Page
     {
         try
         {
-                decimal ax = Convert.ToDecimal(txtharga.Text);
-                txtharga.Text = string.Format("{0:N2}", ax);
+            decimal ax = Convert.ToDecimal(txtharga.Text);
+            txtharga.Text = string.Format("{0:N2}", ax);
         }
 
         catch (Exception X)
@@ -911,7 +913,7 @@ public partial class FA_Process_BeliAktivaAwal: System.Web.UI.Page
             else
             {
                 //string harga = txtharga.Text.Replace(",", "");
-                nilai_residu = Convert.ToDouble(txtharga.Text) - Convert.ToDouble(txtakumulasisusut.Text); 
+                nilai_residu = Convert.ToDouble(txtharga.Text) - Convert.ToDouble(txtakumulasisusut.Text);
                 decimal rubah = Convert.ToDecimal(nilai_residu);
                 txtResidu.Text = string.Format("{0:N2}", rubah);
                 txtResidu.Enabled = false;
@@ -998,8 +1000,8 @@ public partial class FA_Process_BeliAktivaAwal: System.Web.UI.Page
     }
     protected void txtmulaisusut_TextChanged(object sender, EventArgs e)
     {
-        try 
-        { 
+        try
+        {
 
             DateTime ct = Convert.ToDateTime(txtmulaisusut.Text);
             ct = ct.AddMonths(int.Parse(txtmasa.Text));
@@ -1143,8 +1145,8 @@ public partial class FA_Process_BeliAktivaAwal: System.Web.UI.Page
         btnSimpan.Visible = false;
         try
         {
-           Decimal asd = Convert.ToDecimal(txtharga.Text);
-           if (txtharga.Text == null || Convert.ToDecimal(txtharga.Text) == Convert.ToDecimal("0") || Convert.ToDecimal(txtharga.Text) <= Convert.ToDecimal("1"))
+            Decimal asd = Convert.ToDecimal(txtharga.Text);
+            if (txtharga.Text == null || Convert.ToDecimal(txtharga.Text) == Convert.ToDecimal("0") || Convert.ToDecimal(txtharga.Text) <= Convert.ToDecimal("1"))
             {
                 if (ddltype.SelectedValue == "A")
                 {
@@ -1272,7 +1274,7 @@ public partial class FA_Process_BeliAktivaAwal: System.Web.UI.Page
                     var[23] = gb.CreateSPParameter("@kdpersh", ParameterDirection.Input, SqlDbType.VarChar, 50, SessKdpersh, typeof(string));
                     var[24] = gb.CreateSPParameter("@kodecabang", ParameterDirection.Input, SqlDbType.VarChar, 50, SessBranchID, typeof(string));
                     ge.ListDataset = gb.GetDataJustOutPut("FA_PENGISIANAKTIVAAWAL", var, "constrmf");
-                 
+
                 }
                 //double counterangka = Convert.ToDouble(txtNoBukti.Text.Substring(11, 5));
 
@@ -1299,7 +1301,8 @@ public partial class FA_Process_BeliAktivaAwal: System.Web.UI.Page
             ScriptManager.RegisterStartupScript(this, this.GetType(), "Javascript", "javascript:SweetAlert('" + X.Message.ToString().Replace("'", "") + "');", true);
             gb.SaveErroLog(X.Message.ToString(), Path.GetFileName(Request.Path), SessLoginID, Server.MapPath("~/ErrorLog/" + "ErrorLog" + DateTime.Now.ToString("MM") + DateTime.Now.ToString("yyyy") + ".xml"));
         }
-        finally {
+        finally
+        {
             DrawHeader_GRDATA();
         }
     }
@@ -1315,7 +1318,7 @@ public partial class FA_Process_BeliAktivaAwal: System.Web.UI.Page
             PnlFront.Visible = false;
             pnladd.Visible = true;
             Pnlfooter.Visible = true;
-          
+
             loaddata();
         }
 
@@ -1356,6 +1359,42 @@ public partial class FA_Process_BeliAktivaAwal: System.Web.UI.Page
 
         }
     }
+
+    private bool IsCabang() 
+    {
+        return SessBranchID.Trim() != "000";
+    }
+
+    private bool IsDeleteAllowed(DateTime tglTrn)
+    {
+        return IsCabang() && tglTrn.Date <= DateTime.Today.AddMonths(-1);
+    }
+
+    private DateTime StringToDateTime(string tgl) {
+
+        /* DateTime tglTrn = DateTime.ParseExact(
+            tgl.Trim(),
+            "dd-MM-yyyy",
+            CultureInfo.InvariantCulture
+        ); */
+
+        DateTime tglTrn;
+        bool valid = DateTime.TryParseExact(
+            tgl.Trim(),
+            "dd-MM-yyyy",
+            CultureInfo.InvariantCulture,
+            DateTimeStyles.None,
+            out tglTrn
+        );
+
+        if (!valid)
+        {
+            throw new Exception("Format tanggal tidak valid!");
+        }
+
+        return tglTrn;
+    }
+
     protected void GRData_RowCommand(object sender, GridViewCommandEventArgs e)
     {
         ReportDocument rprt = new ReportDocument();
@@ -1366,6 +1405,22 @@ public partial class FA_Process_BeliAktivaAwal: System.Web.UI.Page
 
                 try
                 {
+                    Label lblTglTrn = ((Label)GRData.Rows[Convert.ToInt32(e.CommandArgument)].FindControl("lbltgltrn"));
+
+                    if (lblTglTrn == null || string.IsNullOrEmpty(lblTglTrn.Text)) {
+
+                        ScriptManager.RegisterStartupScript(this, this.GetType(), "Javascript", "javascript:SweetAlert('Tanggal Transaksi Kosng!');", true);
+                        return;
+                    }
+                        
+                    DateTime tglTrn = StringToDateTime(lblTglTrn.Text.Trim());
+
+                    if (!IsDeleteAllowed(tglTrn)) 
+                    {
+                        ScriptManager.RegisterStartupScript(this, this.GetType(), "Javascript", "javascript:SweetAlert('Cabang Hanya Boleh Hapus Setelah 1 Bulan!');", true);
+                        return;
+                    }
+
                     pnlHeader.Visible = false;
                     PnlFront.Visible = false;
                     pnladd.Visible = true;
@@ -1409,7 +1464,7 @@ public partial class FA_Process_BeliAktivaAwal: System.Web.UI.Page
                     ddlgroupaktiva.SelectedValue = ges.ListDataset.Tables[0].Rows[0]["KodeGroup"].ToString();
                     ddlgolongan.SelectedValue = ges.ListDataset.Tables[0].Rows[0]["KodeGol"].ToString();
                     ddltype.SelectedValue = typetrn;
-                         
+
                     if (ddltype.SelectedValue == "K" || ddltype.SelectedValue == "L")
                     {
                         txtharga.Text = ges.ListDataset.Tables[0].Rows[0]["Jumlah"].ToString();
@@ -1466,11 +1521,11 @@ public partial class FA_Process_BeliAktivaAwal: System.Web.UI.Page
                     txtakumulasisusut.Enabled = false;
                     txtmulaisusut.Enabled = false;
                     btndelete.Enabled = true;
-     
 
-                
-                        btndelete.Enabled = true;
-                        btndelete.Visible = true;
+
+
+                    btndelete.Enabled = true;
+                    btndelete.Visible = true;
                     btnSimpan.Visible = false;
 
 
@@ -1851,7 +1906,8 @@ public partial class FA_Process_BeliAktivaAwal: System.Web.UI.Page
                     gb.SaveErroLog(X.Message.ToString(), Path.GetFileName(Request.Path), SessLoginID, Server.MapPath("~/ErrorLog/" + "ErrorLog" + DateTime.Now.ToString("MM") + DateTime.Now.ToString("yyyy") + ".xml"));
 
                 }
-                finally {
+                finally
+                {
                     DrawHeader_GRDATA();
                 }
 
@@ -1935,6 +1991,7 @@ public partial class FA_Process_BeliAktivaAwal: System.Web.UI.Page
 
             GRData.UseAccessibleHeader = true;
             GRData.HeaderRow.TableSection = TableRowSection.TableHeader;
+
         }
         catch (Exception X)
         {
@@ -1944,7 +2001,8 @@ public partial class FA_Process_BeliAktivaAwal: System.Web.UI.Page
         }
     }
 
-    private void DrawHeader_GRDATA() {
+    private void DrawHeader_GRDATA()
+    {
         GRData.UseAccessibleHeader = true;
         GRData.HeaderRow.TableSection = TableRowSection.TableHeader;
     }
@@ -1980,7 +2038,7 @@ public partial class FA_Process_BeliAktivaAwal: System.Web.UI.Page
             ge.ListDataset.Tables[0].DefaultView.Sort = "TypeTrn asc";
 
             ddltype.DataSource = ge.ListDataset.Tables[0].DefaultView.ToTable();
-            ddltype.Items.Insert(0, new ListItem(typetrans +" - "+ ge.ListDataset.Tables[0].Rows[0]["KetType"].ToString(), typetrans));
+            ddltype.Items.Insert(0, new ListItem(typetrans + " - " + ge.ListDataset.Tables[0].Rows[0]["KetType"].ToString(), typetrans));
             txttype.Text = ge.ListDataset.Tables[0].Rows[0]["KetType"].ToString();
             ddltype.Enabled = false;
             txtumur.Text = hdmtahun.Value;
@@ -2032,7 +2090,7 @@ public partial class FA_Process_BeliAktivaAwal: System.Web.UI.Page
 
                 txtmasa.Text = hdmsusut.Value;
 
-                
+
 
 
             }

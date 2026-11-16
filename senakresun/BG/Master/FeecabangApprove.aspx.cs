@@ -66,30 +66,19 @@ public partial class mikro_FeecabangApprove : System.Web.UI.Page
 
     public void BindGridEntity()
     {
-
         DefaultClass.Global.SqlHelper[] var = new DefaultClass.Global.SqlHelper[3];
         var[0] = gb.CreateSPParameter("@STATE", ParameterDirection.Input, SqlDbType.VarChar, 50, "VIEWAPPROVECANCEL", typeof(string));
         var[1] = gb.CreateSPParameter("@kodeuser", ParameterDirection.Input, SqlDbType.VarChar, 50, SessLoginID, typeof(string));
         var[2] = gb.CreateSPParameter("@SessAreaUser", ParameterDirection.Input, SqlDbType.VarChar, 10, SessBranchID, typeof(string));
 
         ge.ListDataset = gb.GetDataJustOutPut("BG_APPROVE_CANCEL", var, "constrmf");
-
         ge.ListDataset.Tables[0].DefaultView.Sort = "produk asc";
-
 
         GRUser.DataSource = ge.ListDataset.Tables[0].DefaultView.ToTable();
         GRUser.DataBind();
 
         GRUser.UseAccessibleHeader = true;
-
         GRUser.HeaderRow.TableSection = TableRowSection.TableHeader;
-
-
-
-
-
-
-
     }
 
    
@@ -102,11 +91,7 @@ public partial class mikro_FeecabangApprove : System.Web.UI.Page
   
     protected void LnkAdd_Click(object sender, EventArgs e)
     {
-        pnlFront.Visible = false;
-
-
-       
-
+        pnlFront.Visible = false; 
     }
 
     protected void GRUser_RowCommand(object sender, GridViewCommandEventArgs e)
@@ -114,10 +99,8 @@ public partial class mikro_FeecabangApprove : System.Web.UI.Page
         try
         {
             string query;
-        string urut,jenis;
+			string urut,jenis;
        
-        
-        
         switch (e.CommandName)
         {
               
@@ -176,7 +159,7 @@ public partial class mikro_FeecabangApprove : System.Web.UI.Page
                     {
 
                         //ScriptManager.RegisterStartupScript(this, this.GetType(), "Javascript", "javascript:Alert('Approve Done!','You successfully Approve this Project','top-right','success','1');", true);
-                        ScriptManager.RegisterStartupScript(this, this.GetType(), "Javascript", "javascript:SweetAlert('Cancel Done!','You successfully Cancel','top-right','success','1');", true);
+                        ScriptManager.RegisterStartupScript(this, this.GetType(), "Javascript", "javascript:SweetAlert('Reject Done!','You successfully Cancel','top-right','success','1');", true);
                         //ScriptManager.RegisterStartupScript(this, this.GetType(), "Javascript", "javascript:Alert('Approve Done!','You successfully Approve this Project','top-right','success','1');", true);
                         BindGridEntity();
 

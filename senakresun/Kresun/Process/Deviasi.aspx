@@ -743,7 +743,7 @@
                                       <HeaderStyle Height="30px" CssClass="text-center"></HeaderStyle>
                                       <ItemStyle HorizontalAlign="Left"></ItemStyle>
                                   </asp:TemplateField>
-                                    <asp:TemplateField HeaderText="Purpose">
+                                    <asp:TemplateField HeaderText="Purpose" Visible="false">
                                       <ItemTemplate>
                                           <asp:Label ID="lblpurpose" Visible="true" runat="server" Text='<%#DataBinder.Eval(Container.DataItem, "KeteranganPurpose")%>'></asp:Label>
                                        </ItemTemplate>
@@ -758,13 +758,13 @@
                                       <ItemStyle HorizontalAlign="Left"></ItemStyle>
                                   </asp:TemplateField>
 
-                                  <asp:TemplateField HeaderText="Editor" Visible="false">
+<%--                                  <asp:TemplateField HeaderText="Editor" Visible="false">
                                       <ItemTemplate>
                                           <asp:Label ID="lbleditor" runat="server" Text='<%#DataBinder.Eval(Container.DataItem, "Editor")%>'></asp:Label>
                                        </ItemTemplate>
                                       <HeaderStyle Height="30px" CssClass="text-center"></HeaderStyle>
                                       <ItemStyle HorizontalAlign="Left"></ItemStyle>
-                                  </asp:TemplateField>                                               
+                                  </asp:TemplateField>                                               --%>
                                   <asp:TemplateField HeaderText="KodeCabang" Visible="false">
                                       <ItemTemplate>
                                           <asp:Label ID="lblkodecabang" runat="server" Visible="false" Text='<%#DataBinder.Eval(Container.DataItem, "KodeCabang")%>'></asp:Label>

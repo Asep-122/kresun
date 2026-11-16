@@ -2,11 +2,11 @@
 <DocumentElement>
   <ErrorLog>
     <ID>1</ID>
-    <ErrorText>'ddlsumberdana' has a SelectedValue which is invalid because it does not exist in the list of items.
+    <ErrorText>'ddlAlamatSurat' has a SelectedValue which is invalid because it does not exist in the list of items.
 Parameter name: value</ErrorText>
-    <FileError>PencairanKreditSumberDana.aspx</FileError>
-    <FromUser>SUPERADMIN</FromUser>
-    <TglError>2026-08-03 10.12.35</TglError>
+    <FileError>RegistrasiDataPelengkap.aspx</FileError>
+    <FromUser>119ADMIN1</FromUser>
+    <TglError>2026-08-03 09.35.59</TglError>
   </ErrorLog>
   <ErrorLog>
     <ID>2</ID>
@@ -14,454 +14,1510 @@ Parameter name: value</ErrorText>
 Parameter name: value</ErrorText>
     <FileError>PencairanKreditSumberDana.aspx</FileError>
     <FromUser>SUPERADMIN</FromUser>
-    <TglError>2026-08-03 10.13.56</TglError>
+    <TglError>2026-08-03 10.09.52</TglError>
   </ErrorLog>
   <ErrorLog>
     <ID>3</ID>
-    <ErrorText>'ddlsumberdana' has a SelectedValue which is invalid because it does not exist in the list of items.
-Parameter name: value</ErrorText>
-    <FileError>PencairanKreditSumberDana.aspx</FileError>
-    <FromUser>SUPERADMIN</FromUser>
-    <TglError>2026-08-03 10.14.22</TglError>
-  </ErrorLog>
-  <ErrorLog>
-    <ID>4</ID>
-    <ErrorText>'ddlsumberdana' has a SelectedValue which is invalid because it does not exist in the list of items.
-Parameter name: value</ErrorText>
-    <FileError>PencairanKreditSumberDana.aspx</FileError>
-    <FromUser>SUPERADMIN</FromUser>
-    <TglError>2026-08-03 10.16.18</TglError>
-  </ErrorLog>
-  <ErrorLog>
-    <ID>5</ID>
-    <ErrorText>'ddlsumberdana' has a SelectedValue which is invalid because it does not exist in the list of items.
-Parameter name: value</ErrorText>
-    <FileError>PencairanKreditSumberDana.aspx</FileError>
-    <FromUser>SUPERADMIN</FromUser>
-    <TglError>2026-08-03 10.16.52</TglError>
-  </ErrorLog>
-  <ErrorLog>
-    <ID>6</ID>
     <ErrorText>'ddldatasimulasi' has a SelectedValue which is invalid because it does not exist in the list of items.
 Parameter name: value</ErrorText>
     <FileError>ApprovePencairanNasabah.aspx</FileError>
     <FromUser>DEV001</FromUser>
-    <TglError>2026-08-03 11.17.07</TglError>
+    <TglError>2026-08-03 11.15.41</TglError>
   </ErrorLog>
   <ErrorLog>
-    <ID>7</ID>
+    <ID>4</ID>
     <ErrorText>'ddlkodeasuransi' has a SelectedValue which is invalid because it does not exist in the list of items.
 Parameter name: value</ErrorText>
     <FileError>ApprovePencairanNasabah.aspx</FileError>
     <FromUser>DEV001</FromUser>
-    <TglError>2026-08-03 11.18.43</TglError>
+    <TglError>2026-08-03 11.21.18</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>5</ID>
+    <ErrorText>'ddlkodeasuransi' has a SelectedValue which is invalid because it does not exist in the list of items.
+Parameter name: value</ErrorText>
+    <FileError>ApprovePencairanNasabah.aspx</FileError>
+    <FromUser>DEV001</FromUser>
+    <TglError>2026-08-03 11.23.03</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>6</ID>
+    <ErrorText>'ddlkodeasuransi' has a SelectedValue which is invalid because it does not exist in the list of items.
+Parameter name: value</ErrorText>
+    <FileError>ApprovePencairanNasabah.aspx</FileError>
+    <FromUser>DEV001</FromUser>
+    <TglError>2026-08-03 11.24.23</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>7</ID>
+    <ErrorText>Thread was being aborted.</ErrorText>
+    <FileError>ReportValidasi.aspx</FileError>
+    <FromUser>205ADMIN1</FromUser>
+    <TglError>2026-08-03 11.49.32</TglError>
   </ErrorLog>
   <ErrorLog>
     <ID>8</ID>
-    <ErrorText>'ddlsumberdana' has a SelectedValue which is invalid because it does not exist in the list of items.
+    <ErrorText>'ddlinstansi' has a SelectedValue which is invalid because it does not exist in the list of items.
 Parameter name: value</ErrorText>
     <FileError>CreateSimulasi.aspx</FileError>
-    <FromUser>SUPERADMIN</FromUser>
-    <TglError>2026-08-03 12.11.28</TglError>
+    <FromUser>204MARKETING1</FromUser>
+    <TglError>2026-08-03 13.11.21</TglError>
   </ErrorLog>
   <ErrorLog>
     <ID>9</ID>
-    <ErrorText>'ddlsumberdana' has a SelectedValue which is invalid because it does not exist in the list of items.
+    <ErrorText>'ddlinstansi' has a SelectedValue which is invalid because it does not exist in the list of items.
 Parameter name: value</ErrorText>
     <FileError>CreateSimulasi.aspx</FileError>
-    <FromUser>SUPERADMIN</FromUser>
-    <TglError>2026-08-03 12.12.10</TglError>
+    <FromUser>204MARKETING1</FromUser>
+    <TglError>2026-08-03 13.52.14</TglError>
   </ErrorLog>
   <ErrorLog>
     <ID>10</ID>
-    <ErrorText>'ddlsumberdana' has a SelectedValue which is invalid because it does not exist in the list of items.
-Parameter name: value</ErrorText>
+    <ErrorText>Thread was being aborted.</ErrorText>
     <FileError>CreateSimulasi.aspx</FileError>
-    <FromUser>SUPERADMIN</FromUser>
-    <TglError>2026-08-03 12.12.34</TglError>
+    <FromUser>108ADMIN1</FromUser>
+    <TglError>2026-08-04 08.53.56</TglError>
   </ErrorLog>
   <ErrorLog>
     <ID>11</ID>
-    <ErrorText>Thread was being aborted.</ErrorText>
-    <FileError>CreateSimulasi.aspx</FileError>
+    <ErrorText>'ddlprovisi' has a SelectedValue which is invalid because it does not exist in the list of items.
+Parameter name: value</ErrorText>
+    <FileError>PermohonanPinjamanKreditAsuransi.aspx</FileError>
     <FromUser>SUPERADMIN</FromUser>
-    <TglError>2026-08-03 12.26.44</TglError>
+    <TglError>2026-08-04 09.39.17</TglError>
   </ErrorLog>
   <ErrorLog>
     <ID>12</ID>
-    <ErrorText>Thread was being aborted.</ErrorText>
-    <FileError>CreateSimulasi.aspx</FileError>
+    <ErrorText>'ddlkodeasuransi' has a SelectedValue which is invalid because it does not exist in the list of items.
+Parameter name: value</ErrorText>
+    <FileError>PermohonanPinjamanKreditVerifikasiAM.aspx</FileError>
     <FromUser>SUPERADMIN</FromUser>
-    <TglError>2026-08-03 12.27.00</TglError>
+    <TglError>2026-08-04 09.39.28</TglError>
   </ErrorLog>
   <ErrorLog>
     <ID>13</ID>
-    <ErrorText>Thread was being aborted.</ErrorText>
-    <FileError>CreateSimulasi.aspx</FileError>
+    <ErrorText>'ddlkodeasuransi' has a SelectedValue which is invalid because it does not exist in the list of items.
+Parameter name: value</ErrorText>
+    <FileError>PermohonanPinjamanKreditApprovalSena1.aspx</FileError>
     <FromUser>SUPERADMIN</FromUser>
-    <TglError>2026-08-03 12.27.05</TglError>
+    <TglError>2026-08-04 09.39.50</TglError>
   </ErrorLog>
   <ErrorLog>
     <ID>14</ID>
-    <ErrorText>Thread was being aborted.</ErrorText>
-    <FileError>CreateSimulasi.aspx</FileError>
+    <ErrorText>Divide by zero error encountered.</ErrorText>
+    <FileError>PermohonanPinjamanKreditApprovalSena1.aspx</FileError>
     <FromUser>SUPERADMIN</FromUser>
-    <TglError>2026-08-03 12.27.13</TglError>
+    <TglError>2026-08-04 09.40.11</TglError>
   </ErrorLog>
   <ErrorLog>
     <ID>15</ID>
-    <ErrorText>AR0701108000001 - Davina Kusuma</ErrorText>
-    <FileError>PermohonanPinjamanKreditMultigunaNew.aspx</FileError>
-    <FromUser>SUPERADMIN</FromUser>
-    <TglError>2026-08-03 16.13.51</TglError>
+    <ErrorText>'ddlkodeasuransi' has a SelectedValue which is invalid because it does not exist in the list of items.
+Parameter name: value</ErrorText>
+    <FileError>PermohonanPinjamanKreditApprovalSena1.aspx</FileError>
+    <FromUser>APPROVAL01</FromUser>
+    <TglError>2026-08-04 09.41.52</TglError>
   </ErrorLog>
   <ErrorLog>
     <ID>16</ID>
-    <ErrorText>'ddlprovisi' has a SelectedValue which is invalid because it does not exist in the list of items.
-Parameter name: value</ErrorText>
-    <FileError>PermohonanPinjamanKreditAsuransi.aspx</FileError>
-    <FromUser>SUPERADMIN</FromUser>
-    <TglError>2026-08-04 10.52.16</TglError>
+    <ErrorText>Divide by zero error encountered.</ErrorText>
+    <FileError>PermohonanPinjamanKreditApprovalSena1.aspx</FileError>
+    <FromUser>APPROVAL01</FromUser>
+    <TglError>2026-08-04 09.42.06</TglError>
   </ErrorLog>
   <ErrorLog>
     <ID>17</ID>
-    <ErrorText>'ddlprovisi' has a SelectedValue which is invalid because it does not exist in the list of items.
+    <ErrorText>'ddlinstansi' has a SelectedValue which is invalid because it does not exist in the list of items.
 Parameter name: value</ErrorText>
-    <FileError>PermohonanPinjamanKreditAsuransi.aspx</FileError>
-    <FromUser>SUPERADMIN</FromUser>
-    <TglError>2026-08-04 10.56.24</TglError>
+    <FileError>CreateSimulasi.aspx</FileError>
+    <FromUser>108MARKETING1</FromUser>
+    <TglError>2026-08-04 11.05.05</TglError>
   </ErrorLog>
   <ErrorLog>
     <ID>18</ID>
-    <ErrorText>'ddlprovisi' has a SelectedValue which is invalid because it does not exist in the list of items.
+    <ErrorText>'ddlkodeasuransi' has a SelectedValue which is invalid because it does not exist in the list of items.
 Parameter name: value</ErrorText>
-    <FileError>PermohonanPinjamanKreditAsuransi.aspx</FileError>
-    <FromUser>SUPERADMIN</FromUser>
-    <TglError>2026-08-04 11.01.34</TglError>
+    <FileError>PermohonanPinjamanKreditApprovalSena1.aspx</FileError>
+    <FromUser>APPROVAL01</FromUser>
+    <TglError>2026-08-04 11.10.12</TglError>
   </ErrorLog>
   <ErrorLog>
     <ID>19</ID>
-    <ErrorText>'ddlsumberdana' has a SelectedValue which is invalid because it does not exist in the list of items.
-Parameter name: value</ErrorText>
-    <FileError>PencairanKreditSumberDana.aspx</FileError>
-    <FromUser>SUPERADMIN</FromUser>
-    <TglError>2026-08-04 11.33.01</TglError>
+    <ErrorText>Divide by zero error encountered.</ErrorText>
+    <FileError>PermohonanPinjamanKreditApprovalSena1.aspx</FileError>
+    <FromUser>APPROVAL01</FromUser>
+    <TglError>2026-08-04 11.10.26</TglError>
   </ErrorLog>
   <ErrorLog>
     <ID>20</ID>
-    <ErrorText>'ddlsumberdana' has a SelectedValue which is invalid because it does not exist in the list of items.
+    <ErrorText>'ddlprovisi' has a SelectedValue which is invalid because it does not exist in the list of items.
 Parameter name: value</ErrorText>
-    <FileError>PencairanKreditSumberDana.aspx</FileError>
-    <FromUser>SUPERADMIN</FromUser>
-    <TglError>2026-08-04 11.34.40</TglError>
+    <FileError>PermohonanPinjamanKreditMultigunaNew.aspx</FileError>
+    <FromUser>108ADMIN1</FromUser>
+    <TglError>2026-08-04 11.11.22</TglError>
   </ErrorLog>
   <ErrorLog>
     <ID>21</ID>
     <ErrorText>'ddlkodeasuransi' has a SelectedValue which is invalid because it does not exist in the list of items.
 Parameter name: value</ErrorText>
-    <FileError>ApprovePencairanNasabah.aspx</FileError>
-    <FromUser>SUPERADMIN</FromUser>
-    <TglError>2026-08-06 15.00.47</TglError>
+    <FileError>PermohonanPinjamanKreditVerifikasiAM.aspx</FileError>
+    <FromUser>AREAJABAR</FromUser>
+    <TglError>2026-08-04 11.13.21</TglError>
   </ErrorLog>
   <ErrorLog>
     <ID>22</ID>
     <ErrorText>'ddlkodeasuransi' has a SelectedValue which is invalid because it does not exist in the list of items.
 Parameter name: value</ErrorText>
-    <FileError>ApprovePencairanNasabah.aspx</FileError>
-    <FromUser>SUPERADMIN</FromUser>
-    <TglError>2026-08-06 15.02.04</TglError>
+    <FileError>PermohonanPinjamanKreditVerifikasiAM.aspx</FileError>
+    <FromUser>AREAJABAR</FromUser>
+    <TglError>2026-08-04 11.13.30</TglError>
   </ErrorLog>
   <ErrorLog>
     <ID>23</ID>
     <ErrorText>'ddlkodeasuransi' has a SelectedValue which is invalid because it does not exist in the list of items.
 Parameter name: value</ErrorText>
-    <FileError>ApprovePencairanNasabah.aspx</FileError>
-    <FromUser>SUPERADMIN</FromUser>
-    <TglError>2026-08-06 15.03.46</TglError>
+    <FileError>PermohonanPinjamanKreditVerifikasiAM.aspx</FileError>
+    <FromUser>AREAJABAR</FromUser>
+    <TglError>2026-08-04 11.13.34</TglError>
   </ErrorLog>
   <ErrorLog>
     <ID>24</ID>
     <ErrorText>'ddlkodeasuransi' has a SelectedValue which is invalid because it does not exist in the list of items.
 Parameter name: value</ErrorText>
-    <FileError>ApprovePencairanNasabah.aspx</FileError>
-    <FromUser>SUPERADMIN</FromUser>
-    <TglError>2026-08-06 15.04.25</TglError>
+    <FileError>PermohonanPinjamanKreditVerifikasiAM.aspx</FileError>
+    <FromUser>AREAJABAR</FromUser>
+    <TglError>2026-08-04 11.13.42</TglError>
   </ErrorLog>
   <ErrorLog>
     <ID>25</ID>
-    <ErrorText>'ddlkodeasuransi' has a SelectedValue which is invalid because it does not exist in the list of items.
+    <ErrorText>'ddlsumberdana' has a SelectedValue which is invalid because it does not exist in the list of items.
 Parameter name: value</ErrorText>
-    <FileError>ApprovePencairanNasabah.aspx</FileError>
-    <FromUser>SUPERADMIN</FromUser>
-    <TglError>2026-08-06 15.05.00</TglError>
+    <FileError>PencairanKreditSumberDana.aspx</FileError>
+    <FromUser>SD001</FromUser>
+    <TglError>2026-08-04 11.30.39</TglError>
   </ErrorLog>
   <ErrorLog>
     <ID>26</ID>
-    <ErrorText>'ddlkodeasuransi' has a SelectedValue which is invalid because it does not exist in the list of items.
+    <ErrorText>'ddlsumberdana' has a SelectedValue which is invalid because it does not exist in the list of items.
 Parameter name: value</ErrorText>
-    <FileError>ApprovePencairanNasabah.aspx</FileError>
-    <FromUser>SUPERADMIN</FromUser>
-    <TglError>2026-08-06 15.05.38</TglError>
+    <FileError>PencairanKreditSumberDana.aspx</FileError>
+    <FromUser>SD001</FromUser>
+    <TglError>2026-08-04 11.32.55</TglError>
   </ErrorLog>
   <ErrorLog>
     <ID>27</ID>
-    <ErrorText>'ddlkodeasuransi' has a SelectedValue which is invalid because it does not exist in the list of items.
-Parameter name: value</ErrorText>
-    <FileError>ApprovePencairanNasabah2.aspx</FileError>
-    <FromUser>SUPERADMIN</FromUser>
-    <TglError>2026-08-06 15.06.13</TglError>
+    <ErrorText>Thread was being aborted.</ErrorText>
+    <FileError>ReportSumberDana.aspx</FileError>
+    <FromUser>SD001</FromUser>
+    <TglError>2026-08-04 15.40.22</TglError>
   </ErrorLog>
   <ErrorLog>
     <ID>28</ID>
-    <ErrorText>'ddlkodeasuransi' has a SelectedValue which is invalid because it does not exist in the list of items.
-Parameter name: value</ErrorText>
-    <FileError>ApprovePencairanNasabah2.aspx</FileError>
-    <FromUser>SUPERADMIN</FromUser>
-    <TglError>2026-08-06 15.06.53</TglError>
+    <ErrorText>Thread was being aborted.</ErrorText>
+    <FileError>ReportSumberDana.aspx</FileError>
+    <FromUser>SD001</FromUser>
+    <TglError>2026-08-04 15.40.34</TglError>
   </ErrorLog>
   <ErrorLog>
     <ID>29</ID>
-    <ErrorText>'ddlkodeasuransi' has a SelectedValue which is invalid because it does not exist in the list of items.
-Parameter name: value</ErrorText>
-    <FileError>ApprovePencairanNasabah3.aspx</FileError>
-    <FromUser>SUPERADMIN</FromUser>
-    <TglError>2026-08-06 15.07.15</TglError>
+    <ErrorText>Thread was being aborted.</ErrorText>
+    <FileError>ReportSuratRekapDropping.aspx</FileError>
+    <FromUser>SD001</FromUser>
+    <TglError>2026-08-04 15.46.33</TglError>
   </ErrorLog>
   <ErrorLog>
     <ID>30</ID>
-    <ErrorText>'ddlkodeasuransi' has a SelectedValue which is invalid because it does not exist in the list of items.
-Parameter name: value</ErrorText>
-    <FileError>ApprovePencairanNasabah3.aspx</FileError>
-    <FromUser>SUPERADMIN</FromUser>
-    <TglError>2026-08-06 15.09.43</TglError>
+    <ErrorText>Thread was being aborted.</ErrorText>
+    <FileError>ReportSuratRekapDropping.aspx</FileError>
+    <FromUser>SD001</FromUser>
+    <TglError>2026-08-04 16.33.41</TglError>
   </ErrorLog>
   <ErrorLog>
     <ID>31</ID>
-    <ErrorText>Cannot insert the value NULL into column 'nama_nasabah', table 'SENAKRESUN.dbo.KPMasterKredit'; column does not allow nulls. INSERT fails.</ErrorText>
-    <FileError>PermohonanPinjamanKreditMultiguna_Outstanding.aspx</FileError>
-    <FromUser>SUPERADMIN</FromUser>
-    <TglError>2026-08-10 16.45.45</TglError>
+    <ErrorText>Thread was being aborted.</ErrorText>
+    <FileError>ReportSuratRekapDropping.aspx</FileError>
+    <FromUser>SD001</FromUser>
+    <TglError>2026-08-04 16.42.26</TglError>
   </ErrorLog>
   <ErrorLog>
     <ID>32</ID>
-    <ErrorText>Login failed for user 'sa'.</ErrorText>
-    <FileError>Login.aspx</FileError>
-    <FromUser>superadmin</FromUser>
-    <TglError>2026-08-13 14.34.14</TglError>
+    <ErrorText>Thread was being aborted.</ErrorText>
+    <FileError>ReportSuratRekapDropping.aspx</FileError>
+    <FromUser>SD001</FromUser>
+    <TglError>2026-08-04 17.14.09</TglError>
   </ErrorLog>
   <ErrorLog>
     <ID>33</ID>
-    <ErrorText>Login failed for user 'sa'.</ErrorText>
-    <FileError>Login.aspx</FileError>
-    <FromUser>superadmin</FromUser>
-    <TglError>2026-08-13 14.34.19</TglError>
+    <ErrorText>'ddlkodeasuransi' has a SelectedValue which is invalid because it does not exist in the list of items.
+Parameter name: value</ErrorText>
+    <FileError>PermohonanPinjamanKreditVerifikasiAM.aspx</FileError>
+    <FromUser>AREAJABAR</FromUser>
+    <TglError>2026-08-05 09.00.46</TglError>
   </ErrorLog>
   <ErrorLog>
     <ID>34</ID>
-    <ErrorText>Login failed for user 'sa'.</ErrorText>
-    <FileError>Login.aspx</FileError>
-    <FromUser>superadmin</FromUser>
-    <TglError>2026-08-13 14.35.48</TglError>
+    <ErrorText>'ddlkodeasuransi' has a SelectedValue which is invalid because it does not exist in the list of items.
+Parameter name: value</ErrorText>
+    <FileError>PermohonanPinjamanKreditVerifikasiAM.aspx</FileError>
+    <FromUser>AREAJABAR</FromUser>
+    <TglError>2026-08-05 09.01.00</TglError>
   </ErrorLog>
   <ErrorLog>
     <ID>35</ID>
-    <ErrorText>Login failed for user 'sa'.</ErrorText>
-    <FileError>Login.aspx</FileError>
-    <FromUser>superadmin</FromUser>
-    <TglError>2026-08-13 14.44.47</TglError>
+    <ErrorText>Thread was being aborted.</ErrorText>
+    <FileError>ReportSuratRekapDropping.aspx</FileError>
+    <FromUser>SD001</FromUser>
+    <TglError>2026-08-05 09.13.54</TglError>
   </ErrorLog>
   <ErrorLog>
     <ID>36</ID>
-    <ErrorText>Login failed for user 'sa'.</ErrorText>
-    <FileError>Login.aspx</FileError>
-    <FromUser>superadmin</FromUser>
-    <TglError>2026-08-13 14.45.05</TglError>
+    <ErrorText>Thread was being aborted.</ErrorText>
+    <FileError>ReportSumberDana.aspx</FileError>
+    <FromUser>SD001</FromUser>
+    <TglError>2026-08-05 09.23.39</TglError>
   </ErrorLog>
   <ErrorLog>
     <ID>37</ID>
-    <ErrorText>Login failed for user 'sa'.</ErrorText>
-    <FileError>Login.aspx</FileError>
-    <FromUser>superadmin</FromUser>
-    <TglError>2026-08-13 14.45.06</TglError>
+    <ErrorText>Thread was being aborted.</ErrorText>
+    <FileError>ReportSumberDana.aspx</FileError>
+    <FromUser>SD001</FromUser>
+    <TglError>2026-08-05 09.23.50</TglError>
   </ErrorLog>
   <ErrorLog>
     <ID>38</ID>
-    <ErrorText>Login failed for user 'sa'.</ErrorText>
-    <FileError>Login.aspx</FileError>
-    <FromUser>superadmin</FromUser>
-    <TglError>2026-08-13 14.45.40</TglError>
+    <ErrorText>Thread was being aborted.</ErrorText>
+    <FileError>ReportSumberDana.aspx</FileError>
+    <FromUser>SD001</FromUser>
+    <TglError>2026-08-05 09.24.14</TglError>
   </ErrorLog>
   <ErrorLog>
     <ID>39</ID>
-    <ErrorText>Login failed for user 'sa'.</ErrorText>
-    <FileError>Login.aspx</FileError>
-    <FromUser>superadmin</FromUser>
-    <TglError>2026-08-13 14.45.51</TglError>
+    <ErrorText>Thread was being aborted.</ErrorText>
+    <FileError>ReportSumberDana.aspx</FileError>
+    <FromUser>SD001</FromUser>
+    <TglError>2026-08-05 09.24.29</TglError>
   </ErrorLog>
   <ErrorLog>
     <ID>40</ID>
-    <ErrorText>Login failed for user 'sa'.</ErrorText>
-    <FileError>Login.aspx</FileError>
-    <FromUser>superadmin</FromUser>
-    <TglError>2026-08-13 14.46.13</TglError>
+    <ErrorText>Thread was being aborted.</ErrorText>
+    <FileError>ReportSumberDana.aspx</FileError>
+    <FromUser>SD001</FromUser>
+    <TglError>2026-08-05 09.25.04</TglError>
   </ErrorLog>
   <ErrorLog>
     <ID>41</ID>
-    <ErrorText>Login failed for user 'sa'.</ErrorText>
-    <FileError>Login.aspx</FileError>
-    <FromUser>superadmin</FromUser>
-    <TglError>2026-08-13 14.46.31</TglError>
+    <ErrorText>Thread was being aborted.</ErrorText>
+    <FileError>ReportSumberDana.aspx</FileError>
+    <FromUser>SD001</FromUser>
+    <TglError>2026-08-05 09.25.38</TglError>
   </ErrorLog>
   <ErrorLog>
     <ID>42</ID>
-    <ErrorText>Login failed for user 'sa'.</ErrorText>
-    <FileError>Login.aspx</FileError>
-    <FromUser>superadmin</FromUser>
-    <TglError>2026-08-13 14.48.32</TglError>
+    <ErrorText>Thread was being aborted.</ErrorText>
+    <FileError>ReportSumberDana.aspx</FileError>
+    <FromUser>SD001</FromUser>
+    <TglError>2026-08-05 09.25.53</TglError>
   </ErrorLog>
   <ErrorLog>
     <ID>43</ID>
-    <ErrorText>Login failed for user 'sa'.</ErrorText>
-    <FileError>Login.aspx</FileError>
-    <FromUser>superadmin</FromUser>
-    <TglError>2026-08-13 14.48.37</TglError>
+    <ErrorText>'ddlkodeasuransi' has a SelectedValue which is invalid because it does not exist in the list of items.
+Parameter name: value</ErrorText>
+    <FileError>PermohonanPinjamanKreditVerifikasiAM.aspx</FileError>
+    <FromUser>AREAJABAR</FromUser>
+    <TglError>2026-08-05 09.34.27</TglError>
   </ErrorLog>
   <ErrorLog>
     <ID>44</ID>
-    <ErrorText>Login failed for user 'sa'.</ErrorText>
-    <FileError>Login.aspx</FileError>
-    <FromUser>superadmin</FromUser>
-    <TglError>2026-08-13 14.48.47</TglError>
+    <ErrorText>'ddlkodeasuransi' has a SelectedValue which is invalid because it does not exist in the list of items.
+Parameter name: value</ErrorText>
+    <FileError>PermohonanPinjamanKreditVerifikasiAM.aspx</FileError>
+    <FromUser>AREAJABAR</FromUser>
+    <TglError>2026-08-05 09.34.36</TglError>
   </ErrorLog>
   <ErrorLog>
     <ID>45</ID>
-    <ErrorText>Login failed for user 'sa'.</ErrorText>
-    <FileError>Login.aspx</FileError>
-    <FromUser>superadmin</FromUser>
-    <TglError>2026-08-13 14.48.53</TglError>
+    <ErrorText>Thread was being aborted.</ErrorText>
+    <FileError>ReportSumberDana.aspx</FileError>
+    <FromUser>SD001</FromUser>
+    <TglError>2026-08-05 09.36.46</TglError>
   </ErrorLog>
   <ErrorLog>
     <ID>46</ID>
-    <ErrorText>Login failed for user 'sa'.</ErrorText>
-    <FileError>Login.aspx</FileError>
-    <FromUser>superadmin</FromUser>
-    <TglError>2026-08-13 14.48.54</TglError>
+    <ErrorText>Thread was being aborted.</ErrorText>
+    <FileError>ReportSuratRekapDropping.aspx</FileError>
+    <FromUser>SD001</FromUser>
+    <TglError>2026-08-05 09.38.29</TglError>
   </ErrorLog>
   <ErrorLog>
     <ID>47</ID>
-    <ErrorText>Login failed for user 'sa'.</ErrorText>
-    <FileError>Login.aspx</FileError>
-    <FromUser>superadmin</FromUser>
-    <TglError>2026-08-13 14.49.09</TglError>
+    <ErrorText>Thread was being aborted.</ErrorText>
+    <FileError>ReportSuratRekapDropping.aspx</FileError>
+    <FromUser>SD001</FromUser>
+    <TglError>2026-08-05 10.49.24</TglError>
   </ErrorLog>
   <ErrorLog>
     <ID>48</ID>
-    <ErrorText>Login failed for user 'sa'.</ErrorText>
-    <FileError>Login.aspx</FileError>
-    <FromUser>superadmin</FromUser>
-    <TglError>2026-08-13 14.55.18</TglError>
+    <ErrorText>Thread was being aborted.</ErrorText>
+    <FileError>ReportSuratRekapDropping.aspx</FileError>
+    <FromUser>SD001</FromUser>
+    <TglError>2026-08-05 10.56.32</TglError>
   </ErrorLog>
   <ErrorLog>
     <ID>49</ID>
-    <ErrorText>Login failed for user 'sa'.</ErrorText>
-    <FileError>Login.aspx</FileError>
-    <FromUser>superadmin</FromUser>
-    <TglError>2026-08-13 14.55.20</TglError>
+    <ErrorText>Thread was being aborted.</ErrorText>
+    <FileError>ReportSuratRekapDropping.aspx</FileError>
+    <FromUser>SD001</FromUser>
+    <TglError>2026-08-05 10.58.42</TglError>
   </ErrorLog>
   <ErrorLog>
     <ID>50</ID>
-    <ErrorText>Login failed for user 'sa'.</ErrorText>
-    <FileError>Login.aspx</FileError>
-    <FromUser>superadmin</FromUser>
-    <TglError>2026-08-13 14.55.22</TglError>
+    <ErrorText>Thread was being aborted.</ErrorText>
+    <FileError>ReportSuratRekapDropping.aspx</FileError>
+    <FromUser>SD001</FromUser>
+    <TglError>2026-08-05 11.00.49</TglError>
   </ErrorLog>
   <ErrorLog>
     <ID>51</ID>
-    <ErrorText>Login failed for user 'sa'.</ErrorText>
-    <FileError>Login.aspx</FileError>
-    <FromUser>superadmin</FromUser>
-    <TglError>2026-08-13 14.55.23</TglError>
+    <ErrorText>Thread was being aborted.</ErrorText>
+    <FileError>ReportSuratRekapDropping.aspx</FileError>
+    <FromUser>SD001</FromUser>
+    <TglError>2026-08-05 11.07.11</TglError>
   </ErrorLog>
   <ErrorLog>
     <ID>52</ID>
-    <ErrorText>Login failed for user 'sa'.</ErrorText>
-    <FileError>Login.aspx</FileError>
-    <FromUser>superadmin</FromUser>
-    <TglError>2026-08-13 14.55.25</TglError>
+    <ErrorText>Thread was being aborted.</ErrorText>
+    <FileError>ReportSumberDana.aspx</FileError>
+    <FromUser>SD001</FromUser>
+    <TglError>2026-08-05 11.09.27</TglError>
   </ErrorLog>
   <ErrorLog>
     <ID>53</ID>
-    <ErrorText>Login failed for user 'sa'.</ErrorText>
-    <FileError>Login.aspx</FileError>
-    <FromUser>superadmin</FromUser>
-    <TglError>2026-08-13 14.55.32</TglError>
+    <ErrorText>Thread was being aborted.</ErrorText>
+    <FileError>ReportSumberDana.aspx</FileError>
+    <FromUser>SD001</FromUser>
+    <TglError>2026-08-05 11.11.49</TglError>
   </ErrorLog>
   <ErrorLog>
     <ID>54</ID>
-    <ErrorText>Login failed for user 'sa'.</ErrorText>
-    <FileError>Login.aspx</FileError>
-    <FromUser>superadmin</FromUser>
-    <TglError>2026-08-13 14.55.32</TglError>
+    <ErrorText>Thread was being aborted.</ErrorText>
+    <FileError>ReportSumberDana.aspx</FileError>
+    <FromUser>SD001</FromUser>
+    <TglError>2026-08-05 11.14.40</TglError>
   </ErrorLog>
   <ErrorLog>
     <ID>55</ID>
-    <ErrorText>Login failed for user 'sa'.</ErrorText>
-    <FileError>Login.aspx</FileError>
-    <FromUser>superadmin</FromUser>
-    <TglError>2026-08-13 14.55.33</TglError>
+    <ErrorText>Thread was being aborted.</ErrorText>
+    <FileError>ReportSumberDana.aspx</FileError>
+    <FromUser>SD001</FromUser>
+    <TglError>2026-08-05 11.14.50</TglError>
   </ErrorLog>
   <ErrorLog>
     <ID>56</ID>
-    <ErrorText>Login failed for user 'sa'.</ErrorText>
-    <FileError>Login.aspx</FileError>
-    <FromUser>superadmin</FromUser>
-    <TglError>2026-08-13 14.56.15</TglError>
+    <ErrorText>'ddlkodeasuransi' has a SelectedValue which is invalid because it does not exist in the list of items.
+Parameter name: value</ErrorText>
+    <FileError>PermohonanPinjamanKreditVerifikasiAM.aspx</FileError>
+    <FromUser>AREAJABAR</FromUser>
+    <TglError>2026-08-05 11.48.05</TglError>
   </ErrorLog>
   <ErrorLog>
     <ID>57</ID>
-    <ErrorText>A network-related or instance-specific error occurred while establishing a connection to SQL Server. The server was not found or was not accessible. Verify that the instance name is correct and that SQL Server is configured to allow remote connections. (provider: Named Pipes Provider, error: 40 - Could not open a connection to SQL Server)</ErrorText>
-    <FileError>Login.aspx</FileError>
-    <FromUser>superadmin</FromUser>
-    <TglError>2026-08-13 17.12.47</TglError>
+    <ErrorText>'ddlkodeasuransi' has a SelectedValue which is invalid because it does not exist in the list of items.
+Parameter name: value</ErrorText>
+    <FileError>PermohonanPinjamanKreditVerifikasiAM.aspx</FileError>
+    <FromUser>AREAJABAR</FromUser>
+    <TglError>2026-08-05 11.48.15</TglError>
   </ErrorLog>
   <ErrorLog>
     <ID>58</ID>
-    <ErrorText>'ddlAO' has a SelectedValue which is invalid because it does not exist in the list of items.
-Parameter name: value</ErrorText>
-    <FileError>PermohonanPinjamanKreditVerifikasiAM.aspx</FileError>
-    <FromUser>SUPERADMIN</FromUser>
-    <TglError>2026-08-26 14.34.41</TglError>
+    <ErrorText>Thread was being aborted.</ErrorText>
+    <FileError>ReportSumberDana.aspx</FileError>
+    <FromUser>SD001</FromUser>
+    <TglError>2026-08-05 11.50.29</TglError>
   </ErrorLog>
   <ErrorLog>
     <ID>59</ID>
-    <ErrorText>'ddlAO' has a SelectedValue which is invalid because it does not exist in the list of items.
-Parameter name: value</ErrorText>
-    <FileError>PermohonanPinjamanKreditVerifikasiAM.aspx</FileError>
-    <FromUser>SUPERADMIN</FromUser>
-    <TglError>2026-08-26 14.34.51</TglError>
+    <ErrorText>Thread was being aborted.</ErrorText>
+    <FileError>ReportSuratRekapDropping.aspx</FileError>
+    <FromUser>SD001</FromUser>
+    <TglError>2026-08-05 11.50.49</TglError>
   </ErrorLog>
   <ErrorLog>
     <ID>60</ID>
-    <ErrorText>'ddlAO' has a SelectedValue which is invalid because it does not exist in the list of items.
-Parameter name: value</ErrorText>
-    <FileError>PermohonanPinjamanKreditVerifikasiAM.aspx</FileError>
-    <FromUser>SUPERADMIN</FromUser>
-    <TglError>2026-08-26 14.53.25</TglError>
+    <ErrorText>Thread was being aborted.</ErrorText>
+    <FileError>ReportSuratRekapDropping.aspx</FileError>
+    <FromUser>SD001</FromUser>
+    <TglError>2026-08-05 11.57.49</TglError>
   </ErrorLog>
   <ErrorLog>
     <ID>61</ID>
     <ErrorText>'ddlkodeasuransi' has a SelectedValue which is invalid because it does not exist in the list of items.
 Parameter name: value</ErrorText>
     <FileError>PermohonanPinjamanKreditVerifikasiAM.aspx</FileError>
-    <FromUser>SUPERADMIN</FromUser>
-    <TglError>2026-08-26 14.56.41</TglError>
+    <FromUser>AREAJABAR</FromUser>
+    <TglError>2026-08-05 14.10.12</TglError>
   </ErrorLog>
   <ErrorLog>
     <ID>62</ID>
     <ErrorText>'ddlkodeasuransi' has a SelectedValue which is invalid because it does not exist in the list of items.
 Parameter name: value</ErrorText>
     <FileError>PermohonanPinjamanKreditVerifikasiAM.aspx</FileError>
+    <FromUser>AREAJABAR</FromUser>
+    <TglError>2026-08-05 14.10.21</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>63</ID>
+    <ErrorText>Thread was being aborted.</ErrorText>
+    <FileError>ReportSumberDana.aspx</FileError>
+    <FromUser>SD001</FromUser>
+    <TglError>2026-08-05 14.12.09</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>64</ID>
+    <ErrorText>Thread was being aborted.</ErrorText>
+    <FileError>ReportSuratRekapDropping.aspx</FileError>
+    <FromUser>SD001</FromUser>
+    <TglError>2026-08-05 14.14.41</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>65</ID>
+    <ErrorText>Thread was being aborted.</ErrorText>
+    <FileError>ReportSuratRekapDropping.aspx</FileError>
+    <FromUser>SD001</FromUser>
+    <TglError>2026-08-05 14.32.51</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>66</ID>
+    <ErrorText>'ddlkodeasuransi' has a SelectedValue which is invalid because it does not exist in the list of items.
+Parameter name: value</ErrorText>
+    <FileError>PermohonanPinjamanKreditVerifikasiAM.aspx</FileError>
+    <FromUser>AREAJABAR</FromUser>
+    <TglError>2026-08-05 15.19.09</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>67</ID>
+    <ErrorText>'ddlkodeasuransi' has a SelectedValue which is invalid because it does not exist in the list of items.
+Parameter name: value</ErrorText>
+    <FileError>PermohonanPinjamanKreditVerifikasiAM.aspx</FileError>
+    <FromUser>AREAJABAR</FromUser>
+    <TglError>2026-08-05 15.19.28</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>68</ID>
+    <ErrorText>'ddlkodeasuransi' has a SelectedValue which is invalid because it does not exist in the list of items.
+Parameter name: value</ErrorText>
+    <FileError>ApprovePencairanNasabah.aspx</FileError>
+    <FromUser>DEV001</FromUser>
+    <TglError>2026-08-05 15.40.26</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>69</ID>
+    <ErrorText>'ddlkodeasuransi' has a SelectedValue which is invalid because it does not exist in the list of items.
+Parameter name: value</ErrorText>
+    <FileError>ApprovePencairanNasabah.aspx</FileError>
+    <FromUser>DEV001</FromUser>
+    <TglError>2026-08-05 15.40.37</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>70</ID>
+    <ErrorText>'ddlkodeasuransi' has a SelectedValue which is invalid because it does not exist in the list of items.
+Parameter name: value</ErrorText>
+    <FileError>PermohonanPinjamanKreditVerifikasiAM.aspx</FileError>
+    <FromUser>AREAJABAR</FromUser>
+    <TglError>2026-08-05 15.42.28</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>71</ID>
+    <ErrorText>'ddlkodeasuransi' has a SelectedValue which is invalid because it does not exist in the list of items.
+Parameter name: value</ErrorText>
+    <FileError>PermohonanPinjamanKreditVerifikasiAM.aspx</FileError>
+    <FromUser>AREAJABAR</FromUser>
+    <TglError>2026-08-05 15.42.38</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>72</ID>
+    <ErrorText>Thread was being aborted.</ErrorText>
+    <FileError>ReportSumberDana.aspx</FileError>
+    <FromUser>SD001</FromUser>
+    <TglError>2026-08-05 15.44.16</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>73</ID>
+    <ErrorText>Thread was being aborted.</ErrorText>
+    <FileError>ReportSuratRekapDropping.aspx</FileError>
+    <FromUser>SD001</FromUser>
+    <TglError>2026-08-05 15.44.35</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>74</ID>
+    <ErrorText>Thread was being aborted.</ErrorText>
+    <FileError>ReportSuratRekapDropping.aspx</FileError>
+    <FromUser>SD001</FromUser>
+    <TglError>2026-08-05 16.13.04</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>75</ID>
+    <ErrorText>Thread was being aborted.</ErrorText>
+    <FileError>ReportSuratRekapDropping.aspx</FileError>
+    <FromUser>SD001</FromUser>
+    <TglError>2026-08-05 16.14.02</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>76</ID>
+    <ErrorText>Thread was being aborted.</ErrorText>
+    <FileError>ReportPencairanPerjanjianKredit.aspx</FileError>
+    <FromUser>108ADMIN1</FromUser>
+    <TglError>2026-08-05 16.16.14</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>77</ID>
+    <ErrorText>Thread was being aborted.</ErrorText>
+    <FileError>ReportSumberDana.aspx</FileError>
+    <FromUser>SD001</FromUser>
+    <TglError>2026-08-05 16.36.06</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>78</ID>
+    <ErrorText>Success</ErrorText>
+    <FileError>CreateSimulasi.aspx</FileError>
+    <FromUser>108MARKETING1</FromUser>
+    <TglError>2026-08-05 16.40.09</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>79</ID>
+    <ErrorText>1</ErrorText>
+    <FileError>PermohonanPinjamanKreditMultigunaNew.aspx</FileError>
+    <FromUser>108ADMIN1</FromUser>
+    <TglError>2026-08-05 16.44.20</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>80</ID>
+    <ErrorText>'ddlkodeasuransi' has a SelectedValue which is invalid because it does not exist in the list of items.
+Parameter name: value</ErrorText>
+    <FileError>PermohonanPinjamanKreditVerifikasiAM.aspx</FileError>
+    <FromUser>AREAJABAR</FromUser>
+    <TglError>2026-08-05 16.44.52</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>81</ID>
+    <ErrorText>'ddlkodeasuransi' has a SelectedValue which is invalid because it does not exist in the list of items.
+Parameter name: value</ErrorText>
+    <FileError>PermohonanPinjamanKreditVerifikasiAM.aspx</FileError>
+    <FromUser>AREAJABAR</FromUser>
+    <TglError>2026-08-05 16.45.00</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>82</ID>
+    <ErrorText>Thread was being aborted.</ErrorText>
+    <FileError>ReportPencairanPerjanjianKredit.aspx</FileError>
+    <FromUser>GL001</FromUser>
+    <TglError>2026-08-06 09.12.32</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>83</ID>
+    <ErrorText>'ddlkodeasuransi' has a SelectedValue which is invalid because it does not exist in the list of items.
+Parameter name: value</ErrorText>
+    <FileError>ApprovePencairanNasabah.aspx</FileError>
+    <FromUser>DEV001</FromUser>
+    <TglError>2026-08-06 09.15.02</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>84</ID>
+    <ErrorText>'ddlkodeasuransi' has a SelectedValue which is invalid because it does not exist in the list of items.
+Parameter name: value</ErrorText>
+    <FileError>ApprovePencairanNasabah.aspx</FileError>
+    <FromUser>DEV001</FromUser>
+    <TglError>2026-08-06 09.15.16</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>85</ID>
+    <ErrorText>'ddlkodeasuransi' has a SelectedValue which is invalid because it does not exist in the list of items.
+Parameter name: value</ErrorText>
+    <FileError>ApprovePencairanNasabah.aspx</FileError>
+    <FromUser>DEV001</FromUser>
+    <TglError>2026-08-06 09.15.25</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>86</ID>
+    <ErrorText>'ddlkodeasuransi' has a SelectedValue which is invalid because it does not exist in the list of items.
+Parameter name: value</ErrorText>
+    <FileError>ApprovePencairanNasabah.aspx</FileError>
+    <FromUser>DEV001</FromUser>
+    <TglError>2026-08-06 09.15.39</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>87</ID>
+    <ErrorText>'ddlkodeasuransi' has a SelectedValue which is invalid because it does not exist in the list of items.
+Parameter name: value</ErrorText>
+    <FileError>ApprovePencairanNasabah2.aspx</FileError>
+    <FromUser>BISNIS01</FromUser>
+    <TglError>2026-08-06 09.16.09</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>88</ID>
+    <ErrorText>'ddlkodeasuransi' has a SelectedValue which is invalid because it does not exist in the list of items.
+Parameter name: value</ErrorText>
+    <FileError>ApprovePencairanNasabah2.aspx</FileError>
+    <FromUser>BISNIS01</FromUser>
+    <TglError>2026-08-06 09.16.36</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>89</ID>
+    <ErrorText>'ddlkodeasuransi' has a SelectedValue which is invalid because it does not exist in the list of items.
+Parameter name: value</ErrorText>
+    <FileError>ApprovePencairanNasabah3.aspx</FileError>
+    <FromUser>DIREKSI01</FromUser>
+    <TglError>2026-08-06 09.17.08</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>90</ID>
+    <ErrorText>'ddlkodeasuransi' has a SelectedValue which is invalid because it does not exist in the list of items.
+Parameter name: value</ErrorText>
+    <FileError>ApprovePencairanNasabah3.aspx</FileError>
+    <FromUser>DIREKSI01</FromUser>
+    <TglError>2026-08-06 09.18.45</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>91</ID>
+    <ErrorText>Thread was being aborted.</ErrorText>
+    <FileError>ReportAutoDebet.aspx</FileError>
+    <FromUser>GL001</FromUser>
+    <TglError>2026-08-06 09.26.24</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>92</ID>
+    <ErrorText>Object reference not set to an instance of an object.</ErrorText>
+    <FileError>PermohonanPinjamanKreditMultigunaNew.aspx</FileError>
+    <FromUser>119ADMIN1</FromUser>
+    <TglError>2026-08-06 10.18.52</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>93</ID>
+    <ErrorText>'ddlkodeasuransi' has a SelectedValue which is invalid because it does not exist in the list of items.
+Parameter name: value</ErrorText>
+    <FileError>PermohonanPinjamanKreditVerifikasiAM.aspx</FileError>
     <FromUser>SUPERADMIN</FromUser>
-    <TglError>2026-08-26 14.57.43</TglError>
+    <TglError>2026-08-06 10.22.10</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>94</ID>
+    <ErrorText>'ddlkodeasuransi' has a SelectedValue which is invalid because it does not exist in the list of items.
+Parameter name: value</ErrorText>
+    <FileError>PermohonanPinjamanKreditVerifikasiAM.aspx</FileError>
+    <FromUser>SUPERADMIN</FromUser>
+    <TglError>2026-08-06 10.22.15</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>95</ID>
+    <ErrorText>Invalid object name 'ArMasterKredit'.
+Transaction count after EXECUTE indicates a mismatching number of BEGIN and COMMIT statements. Previous count = 0, current count = 1.</ErrorText>
+    <FileError>Closingcabang.aspx</FileError>
+    <FromUser>GL001</FromUser>
+    <TglError>2026-08-06 10.26.18</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>96</ID>
+    <ErrorText>Invalid object name 'ArMasterKredit'.
+Transaction count after EXECUTE indicates a mismatching number of BEGIN and COMMIT statements. Previous count = 0, current count = 1.</ErrorText>
+    <FileError>Closingcabang.aspx</FileError>
+    <FromUser>GL001</FromUser>
+    <TglError>2026-08-06 10.31.23</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>97</ID>
+    <ErrorText>Invalid object name 'ArMasterKredit'.
+Transaction count after EXECUTE indicates a mismatching number of BEGIN and COMMIT statements. Previous count = 0, current count = 1.</ErrorText>
+    <FileError>Closingcabang.aspx</FileError>
+    <FromUser>GL001</FromUser>
+    <TglError>2026-08-06 10.41.27</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>98</ID>
+    <ErrorText>Divide by zero error encountered.</ErrorText>
+    <FileError>PermohonanPinjamanKreditApprovalSena1.aspx</FileError>
+    <FromUser>SUPERADMIN</FromUser>
+    <TglError>2026-08-06 10.48.26</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>99</ID>
+    <ErrorText>'ddlkodeasuransi' has a SelectedValue which is invalid because it does not exist in the list of items.
+Parameter name: value</ErrorText>
+    <FileError>ApprovePencairanNasabah.aspx</FileError>
+    <FromUser>SUPERADMIN</FromUser>
+    <TglError>2026-08-06 11.06.15</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>100</ID>
+    <ErrorText>'ddlkodeasuransi' has a SelectedValue which is invalid because it does not exist in the list of items.
+Parameter name: value</ErrorText>
+    <FileError>ApprovePencairanNasabah.aspx</FileError>
+    <FromUser>SUPERADMIN</FromUser>
+    <TglError>2026-08-06 11.06.26</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>101</ID>
+    <ErrorText>'ddlkodeasuransi' has a SelectedValue which is invalid because it does not exist in the list of items.
+Parameter name: value</ErrorText>
+    <FileError>ApprovePencairanNasabah.aspx</FileError>
+    <FromUser>SUPERADMIN</FromUser>
+    <TglError>2026-08-06 11.07.41</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>102</ID>
+    <ErrorText>'ddlkodeasuransi' has a SelectedValue which is invalid because it does not exist in the list of items.
+Parameter name: value</ErrorText>
+    <FileError>ApprovePencairanNasabah.aspx</FileError>
+    <FromUser>SUPERADMIN</FromUser>
+    <TglError>2026-08-06 11.07.50</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>103</ID>
+    <ErrorText>'ddlkodeasuransi' has a SelectedValue which is invalid because it does not exist in the list of items.
+Parameter name: value</ErrorText>
+    <FileError>PermohonanPinjamanKreditVerifikasiAM.aspx</FileError>
+    <FromUser>AREAJABAR</FromUser>
+    <TglError>2026-08-06 11.17.20</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>104</ID>
+    <ErrorText>'ddlkodeasuransi' has a SelectedValue which is invalid because it does not exist in the list of items.
+Parameter name: value</ErrorText>
+    <FileError>PermohonanPinjamanKreditVerifikasiAM.aspx</FileError>
+    <FromUser>AREAJABAR</FromUser>
+    <TglError>2026-08-06 11.17.27</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>105</ID>
+    <ErrorText>'ddlkodeasuransi' has a SelectedValue which is invalid because it does not exist in the list of items.
+Parameter name: value</ErrorText>
+    <FileError>PermohonanPinjamanKreditVerifikasiAM.aspx</FileError>
+    <FromUser>AREAJABAR</FromUser>
+    <TglError>2026-08-06 11.17.38</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>106</ID>
+    <ErrorText>'ddlkodeasuransi' has a SelectedValue which is invalid because it does not exist in the list of items.
+Parameter name: value</ErrorText>
+    <FileError>PermohonanPinjamanKreditVerifikasiAM.aspx</FileError>
+    <FromUser>AREAJABAR</FromUser>
+    <TglError>2026-08-06 11.17.48</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>107</ID>
+    <ErrorText>'ddlkodeasuransi' has a SelectedValue which is invalid because it does not exist in the list of items.
+Parameter name: value</ErrorText>
+    <FileError>PermohonanPinjamanKreditVerifikasiAM.aspx</FileError>
+    <FromUser>AREAJABAR</FromUser>
+    <TglError>2026-08-06 11.17.53</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>108</ID>
+    <ErrorText>'ddlkodeasuransi' has a SelectedValue which is invalid because it does not exist in the list of items.
+Parameter name: value</ErrorText>
+    <FileError>PermohonanPinjamanKreditVerifikasiAM.aspx</FileError>
+    <FromUser>AREAJABAR</FromUser>
+    <TglError>2026-08-06 11.18.01</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>109</ID>
+    <ErrorText>'ddlkodeasuransi' has a SelectedValue which is invalid because it does not exist in the list of items.
+Parameter name: value</ErrorText>
+    <FileError>ApprovePencairanNasabah.aspx</FileError>
+    <FromUser>SUPERADMIN</FromUser>
+    <TglError>2026-08-06 11.23.48</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>110</ID>
+    <ErrorText>'ddlkodeasuransi' has a SelectedValue which is invalid because it does not exist in the list of items.
+Parameter name: value</ErrorText>
+    <FileError>ApprovePencairanNasabah.aspx</FileError>
+    <FromUser>SUPERADMIN</FromUser>
+    <TglError>2026-08-06 11.23.52</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>111</ID>
+    <ErrorText>'ddlkodeasuransi' has a SelectedValue which is invalid because it does not exist in the list of items.
+Parameter name: value</ErrorText>
+    <FileError>ApprovePencairanNasabah.aspx</FileError>
+    <FromUser>SUPERADMIN</FromUser>
+    <TglError>2026-08-06 11.28.00</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>112</ID>
+    <ErrorText>'ddlkodeasuransi' has a SelectedValue which is invalid because it does not exist in the list of items.
+Parameter name: value</ErrorText>
+    <FileError>ApprovePencairanNasabah.aspx</FileError>
+    <FromUser>SUPERADMIN</FromUser>
+    <TglError>2026-08-06 11.28.09</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>113</ID>
+    <ErrorText>'ddlkodeasuransi' has a SelectedValue which is invalid because it does not exist in the list of items.
+Parameter name: value</ErrorText>
+    <FileError>PermohonanPinjamanKreditVerifikasiAM.aspx</FileError>
+    <FromUser>AREAJABAR</FromUser>
+    <TglError>2026-08-06 13.22.31</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>114</ID>
+    <ErrorText>'ddlkodeasuransi' has a SelectedValue which is invalid because it does not exist in the list of items.
+Parameter name: value</ErrorText>
+    <FileError>PermohonanPinjamanKreditVerifikasiAM.aspx</FileError>
+    <FromUser>AREAJABAR</FromUser>
+    <TglError>2026-08-06 13.22.38</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>115</ID>
+    <ErrorText>'ddlkodeasuransi' has a SelectedValue which is invalid because it does not exist in the list of items.
+Parameter name: value</ErrorText>
+    <FileError>ApprovePencairanNasabah.aspx</FileError>
+    <FromUser>SUPERADMIN</FromUser>
+    <TglError>2026-08-06 13.23.01</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>116</ID>
+    <ErrorText>'ddlkodeasuransi' has a SelectedValue which is invalid because it does not exist in the list of items.
+Parameter name: value</ErrorText>
+    <FileError>ApprovePencairanNasabah.aspx</FileError>
+    <FromUser>SUPERADMIN</FromUser>
+    <TglError>2026-08-06 13.23.14</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>117</ID>
+    <ErrorText>'ddlkodeasuransi' has a SelectedValue which is invalid because it does not exist in the list of items.
+Parameter name: value</ErrorText>
+    <FileError>ApprovePencairanNasabah.aspx</FileError>
+    <FromUser>SUPERADMIN</FromUser>
+    <TglError>2026-08-06 13.27.11</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>118</ID>
+    <ErrorText>'ddlprovisi' has a SelectedValue which is invalid because it does not exist in the list of items.
+Parameter name: value</ErrorText>
+    <FileError>PermohonanPinjamanKreditMultigunaNew.aspx</FileError>
+    <FromUser>119ADMIN1</FromUser>
+    <TglError>2026-08-06 13.28.36</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>119</ID>
+    <ErrorText>'ddlkodeasuransi' has a SelectedValue which is invalid because it does not exist in the list of items.
+Parameter name: value</ErrorText>
+    <FileError>ApprovePencairanNasabah.aspx</FileError>
+    <FromUser>119ADMIN1</FromUser>
+    <TglError>2026-08-06 13.30.53</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>120</ID>
+    <ErrorText>'ddlkodeasuransi' has a SelectedValue which is invalid because it does not exist in the list of items.
+Parameter name: value</ErrorText>
+    <FileError>ApprovePencairanNasabah.aspx</FileError>
+    <FromUser>119ADMIN1</FromUser>
+    <TglError>2026-08-06 13.31.04</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>121</ID>
+    <ErrorText>'ddlkodeasuransi' has a SelectedValue which is invalid because it does not exist in the list of items.
+Parameter name: value</ErrorText>
+    <FileError>PermohonanPinjamanKreditVerifikasiAM.aspx</FileError>
+    <FromUser>AREAJABAR</FromUser>
+    <TglError>2026-08-06 13.32.05</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>122</ID>
+    <ErrorText>'ddlkodeasuransi' has a SelectedValue which is invalid because it does not exist in the list of items.
+Parameter name: value</ErrorText>
+    <FileError>PermohonanPinjamanKreditVerifikasiAM.aspx</FileError>
+    <FromUser>AREAJABAR</FromUser>
+    <TglError>2026-08-06 13.32.09</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>123</ID>
+    <ErrorText>'ddlkodeasuransi' has a SelectedValue which is invalid because it does not exist in the list of items.
+Parameter name: value</ErrorText>
+    <FileError>PermohonanPinjamanKreditVerifikasiAM.aspx</FileError>
+    <FromUser>AREAJABAR</FromUser>
+    <TglError>2026-08-06 13.32.13</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>124</ID>
+    <ErrorText>'ddlkodeasuransi' has a SelectedValue which is invalid because it does not exist in the list of items.
+Parameter name: value</ErrorText>
+    <FileError>PermohonanPinjamanKreditVerifikasiAM.aspx</FileError>
+    <FromUser>AREAJABAR</FromUser>
+    <TglError>2026-08-06 13.32.16</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>125</ID>
+    <ErrorText>'ddlkodeasuransi' has a SelectedValue which is invalid because it does not exist in the list of items.
+Parameter name: value</ErrorText>
+    <FileError>ApprovePencairanNasabah.aspx</FileError>
+    <FromUser>119ADMIN1</FromUser>
+    <TglError>2026-08-06 13.35.37</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>126</ID>
+    <ErrorText>'ddlkodeasuransi' has a SelectedValue which is invalid because it does not exist in the list of items.
+Parameter name: value</ErrorText>
+    <FileError>ApprovePencairanNasabah.aspx</FileError>
+    <FromUser>119ADMIN1</FromUser>
+    <TglError>2026-08-06 13.35.42</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>127</ID>
+    <ErrorText>'ddlkodeasuransi' has a SelectedValue which is invalid because it does not exist in the list of items.
+Parameter name: value</ErrorText>
+    <FileError>ApprovePencairanNasabah2.aspx</FileError>
+    <FromUser>BISNIS01</FromUser>
+    <TglError>2026-08-06 13.38.28</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>128</ID>
+    <ErrorText>'ddlkodeasuransi' has a SelectedValue which is invalid because it does not exist in the list of items.
+Parameter name: value</ErrorText>
+    <FileError>ApprovePencairanNasabah2.aspx</FileError>
+    <FromUser>BISNIS01</FromUser>
+    <TglError>2026-08-06 13.38.33</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>129</ID>
+    <ErrorText>'ddlkodeasuransi' has a SelectedValue which is invalid because it does not exist in the list of items.
+Parameter name: value</ErrorText>
+    <FileError>ApprovePencairanNasabah3.aspx</FileError>
+    <FromUser>DIREKSI01</FromUser>
+    <TglError>2026-08-06 13.39.10</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>130</ID>
+    <ErrorText>'ddlkodeasuransi' has a SelectedValue which is invalid because it does not exist in the list of items.
+Parameter name: value</ErrorText>
+    <FileError>ApprovePencairanNasabah3.aspx</FileError>
+    <FromUser>DIREKSI01</FromUser>
+    <TglError>2026-08-06 13.39.17</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>131</ID>
+    <ErrorText>'ddlprovisi' has a SelectedValue which is invalid because it does not exist in the list of items.
+Parameter name: value</ErrorText>
+    <FileError>PermohonanPinjamanKreditMultigunaNew.aspx</FileError>
+    <FromUser>119ADMIN1</FromUser>
+    <TglError>2026-08-06 13.43.04</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>132</ID>
+    <ErrorText>'ddlkodeasuransi' has a SelectedValue which is invalid because it does not exist in the list of items.
+Parameter name: value</ErrorText>
+    <FileError>PermohonanPinjamanKreditVerifikasiAM.aspx</FileError>
+    <FromUser>AREAJABAR</FromUser>
+    <TglError>2026-08-06 13.44.32</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>133</ID>
+    <ErrorText>'ddlkodeasuransi' has a SelectedValue which is invalid because it does not exist in the list of items.
+Parameter name: value</ErrorText>
+    <FileError>PermohonanPinjamanKreditVerifikasiAM.aspx</FileError>
+    <FromUser>AREAJABAR</FromUser>
+    <TglError>2026-08-06 13.44.38</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>134</ID>
+    <ErrorText>'ddlkodeasuransi' has a SelectedValue which is invalid because it does not exist in the list of items.
+Parameter name: value</ErrorText>
+    <FileError>ApprovePencairanNasabah.aspx</FileError>
+    <FromUser>DEV001</FromUser>
+    <TglError>2026-08-06 13.46.42</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>135</ID>
+    <ErrorText>'ddlkodeasuransi' has a SelectedValue which is invalid because it does not exist in the list of items.
+Parameter name: value</ErrorText>
+    <FileError>ApprovePencairanNasabah.aspx</FileError>
+    <FromUser>DEV001</FromUser>
+    <TglError>2026-08-06 13.46.50</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>136</ID>
+    <ErrorText>'ddlkodeasuransi' has a SelectedValue which is invalid because it does not exist in the list of items.
+Parameter name: value</ErrorText>
+    <FileError>ApprovePencairanNasabah2.aspx</FileError>
+    <FromUser>BISNIS01</FromUser>
+    <TglError>2026-08-06 13.48.30</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>137</ID>
+    <ErrorText>'ddlkodeasuransi' has a SelectedValue which is invalid because it does not exist in the list of items.
+Parameter name: value</ErrorText>
+    <FileError>ApprovePencairanNasabah2.aspx</FileError>
+    <FromUser>BISNIS01</FromUser>
+    <TglError>2026-08-06 13.48.41</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>138</ID>
+    <ErrorText>'ddlprovisi' has a SelectedValue which is invalid because it does not exist in the list of items.
+Parameter name: value</ErrorText>
+    <FileError>PermohonanPinjamanKreditMultigunaNew.aspx</FileError>
+    <FromUser>119ADMIN1</FromUser>
+    <TglError>2026-08-06 13.49.44</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>139</ID>
+    <ErrorText>'ddlkodeasuransi' has a SelectedValue which is invalid because it does not exist in the list of items.
+Parameter name: value</ErrorText>
+    <FileError>PermohonanPinjamanKreditVerifikasiAM.aspx</FileError>
+    <FromUser>AREAJABAR</FromUser>
+    <TglError>2026-08-06 13.50.51</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>140</ID>
+    <ErrorText>'ddlkodeasuransi' has a SelectedValue which is invalid because it does not exist in the list of items.
+Parameter name: value</ErrorText>
+    <FileError>PermohonanPinjamanKreditVerifikasiAM.aspx</FileError>
+    <FromUser>AREAJABAR</FromUser>
+    <TglError>2026-08-06 13.50.57</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>141</ID>
+    <ErrorText>'ddlkodeasuransi' has a SelectedValue which is invalid because it does not exist in the list of items.
+Parameter name: value</ErrorText>
+    <FileError>ApprovePencairanNasabah.aspx</FileError>
+    <FromUser>DEV001</FromUser>
+    <TglError>2026-08-06 13.51.35</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>142</ID>
+    <ErrorText>'ddlkodeasuransi' has a SelectedValue which is invalid because it does not exist in the list of items.
+Parameter name: value</ErrorText>
+    <FileError>ApprovePencairanNasabah.aspx</FileError>
+    <FromUser>DEV001</FromUser>
+    <TglError>2026-08-06 13.51.40</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>143</ID>
+    <ErrorText>'ddlkodeasuransi' has a SelectedValue which is invalid because it does not exist in the list of items.
+Parameter name: value</ErrorText>
+    <FileError>ApprovePencairanNasabah2.aspx</FileError>
+    <FromUser>BISNIS01</FromUser>
+    <TglError>2026-08-06 13.51.54</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>144</ID>
+    <ErrorText>'ddlkodeasuransi' has a SelectedValue which is invalid because it does not exist in the list of items.
+Parameter name: value</ErrorText>
+    <FileError>ApprovePencairanNasabah2.aspx</FileError>
+    <FromUser>BISNIS01</FromUser>
+    <TglError>2026-08-06 13.51.59</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>145</ID>
+    <ErrorText>'ddlkodeasuransi' has a SelectedValue which is invalid because it does not exist in the list of items.
+Parameter name: value</ErrorText>
+    <FileError>ApprovePencairanNasabah3.aspx</FileError>
+    <FromUser>DIREKSI01</FromUser>
+    <TglError>2026-08-06 13.52.27</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>146</ID>
+    <ErrorText>'ddlkodeasuransi' has a SelectedValue which is invalid because it does not exist in the list of items.
+Parameter name: value</ErrorText>
+    <FileError>ApprovePencairanNasabah3.aspx</FileError>
+    <FromUser>DIREKSI01</FromUser>
+    <TglError>2026-08-06 13.52.36</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>147</ID>
+    <ErrorText>Thread was being aborted.</ErrorText>
+    <FileError>ReportAutoDebet.aspx</FileError>
+    <FromUser>GL001</FromUser>
+    <TglError>2026-08-06 14.10.23</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>148</ID>
+    <ErrorText>'ddlkodeasuransi' has a SelectedValue which is invalid because it does not exist in the list of items.
+Parameter name: value</ErrorText>
+    <FileError>ApprovePencairanNasabah.aspx</FileError>
+    <FromUser>DEV001</FromUser>
+    <TglError>2026-08-06 14.43.32</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>149</ID>
+    <ErrorText>'ddlkodeasuransi' has a SelectedValue which is invalid because it does not exist in the list of items.
+Parameter name: value</ErrorText>
+    <FileError>ApprovePencairanNasabah.aspx</FileError>
+    <FromUser>DEV001</FromUser>
+    <TglError>2026-08-06 14.43.39</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>150</ID>
+    <ErrorText>'ddlkodeasuransi' has a SelectedValue which is invalid because it does not exist in the list of items.
+Parameter name: value</ErrorText>
+    <FileError>ApprovePencairanNasabah2.aspx</FileError>
+    <FromUser>BISNIS01</FromUser>
+    <TglError>2026-08-06 14.44.03</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>151</ID>
+    <ErrorText>'ddlkodeasuransi' has a SelectedValue which is invalid because it does not exist in the list of items.
+Parameter name: value</ErrorText>
+    <FileError>ApprovePencairanNasabah2.aspx</FileError>
+    <FromUser>BISNIS01</FromUser>
+    <TglError>2026-08-06 14.44.11</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>152</ID>
+    <ErrorText>'ddlkodeasuransi' has a SelectedValue which is invalid because it does not exist in the list of items.
+Parameter name: value</ErrorText>
+    <FileError>ApprovePencairanNasabah3.aspx</FileError>
+    <FromUser>DIREKSI01</FromUser>
+    <TglError>2026-08-06 14.45.22</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>153</ID>
+    <ErrorText>'ddlkodeasuransi' has a SelectedValue which is invalid because it does not exist in the list of items.
+Parameter name: value</ErrorText>
+    <FileError>ApprovePencairanNasabah3.aspx</FileError>
+    <FromUser>DIREKSI01</FromUser>
+    <TglError>2026-08-06 14.45.32</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>154</ID>
+    <ErrorText>'ddlkodeasuransi' has a SelectedValue which is invalid because it does not exist in the list of items.
+Parameter name: value</ErrorText>
+    <FileError>ApprovePencairanNasabah2.aspx</FileError>
+    <FromUser>BISNIS01</FromUser>
+    <TglError>2026-08-06 14.47.06</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>155</ID>
+    <ErrorText>'ddlkodeasuransi' has a SelectedValue which is invalid because it does not exist in the list of items.
+Parameter name: value</ErrorText>
+    <FileError>ApprovePencairanNasabah2.aspx</FileError>
+    <FromUser>BISNIS01</FromUser>
+    <TglError>2026-08-06 14.47.25</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>156</ID>
+    <ErrorText>'ddlkodeasuransi' has a SelectedValue which is invalid because it does not exist in the list of items.
+Parameter name: value</ErrorText>
+    <FileError>ApprovePencairanNasabah3.aspx</FileError>
+    <FromUser>DIREKSI01</FromUser>
+    <TglError>2026-08-06 14.48.13</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>157</ID>
+    <ErrorText>'ddlkodeasuransi' has a SelectedValue which is invalid because it does not exist in the list of items.
+Parameter name: value</ErrorText>
+    <FileError>ApprovePencairanNasabah3.aspx</FileError>
+    <FromUser>DIREKSI01</FromUser>
+    <TglError>2026-08-06 14.48.22</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>158</ID>
+    <ErrorText>'ddlprovisi' has a SelectedValue which is invalid because it does not exist in the list of items.
+Parameter name: value</ErrorText>
+    <FileError>PermohonanPinjamanKreditMultigunaNew.aspx</FileError>
+    <FromUser>108ADMIN1</FromUser>
+    <TglError>2026-08-06 15.10.51</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>159</ID>
+    <ErrorText>'ddlkodeasuransi' has a SelectedValue which is invalid because it does not exist in the list of items.
+Parameter name: value</ErrorText>
+    <FileError>PermohonanPinjamanKreditVerifikasiAM.aspx</FileError>
+    <FromUser>AREAJABAR</FromUser>
+    <TglError>2026-08-06 15.12.35</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>160</ID>
+    <ErrorText>'ddlkodeasuransi' has a SelectedValue which is invalid because it does not exist in the list of items.
+Parameter name: value</ErrorText>
+    <FileError>PermohonanPinjamanKreditVerifikasiAM.aspx</FileError>
+    <FromUser>AREAJABAR</FromUser>
+    <TglError>2026-08-06 15.12.41</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>161</ID>
+    <ErrorText>'ddlkodeasuransi' has a SelectedValue which is invalid because it does not exist in the list of items.
+Parameter name: value</ErrorText>
+    <FileError>ApprovePencairanNasabah.aspx</FileError>
+    <FromUser>DEV001</FromUser>
+    <TglError>2026-08-06 15.13.21</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>162</ID>
+    <ErrorText>'ddlkodeasuransi' has a SelectedValue which is invalid because it does not exist in the list of items.
+Parameter name: value</ErrorText>
+    <FileError>ApprovePencairanNasabah.aspx</FileError>
+    <FromUser>DEV001</FromUser>
+    <TglError>2026-08-06 15.13.36</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>163</ID>
+    <ErrorText>'ddlkodeasuransi' has a SelectedValue which is invalid because it does not exist in the list of items.
+Parameter name: value</ErrorText>
+    <FileError>ApprovePencairanNasabah2.aspx</FileError>
+    <FromUser>BISNIS01</FromUser>
+    <TglError>2026-08-06 15.15.49</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>164</ID>
+    <ErrorText>'ddlkodeasuransi' has a SelectedValue which is invalid because it does not exist in the list of items.
+Parameter name: value</ErrorText>
+    <FileError>ApprovePencairanNasabah2.aspx</FileError>
+    <FromUser>BISNIS01</FromUser>
+    <TglError>2026-08-06 15.16.02</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>165</ID>
+    <ErrorText>'ddlkodeasuransi' has a SelectedValue which is invalid because it does not exist in the list of items.
+Parameter name: value</ErrorText>
+    <FileError>ApprovePencairanNasabah3.aspx</FileError>
+    <FromUser>DIREKSI01</FromUser>
+    <TglError>2026-08-06 15.16.17</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>166</ID>
+    <ErrorText>'ddlkodeasuransi' has a SelectedValue which is invalid because it does not exist in the list of items.
+Parameter name: value</ErrorText>
+    <FileError>ApprovePencairanNasabah3.aspx</FileError>
+    <FromUser>DIREKSI01</FromUser>
+    <TglError>2026-08-06 15.16.32</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>167</ID>
+    <ErrorText>'ddlprovisi' has a SelectedValue which is invalid because it does not exist in the list of items.
+Parameter name: value</ErrorText>
+    <FileError>PermohonanPinjamanKreditMultigunaNew.aspx</FileError>
+    <FromUser>108ADMIN1</FromUser>
+    <TglError>2026-08-06 15.18.41</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>168</ID>
+    <ErrorText>'ddlkodeasuransi' has a SelectedValue which is invalid because it does not exist in the list of items.
+Parameter name: value</ErrorText>
+    <FileError>PermohonanPinjamanKreditVerifikasiAM.aspx</FileError>
+    <FromUser>AREAJABAR</FromUser>
+    <TglError>2026-08-06 15.19.35</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>169</ID>
+    <ErrorText>'ddlkodeasuransi' has a SelectedValue which is invalid because it does not exist in the list of items.
+Parameter name: value</ErrorText>
+    <FileError>PermohonanPinjamanKreditVerifikasiAM.aspx</FileError>
+    <FromUser>AREAJABAR</FromUser>
+    <TglError>2026-08-06 15.19.45</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>170</ID>
+    <ErrorText>'ddlkodeasuransi' has a SelectedValue which is invalid because it does not exist in the list of items.
+Parameter name: value</ErrorText>
+    <FileError>ApprovePencairanNasabah.aspx</FileError>
+    <FromUser>DEV001</FromUser>
+    <TglError>2026-08-06 15.20.24</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>171</ID>
+    <ErrorText>'ddlkodeasuransi' has a SelectedValue which is invalid because it does not exist in the list of items.
+Parameter name: value</ErrorText>
+    <FileError>ApprovePencairanNasabah.aspx</FileError>
+    <FromUser>DEV001</FromUser>
+    <TglError>2026-08-06 15.21.16</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>172</ID>
+    <ErrorText>'ddlkodeasuransi' has a SelectedValue which is invalid because it does not exist in the list of items.
+Parameter name: value</ErrorText>
+    <FileError>ApprovePencairanNasabah.aspx</FileError>
+    <FromUser>DEV001</FromUser>
+    <TglError>2026-08-06 15.21.27</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>173</ID>
+    <ErrorText>'ddlkodeasuransi' has a SelectedValue which is invalid because it does not exist in the list of items.
+Parameter name: value</ErrorText>
+    <FileError>ApprovePencairanNasabah2.aspx</FileError>
+    <FromUser>BISNIS01</FromUser>
+    <TglError>2026-08-06 15.21.42</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>174</ID>
+    <ErrorText>'ddlkodeasuransi' has a SelectedValue which is invalid because it does not exist in the list of items.
+Parameter name: value</ErrorText>
+    <FileError>ApprovePencairanNasabah2.aspx</FileError>
+    <FromUser>BISNIS01</FromUser>
+    <TglError>2026-08-06 15.21.57</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>175</ID>
+    <ErrorText>'ddlkodeasuransi' has a SelectedValue which is invalid because it does not exist in the list of items.
+Parameter name: value</ErrorText>
+    <FileError>ApprovePencairanNasabah3.aspx</FileError>
+    <FromUser>DIREKSI01</FromUser>
+    <TglError>2026-08-06 15.22.17</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>176</ID>
+    <ErrorText>'ddlkodeasuransi' has a SelectedValue which is invalid because it does not exist in the list of items.
+Parameter name: value</ErrorText>
+    <FileError>ApprovePencairanNasabah3.aspx</FileError>
+    <FromUser>DIREKSI01</FromUser>
+    <TglError>2026-08-06 15.22.31</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>177</ID>
+    <ErrorText>'ddlprovisi' has a SelectedValue which is invalid because it does not exist in the list of items.
+Parameter name: value</ErrorText>
+    <FileError>PermohonanPinjamanKreditApprovalBank.aspx</FileError>
+    <FromUser>SUPERADMIN</FromUser>
+    <TglError>2026-08-07 08.57.06</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>178</ID>
+    <ErrorText>'ddlprovisi' has a SelectedValue which is invalid because it does not exist in the list of items.
+Parameter name: value</ErrorText>
+    <FileError>PermohonanPinjamanKreditApprovalBank.aspx</FileError>
+    <FromUser>SUPERADMIN</FromUser>
+    <TglError>2026-08-07 08.57.40</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>179</ID>
+    <ErrorText>'ddlkodeasuransi' has a SelectedValue which is invalid because it does not exist in the list of items.
+Parameter name: value</ErrorText>
+    <FileError>PermohonanPinjamanKreditVerifikasiAM.aspx</FileError>
+    <FromUser>AREAJATIM</FromUser>
+    <TglError>2026-08-07 09.01.40</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>180</ID>
+    <ErrorText>'ddlkodeasuransi' has a SelectedValue which is invalid because it does not exist in the list of items.
+Parameter name: value</ErrorText>
+    <FileError>PermohonanPinjamanKreditVerifikasiAM.aspx</FileError>
+    <FromUser>AREAJATIM</FromUser>
+    <TglError>2026-08-07 09.01.48</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>181</ID>
+    <ErrorText>'ddlkodeasuransi' has a SelectedValue which is invalid because it does not exist in the list of items.
+Parameter name: value</ErrorText>
+    <FileError>PermohonanPinjamanKreditVerifikasiAM.aspx</FileError>
+    <FromUser>AREAJATIM</FromUser>
+    <TglError>2026-08-07 09.01.54</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>182</ID>
+    <ErrorText>'ddlkodeasuransi' has a SelectedValue which is invalid because it does not exist in the list of items.
+Parameter name: value</ErrorText>
+    <FileError>PermohonanPinjamanKreditVerifikasiAM.aspx</FileError>
+    <FromUser>AREAJATIM</FromUser>
+    <TglError>2026-08-07 09.02.00</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>183</ID>
+    <ErrorText>'ddlkodeasuransi' has a SelectedValue which is invalid because it does not exist in the list of items.
+Parameter name: value</ErrorText>
+    <FileError>ApprovePencairanNasabah.aspx</FileError>
+    <FromUser>DEV001</FromUser>
+    <TglError>2026-08-07 09.05.54</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>184</ID>
+    <ErrorText>'ddlkodeasuransi' has a SelectedValue which is invalid because it does not exist in the list of items.
+Parameter name: value</ErrorText>
+    <FileError>ApprovePencairanNasabah.aspx</FileError>
+    <FromUser>DEV001</FromUser>
+    <TglError>2026-08-07 09.17.12</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>185</ID>
+    <ErrorText>'ddlkodeasuransi' has a SelectedValue which is invalid because it does not exist in the list of items.
+Parameter name: value</ErrorText>
+    <FileError>ApprovePencairanNasabah.aspx</FileError>
+    <FromUser>DEV001</FromUser>
+    <TglError>2026-08-07 09.17.17</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>186</ID>
+    <ErrorText>'ddlkodeasuransi' has a SelectedValue which is invalid because it does not exist in the list of items.
+Parameter name: value</ErrorText>
+    <FileError>ApprovePencairanNasabah2.aspx</FileError>
+    <FromUser>BISNIS01</FromUser>
+    <TglError>2026-08-07 09.17.47</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>187</ID>
+    <ErrorText>'ddlkodeasuransi' has a SelectedValue which is invalid because it does not exist in the list of items.
+Parameter name: value</ErrorText>
+    <FileError>ApprovePencairanNasabah2.aspx</FileError>
+    <FromUser>BISNIS01</FromUser>
+    <TglError>2026-08-07 09.17.54</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>188</ID>
+    <ErrorText>'ddlkodeasuransi' has a SelectedValue which is invalid because it does not exist in the list of items.
+Parameter name: value</ErrorText>
+    <FileError>ApprovePencairanNasabah3.aspx</FileError>
+    <FromUser>DIREKSI01</FromUser>
+    <TglError>2026-08-07 09.18.24</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>189</ID>
+    <ErrorText>'ddlkodeasuransi' has a SelectedValue which is invalid because it does not exist in the list of items.
+Parameter name: value</ErrorText>
+    <FileError>ApprovePencairanNasabah3.aspx</FileError>
+    <FromUser>DIREKSI01</FromUser>
+    <TglError>2026-08-07 09.18.42</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>190</ID>
+    <ErrorText>Index and length must refer to a location within the string.
+Parameter name: length</ErrorText>
+    <FileError>MasukTrnSetoranWajib.aspx</FileError>
+    <FromUser>GL001</FromUser>
+    <TglError>2026-08-07 09.25.38</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>191</ID>
+    <ErrorText>Thread was being aborted.</ErrorText>
+    <FileError>NominatifBank.aspx</FileError>
+    <FromUser>GL001</FromUser>
+    <TglError>2026-08-07 09.59.33</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>192</ID>
+    <ErrorText>Thread was being aborted.</ErrorText>
+    <FileError>NominatifBank.aspx</FileError>
+    <FromUser>GL001</FromUser>
+    <TglError>2026-08-07 10.00.04</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>193</ID>
+    <ErrorText>Thread was being aborted.</ErrorText>
+    <FileError>NominatifBank.aspx</FileError>
+    <FromUser>GL001</FromUser>
+    <TglError>2026-08-07 10.00.25</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>194</ID>
+    <ErrorText>Thread was being aborted.</ErrorText>
+    <FileError>ReportPencairanPerjanjianKredit.aspx</FileError>
+    <FromUser>GL001</FromUser>
+    <TglError>2026-08-07 10.02.31</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>195</ID>
+    <ErrorText>Thread was being aborted.</ErrorText>
+    <FileError>NominatifBank.aspx</FileError>
+    <FromUser>GL001</FromUser>
+    <TglError>2026-08-07 14.43.58</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>196</ID>
+    <ErrorText>String or binary data would be truncated in table 'SENAKRESUN.dbo.GltrnDeleteHistory', column 'Keterangan'. Truncated value: 'Pencairan Sumber Dana Bank Capital (119010704A Nic'.</ErrorText>
+    <FileError>AnggotaPinjamanPengembalianSD.aspx</FileError>
+    <FromUser>SD001</FromUser>
+    <TglError>2026-08-07 15.08.40</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>197</ID>
+    <ErrorText>Thread was being aborted.</ErrorText>
+    <FileError>ReportPencairanPerjanjianKredit.aspx</FileError>
+    <FromUser>SUPERADMIN</FromUser>
+    <TglError>2026-08-20 09.51.43</TglError>
   </ErrorLog>
 </DocumentElement>

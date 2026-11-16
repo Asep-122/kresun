@@ -18,6 +18,8 @@ using CrystalDecisions.Shared;
 using CrystalDecisions.CrystalReports.Engine;
 using System.Activities.Statements;
 using iTextSharp.text.pdf;
+using iTextSharp.text;
+using System.Data.SqlClient;
 
 
 
@@ -149,102 +151,106 @@ public partial class KP_Process_Deviasi : System.Web.UI.Page
                     string Level = ((Label)GRData.Rows[Convert.ToInt32(e.CommandArgument)].FindControl("lblLevel")).Text;
                     //hdnnourut.Text = ((Label)GRData.Rows[Convert.ToInt32(e.CommandArgument)].FindControl("lblnobukti")).Text;
 
-                    DefaultClass.Global.SqlHelper[] Paramsc = new DefaultClass.Global.SqlHelper[6];
 
-                    Paramsc[0] = gb.CreateSPParameter("@NoBukti", ParameterDirection.Input, SqlDbType.VarChar, 50, nobukti, typeof(string));
-                    Paramsc[1] = gb.CreateSPParameter("@STATE", ParameterDirection.Input, SqlDbType.VarChar, 50, "REPORTDEVIASI", typeof(string));
-                    Paramsc[2] = gb.CreateSPParameter("@kdpersh", ParameterDirection.Input, SqlDbType.VarChar, 10, SessKdpersh, typeof(string));
-                    Paramsc[3] = gb.CreateSPParameter("@kodecabang", ParameterDirection.Input, SqlDbType.VarChar, 10, SessBranchID, typeof(string));
-                    Paramsc[4] = gb.CreateSPParameter("@Level", ParameterDirection.Input, SqlDbType.Int, 10, Convert.ToInt32(Level), typeof(int));
-                    Paramsc[5] = gb.CreateSPParameter("@ErrMsg", ParameterDirection.Output, SqlDbType.VarChar, 8000, ParameterDirection.Output, typeof(string));
+                    DefaultClass.Global.SqlHelper[] Paramsc =    new DefaultClass.Global.SqlHelper[6];
 
-                    ge.ListDataTable = gb.GetDataJustOutPut("KP_Deviasi", Paramsc, "constrmf").Tables[0];
+                    Paramsc[0] = gb.CreateSPParameter(
+                        "@NoBukti",
+                        ParameterDirection.Input,
+                        SqlDbType.VarChar, 50, nobukti, typeof(string));
+
+                    Paramsc[1] = gb.CreateSPParameter(
+                        "@STATE",
+                        ParameterDirection.Input,
+                        SqlDbType.VarChar, 50, "REPORTDEVIASI", typeof(string));
+
+                    Paramsc[2] = gb.CreateSPParameter(
+                        "@kdpersh",
+                        ParameterDirection.Input,
+                        SqlDbType.VarChar, 10, SessKdpersh, typeof(string));
+
+                    Paramsc[3] = gb.CreateSPParameter(
+                        "@kodecabang",
+                        ParameterDirection.Input,
+                        SqlDbType.VarChar, 10, SessBranchID, typeof(string));
+
+                    Paramsc[4] = gb.CreateSPParameter(
+                        "@Level",
+                        ParameterDirection.Input,
+                        SqlDbType.Int, 10, Convert.ToInt32(Level), typeof(int));
+
+                    Paramsc[5] = gb.CreateSPParameter(
+                        "@ErrMsg",
+                        ParameterDirection.Output,
+                        SqlDbType.VarChar, 8000,
+                        ParameterDirection.Output, typeof(string));
+
+
+                    ge.ListDataTable = gb.GetDataJustOutPut(
+                        "KP_Deviasi", Paramsc, "constrmf"
+                    ).Tables[0];
 
                     DataTable dtAsli = ge.ListDataTable;
-                    DataTable dtReport = dtAsli.Clone();
-
-                    if (!dtReport.Columns.Contains("images"))
-                    {
-                        dtReport.Columns.Add("images", typeof(byte[]));
-                    }                    
-                    
-                    if (!dtReport.Columns.Contains("Checkimages"))
-                    {
-                        dtReport.Columns.Add("Checkimages", typeof(byte[]));
-                    }
 
                     if (dtAsli.Rows.Count > 0)
                     {
-                        DataRow rowUtama = dtAsli.Rows[0];
 
-                        string htmlEditor = rowUtama["Editor"] == DBNull.Value
-                            ? ""
-                            : rowUtama["Editor"].ToString();
-
-                        MatchCollection semuaGambar = Regex.Matches(
-                            htmlEditor,
-                            @"<img[^>]*src=[""']data:image\/[^;]+;base64,([^""']+)[""']",
-                            RegexOptions.IgnoreCase
-                        );
-
-                        foreach (Match gambar in semuaGambar)
+                        try
                         {
-                            DataRow rowBaru = dtReport.NewRow();
+                            // 1. Generate Crystal Report
+                            rprt.Load(Server.MapPath("~/Kresun/Report/Deviasi.rpt"));
 
-                            foreach (DataColumn col in dtAsli.Columns)
+                            rprt.SetDataSource(dtAsli);
+
+                            // 2. Export Crystal Report ke MemoryStream
+                            byte[] reportPdf;
+
+                            using (Stream reportStream = rprt.ExportToStream(
+                                ExportFormatType.PortableDocFormat))
                             {
-                                rowBaru[col.ColumnName] = rowUtama[col.ColumnName];
+                                using (MemoryStream ms = new MemoryStream())
+                                {
+                                    reportStream.CopyTo(ms);
+                                    reportPdf = ms.ToArray();
+                                }
                             }
 
-                            try
+                            byte[] disposisiPdf = GetPdfDisposisi(nobukti);
+
+                            byte[] finalPdf;
+
+                            if (disposisiPdf == null || disposisiPdf.Length == 0)
                             {
-                                rowBaru["images"] = Convert.FromBase64String(gambar.Groups[1].Value);
-                                rowBaru["Checkimages"] = 1;
+                                // Jika PDF disposisi tidak ditemukan, tampilkan reportPdf saja
+                                finalPdf = reportPdf;
                             }
-                            catch
+                            else
                             {
-                                rowBaru["images"] = DBNull.Value;
-                                rowBaru["Checkimages"] = 0;
+                                // Jika PDF disposisi ditemukan, gabungkan kedua PDF
+                                finalPdf = MergePdf(reportPdf, disposisiPdf);
                             }
 
-                            dtReport.Rows.Add(rowBaru);
+                            // 5. Kirim PDF hasil gabungan ke browser
+                            Response.Clear();
+                            Response.Buffer = true;
+                            Response.ContentType = "application/pdf";
+
+                            Response.AddHeader(
+                                "Content-Disposition",
+                                "inline;filename=ReportDeviasi.pdf"
+                            );
+
+                            Response.BinaryWrite(finalPdf);
+                            Response.Flush();
+
+                            HttpContext.Current.ApplicationInstance.CompleteRequest();
                         }
-
-                        if (dtReport.Rows.Count == 0)
+                        finally
                         {
-                            DataRow rowTanpaGambar = dtReport.NewRow();
-
-                            foreach (DataColumn col in dtAsli.Columns)
-                            {
-                                rowTanpaGambar[col.ColumnName] = rowUtama[col.ColumnName];
-                            }
-
-                            rowTanpaGambar["images"] = DBNull.Value;
-
-                            dtReport.Rows.Add(rowTanpaGambar);
+                            rprt.Close();
+                            rprt.Dispose();
                         }
                     }
-
-                    ge.ListDataTable = dtReport;
-
-                    if (ge.ListDataTable.Rows.Count > 0)
-                    {
-                        rprt.Load(Server.MapPath("~/Kresun/Report/Deviasi.rpt"));
-                        rprt.SetDataSource(ge.ListDataTable);
-
-                        Response.Buffer = false;
-                        Response.ClearContent();
-                        Response.ClearHeaders();
-                        Response.ContentType = "application/pdf";
-
-                        rprt.ExportToHttpResponse(
-                            ExportFormatType.PortableDocFormat,
-                            Response,
-                            false,
-                            "ExportedFile"
-                        );
-                    }
-
                 }
 
                 catch (Exception X)
@@ -278,7 +284,7 @@ public partial class KP_Process_Deviasi : System.Web.UI.Page
                     var1[3] = gb.CreateSPParameter("@kodecabang", ParameterDirection.Input, SqlDbType.VarChar, 50, SessBranchID, typeof(string));
                     var1[4] = gb.CreateSPParameter("@NoBukti", ParameterDirection.Input, SqlDbType.VarChar, 50, NoBukti, typeof(string));
                     var1[5] = gb.CreateSPParameter("@UserLogin", ParameterDirection.Input, SqlDbType.VarChar, 50, SessLoginID, typeof(string));
-                    var1[6] = gb.CreateSPParameter("@Note", ParameterDirection.Input, SqlDbType.VarChar, 50, keteranganapprove, typeof(string));
+                    var1[6] = gb.CreateSPParameter("@Note", ParameterDirection.Input, SqlDbType.VarChar, -1, keteranganapprove, typeof(string));
                     var1[7] = gb.CreateSPParameter("@Level", ParameterDirection.Input, SqlDbType.Int, 50, Convert.ToInt32(Level) + 1, typeof(int));
                     ge.ListDataset = gb.GetDataJustOutPut("KP_Deviasi", var1, "constrmf");
                     if (ge.ListDataset.Tables[0].Rows[0][0].ToString().Contains("Success"))
@@ -310,7 +316,7 @@ public partial class KP_Process_Deviasi : System.Web.UI.Page
                     var1[3] = gb.CreateSPParameter("@kodecabang", ParameterDirection.Input, SqlDbType.VarChar, 50, SessBranchID, typeof(string));
                     var1[4] = gb.CreateSPParameter("@NoBukti", ParameterDirection.Input, SqlDbType.VarChar, 50, NoBukti, typeof(string));
                     var1[5] = gb.CreateSPParameter("@UserLogin", ParameterDirection.Input, SqlDbType.VarChar, 50, SessLoginID, typeof(string));
-                    var1[6] = gb.CreateSPParameter("@Note", ParameterDirection.Input, SqlDbType.VarChar, 50, keteranganapprove, typeof(string));
+                    var1[6] = gb.CreateSPParameter("@Note", ParameterDirection.Input, SqlDbType.VarChar, -1, keteranganapprove, typeof(string));
                     var1[7] = gb.CreateSPParameter("@Level", ParameterDirection.Input, SqlDbType.Int, 50, Convert.ToInt32(Level) + 1, typeof(int));
                     ge.ListDataset = gb.GetDataJustOutPut("KP_Deviasi", var1, "constrmf");
                     if (ge.ListDataset.Tables[0].Rows[0][0].ToString().Contains("Success"))
@@ -335,6 +341,88 @@ public partial class KP_Process_Deviasi : System.Web.UI.Page
 
     }
 
+
+    private byte[] GetPdfDisposisi(string noBukti)
+    {
+        byte[] pdfData = null;
+
+        using (SqlConnection conn = new SqlConnection(
+            System.Configuration.ConfigurationManager
+            .ConnectionStrings["constrmf"].ConnectionString))
+        {
+            string query = @"
+            SELECT FilePathPdf
+            FROM Deviasi
+            WHERE NoBukti = @NoBukti
+        ";
+
+            using (SqlCommand cmd = new SqlCommand(query, conn))
+            {
+                cmd.Parameters.Add("@NoBukti", SqlDbType.VarChar, 50).Value = noBukti;
+
+                conn.Open();
+
+                object result = cmd.ExecuteScalar();
+
+                if (result != null && result != DBNull.Value)
+                {
+                    // Ambil lokasi file dari database
+                    string pdfPath = result.ToString();
+
+                    // Convert virtual path menjadi physical path
+                    string physicalPath = Server.MapPath(pdfPath);
+
+                    // Pastikan file tersedia
+                    if (File.Exists(physicalPath))
+                    {
+                        // Baca file PDF menjadi byte[]
+                        pdfData = File.ReadAllBytes(physicalPath);
+                    }
+                    else
+                    {
+                        throw new Exception("File PDF tidak ditemukan: " + pdfPath);
+                    }
+                }
+            }
+        }
+
+        return pdfData;
+    }
+
+    private byte[] MergePdf(byte[] reportPdf, byte[] disposisiPdf)
+    {
+        using (MemoryStream outputStream = new MemoryStream())
+        {
+            Document document = new Document();
+            PdfCopy pdfCopy = new PdfCopy(document, outputStream);
+
+            document.Open();
+
+            // PDF 1: Crystal Report Deviasi
+            PdfReader reader1 = new PdfReader(reportPdf);
+
+            for (int i = 1; i <= reader1.NumberOfPages; i++)
+            {
+                pdfCopy.AddPage(pdfCopy.GetImportedPage(reader1, i));
+            }
+
+            reader1.Close();
+
+            // PDF 2: PDF Disposisi
+            PdfReader reader2 = new PdfReader(disposisiPdf);
+
+            for (int i = 1; i <= reader2.NumberOfPages; i++)
+            {
+                pdfCopy.AddPage(pdfCopy.GetImportedPage(reader2, i));
+            }
+
+            reader2.Close();
+
+            document.Close();
+
+            return outputStream.ToArray();
+        }
+    }
 
     private DataTable BuatTabelFoto(string htmlQuill, string kdDokumen)
     {
@@ -515,37 +603,43 @@ public partial class KP_Process_Deviasi : System.Web.UI.Page
             {
                 GridViewRow row = GRData.Rows[i];
 
-                LinkButton btnApprove =
-                    (LinkButton)row.FindControl("btnApproveAntrian");
+                LinkButton btnApprove = (LinkButton)row.FindControl("btnApproveAntrian");
                 LinkButton btnTolak = (LinkButton)row.FindControl("BtnTolak");
 
                 if (btnApprove == null)
                     continue;
 
-                string userLogin =
-                    dt.Rows[i]["UserLogin"].ToString().Trim();
+                string userLogin = dt.Rows[i]["UserLogin"].ToString().Trim();
 
-                if (ddlStatus.SelectedValue == "Progress")
+                bool isAuthorized = false;
+
+                string[] users = userLogin.Split(',');
+
+                foreach (string user in users)
                 {
-                    if (userLogin.Equals(
-                            SessLoginID.ToString().Trim(),
-                            StringComparison.OrdinalIgnoreCase))
+                    if (user.Trim().Equals(
+                        SessLoginID.ToString().Trim(),
+                        StringComparison.OrdinalIgnoreCase))
                     {
-                        btnApprove.Visible = true;
+                        isAuthorized = true;
+                        break;
+                    }
+                }
+
+                if (ddlStatus.SelectedValue == "Progress" && isAuthorized)
+                {
+                    btnApprove.Visible = true;
+
+                    if (btnTolak != null)
                         btnTolak.Visible = true;
-                    }
-                    else
-                    {
-                        btnApprove.Visible = false;
-                        btnTolak.Visible = false;
-                    }
                 }
                 else
                 {
                     btnApprove.Visible = false;
-                    btnTolak.Visible = false;
-                }
 
+                    if (btnTolak != null)
+                        btnTolak.Visible = false;
+                }
             }
 
             if (GRData.Rows.Count > 0)

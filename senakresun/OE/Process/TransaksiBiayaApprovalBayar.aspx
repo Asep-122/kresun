@@ -771,10 +771,6 @@ function sweetAlertsave(btnSimpan,errMsg) {
                                                     <asp:TextBox CssClass="form-control" ID="txtnamakaryawan" ReadOnly="true" MaxLength="50" runat="server" type="text"></asp:TextBox>
                                                 </div>
                                                </div>
-                                               <div class="form-group">
-                                                    <label for="inputCity" class="col-form-label">To Cabang</label>
-                                                    <asp:DropDownList ID="ddlTokdcabang" CssClass="selectpicker show-tick" runat="server" data-style="btn-custom"></asp:DropDownList> 
-                                               </div>
                                                 <div class="form-group">
                                                     <label for="inputCity" class="col-form-label">Jumlah </label>
                                                     &nbsp;<asp:TextBox ID="txtbayar" onkeyup="javascript:this.value=Comma(this.value);" Text="0" onblur="checkTextField1(this);" onkeypress="return isnumerickey(event);" type="text" required="required" placeholder="" class="form-control autonumber" runat="server"></asp:TextBox>

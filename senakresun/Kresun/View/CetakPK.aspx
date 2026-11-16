@@ -298,16 +298,30 @@
                                                         <headerstyle height="30px" cssclass="text-center"></headerstyle>
                                                         <itemstyle horizontalalign="Left"></itemstyle>
                                                     </asp:TemplateField>
-                                                    <asp:TemplateField HeaderText="JenisProduk">
+                                                    <asp:TemplateField HeaderText="JenisProduk" Visible="false">
                                                         <itemtemplate>
                                                             <asp:Label ID="lblProduk" runat="server" Text='<%#DataBinder.Eval(Container.DataItem, "Jenis_Produk")%>'></asp:Label>
                                                         </itemtemplate>
                                                         <headerstyle height="30px" cssclass="text-center"></headerstyle>
                                                         <itemstyle horizontalalign="Left"></itemstyle>
                                                     </asp:TemplateField>
-                                                    <asp:TemplateField HeaderText="SumberDana">
+                                                    <asp:TemplateField HeaderText="Program Pinjaman">
+                                                        <itemtemplate>
+                                                            <asp:Label ID="lblProgramPinjaman" runat="server" Text='<%#DataBinder.Eval(Container.DataItem, "ProgramPinjaman")%>'></asp:Label>
+                                                        </itemtemplate>
+                                                        <headerstyle height="30px" cssclass="text-center"></headerstyle>
+                                                        <itemstyle horizontalalign="Left"></itemstyle>
+                                                    </asp:TemplateField>
+                                                    <asp:TemplateField HeaderText="SumberDana" Visible="false">
                                                         <itemtemplate>
                                                             <asp:Label ID="lblSumberDana" runat="server" Text='<%#DataBinder.Eval(Container.DataItem, "sumberdana")%>'></asp:Label>
+                                                        </itemtemplate>
+                                                        <headerstyle height="30px" cssclass="text-center"></headerstyle>
+                                                        <itemstyle horizontalalign="Left"></itemstyle>
+                                                    </asp:TemplateField>                                                    
+                                                    <asp:TemplateField HeaderText="Nama SumberDana">
+                                                        <itemtemplate>
+                                                            <asp:Label ID="lblNamaSumberDana" runat="server" Text='<%#DataBinder.Eval(Container.DataItem, "NamaSumberDana")%>'></asp:Label>
                                                         </itemtemplate>
                                                         <headerstyle height="30px" cssclass="text-center"></headerstyle>
                                                         <itemstyle horizontalalign="Left"></itemstyle>

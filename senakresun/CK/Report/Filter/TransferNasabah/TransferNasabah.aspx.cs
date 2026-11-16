@@ -215,19 +215,19 @@ public partial class CL_Report_Filter_TransferNasabah : System.Web.UI.Page
                         break;
                     case "2":
                         formatType = ExportFormatType.WordForWindows;
-                        rprt.ExportToHttpResponse(formatType, Response, true, "Daftarakunsaldoword");
+                        rprt.ExportToHttpResponse(formatType, Response, true, "ReportTransferNasabahWord");
                         break;
                     case "3":
                         formatType = ExportFormatType.PortableDocFormat;
-                        rprt.ExportToHttpResponse(formatType, Response, true, "Daftarakunsaldopdf");
+                        rprt.ExportToHttpResponse(formatType, Response, true, "ReportTransferNasabahPDF");
                         break;
                     case "4":
                         formatType = ExportFormatType.Excel;
-                        rprt.ExportToHttpResponse(formatType, Response, true, "Daftarakunsaldoexcel");
+                        rprt.ExportToHttpResponse(formatType, Response, true, "ReportTransferNasabahExcel");
                         break;
                     case "5":
                         formatType = ExportFormatType.CharacterSeparatedValues;
-                        rprt.ExportToHttpResponse(formatType, Response, true, "Daftarakunsaldocsv");
+                        rprt.ExportToHttpResponse(formatType, Response, true, "ReportTransferNasabahCSV");
                         break;
                 }
                 Response.End();

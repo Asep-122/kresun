@@ -1,2 +1,10 @@
 <?xml version="1.0" standalone="yes"?>
-<DocumentElement />
+<DocumentElement>
+  <UserLog>
+    <ID>1</ID>
+    <ErrorText>Login Masuk </ErrorText>
+    <FileError>Login.aspx</FileError>
+    <FromUser>101AKT1</FromUser>
+    <TglError>2025-11-26 14.44.45</TglError>
+  </UserLog>
+</DocumentElement>

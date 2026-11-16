@@ -161,14 +161,21 @@
             // Grid Tagihan
             var table = initDataTable('#Grdtagihan', {
                 lengthChange: false,
+                pageLength: 20,
+                "paging": false,
                 order: [[0, 'asc']],
+
                 columnDefs: [
                     { targets: 'no-sort', orderable: false },
                     { responsivePriority: 1, targets: 0 },
                     { responsivePriority: 2, targets: -1 }
                 ],
+
                 ordering: true,
-                scrollX: true
+                scrollX: true,
+
+                deferRender: true,
+                searchDelay: 400
             });
 
             // Grid Tunggakan
@@ -535,13 +542,14 @@
                                                                 <asp:Label ID="lbltgllahirpsn" runat="server" Text='<%#DataBinder.Eval(Container.DataItem, "tgllahir","{0:dd/MM/yyyy}")%>'></asp:Label>
                                                             </ItemTemplate>
                                                         </asp:TemplateField>
-                                                        <asp:TemplateField HeaderText="Usia">
+                                                          <asp:TemplateField HeaderText="Nama Pensiun">
                                                             <HeaderStyle CssClass="align-center"></HeaderStyle>
-                                                            <ItemStyle HorizontalAlign="Left"></ItemStyle>
+                                                            <ItemStyle HorizontalAlign="left"></ItemStyle>
                                                             <ItemTemplate>
-                                                                <asp:Label ID="lblusia" runat="server" Text='<%#DataBinder.Eval(Container.DataItem, "usia")%>'></asp:Label>
+                                                                <asp:Label ID="lblnama" runat="server" Text='<%#DataBinder.Eval(Container.DataItem, "nama")%>'></asp:Label>
                                                             </ItemTemplate>
                                                         </asp:TemplateField>
+                                                        
                                                         <asp:TemplateField HeaderText="Alamat">
                                                             <HeaderStyle CssClass="align-center"></HeaderStyle>
                                                             <ItemStyle HorizontalAlign="left"></ItemStyle>
@@ -570,13 +578,13 @@
                                                                 <asp:Label ID="lblnotas" runat="server" Text='<%#DataBinder.Eval(Container.DataItem, "notas")%>'></asp:Label>
                                                             </ItemTemplate>
                                                         </asp:TemplateField>
-                                                        <asp:TemplateField HeaderText="Nama Pensiun">
+                                                        <asp:TemplateField HeaderText="Usia">
                                                             <HeaderStyle CssClass="align-center"></HeaderStyle>
-                                                            <ItemStyle HorizontalAlign="left"></ItemStyle>
+                                                            <ItemStyle HorizontalAlign="Left"></ItemStyle>
                                                             <ItemTemplate>
-                                                                <asp:Label ID="lblnama" runat="server" Text='<%#DataBinder.Eval(Container.DataItem, "nama")%>'></asp:Label>
+                                                                <asp:Label ID="lblusia" runat="server" Text='<%#DataBinder.Eval(Container.DataItem, "usia")%>'></asp:Label>
                                                             </ItemTemplate>
-                                                        </asp:TemplateField>
+                                                        </asp:TemplateField>                                                      
                                                         <asp:TemplateField HeaderText="Nama Penerima" Visible="false">
                                                             <HeaderStyle CssClass="align-center"></HeaderStyle>
                                                             <ItemStyle HorizontalAlign="left"></ItemStyle>
@@ -588,7 +596,7 @@
                                                             <HeaderStyle CssClass="align-center"></HeaderStyle>
                                                             <ItemStyle HorizontalAlign="left"></ItemStyle>
                                                             <ItemTemplate>
-                                                                <asp:Label ID="lblgaji" runat="server" Text='<%#DataBinder.Eval(Container.DataItem, "gaji")%>'></asp:Label>
+                                                                <asp:Label ID="lblgaji" runat="server" Text='<%#DataBinder.Eval(Container.DataItem, "gaji","{0:N0}")%>'></asp:Label>
                                                             </ItemTemplate>
                                                         </asp:TemplateField>
 
@@ -641,13 +649,14 @@
                                                                 <asp:Label ID="lbltgllahirpsn" runat="server" Text='<%#DataBinder.Eval(Container.DataItem, "tgllahir","{0:dd/MM/yyyy}")%>'></asp:Label>
                                                             </ItemTemplate>
                                                         </asp:TemplateField>
-                                                        <asp:TemplateField HeaderText="Usia">
+                                                                <asp:TemplateField HeaderText="Nama">
                                                             <HeaderStyle CssClass="align-center"></HeaderStyle>
-                                                            <ItemStyle HorizontalAlign="Left"></ItemStyle>
+                                                            <ItemStyle HorizontalAlign="left"></ItemStyle>
                                                             <ItemTemplate>
-                                                                <asp:Label ID="lblusia" runat="server" Text='<%#DataBinder.Eval(Container.DataItem, "usia")%>'></asp:Label>
+                                                                <asp:Label ID="lblnama" runat="server" Text='<%#DataBinder.Eval(Container.DataItem, "nama")%>'></asp:Label>
                                                             </ItemTemplate>
                                                         </asp:TemplateField>
+                                                       
                                                         <asp:TemplateField HeaderText="Alamat">
                                                             <HeaderStyle CssClass="align-center"></HeaderStyle>
                                                             <ItemStyle HorizontalAlign="left"></ItemStyle>
@@ -662,19 +671,21 @@
                                                                 <asp:Label ID="lblnotas" runat="server" Text='<%#DataBinder.Eval(Container.DataItem, "notas")%>'></asp:Label>
                                                             </ItemTemplate>
                                                         </asp:TemplateField>
-                                                        <asp:TemplateField HeaderText="Nama">
-                                                            <HeaderStyle CssClass="align-center"></HeaderStyle>
-                                                            <ItemStyle HorizontalAlign="left"></ItemStyle>
-                                                            <ItemTemplate>
-                                                                <asp:Label ID="lblnama" runat="server" Text='<%#DataBinder.Eval(Container.DataItem, "nama")%>'></asp:Label>
-                                                            </ItemTemplate>
-                                                        </asp:TemplateField>
+                                                
                                                         <asp:TemplateField HeaderText="Gaji">
                                                             <HeaderStyle CssClass="align-center"></HeaderStyle>
                                                             <ItemStyle HorizontalAlign="left"></ItemStyle>
                                                             <ItemTemplate>
-                                                                <asp:Label ID="lblgaji" runat="server" Text='<%#DataBinder.Eval(Container.DataItem, "gaji")%>'></asp:Label>
+                                                                <asp:Label ID="lblgaji" runat="server" Text='<%#DataBinder.Eval(Container.DataItem, "gaji","{0:N2}")%>'></asp:Label>
                                                             </ItemTemplate>
+                                                             </asp:TemplateField>
+                                                             <asp:TemplateField HeaderText="Usia">
+                                                            <HeaderStyle CssClass="align-center"></HeaderStyle>
+                                                            <ItemStyle HorizontalAlign="Left"></ItemStyle>
+                                                            <ItemTemplate>
+                                                                <asp:Label ID="lblusia" runat="server" Text='<%#DataBinder.Eval(Container.DataItem, "usia")%>'></asp:Label>
+                                                            </ItemTemplate>
+                                                       
                                                         </asp:TemplateField>
 
 
@@ -764,7 +775,7 @@
                                                             <HeaderStyle CssClass="align-center"></HeaderStyle>
                                                             <ItemStyle HorizontalAlign="left"></ItemStyle>
                                                             <ItemTemplate>
-                                                                <asp:Label ID="lblgaji" runat="server" Text='<%#DataBinder.Eval(Container.DataItem, "gaji")%>'></asp:Label>
+                                                                <asp:Label ID="lblgaji" runat="server" Text='<%#DataBinder.Eval(Container.DataItem, "gaji","{0:N2}")%>'></asp:Label>
                                                             </ItemTemplate>
                                                         </asp:TemplateField>
 
@@ -819,7 +830,7 @@
 
                                     </div>
 
-                                    <div class="form-row">
+                                    <div class="form-row" style="display:none;">
 
                                         <div class="form-group col-md-4">
                                             <label for="inputState" class="col-form-label">Kode Pangkat</label>
@@ -836,7 +847,7 @@
 
                                     </div>
 
-                                    <div class="form-row">
+                                    <div class="form-row" style="display:none;">
                                         <div class="form-group col-md-6">
                                             <label for="inputCity" class="col-form-label">Kode Cabang</label>
                                             <asp:TextBox ID="txtcabang" CssClass="form-control" runat="server"></asp:TextBox>
@@ -873,14 +884,14 @@
                                             <label for="inputCity" class="col-form-label">Pendapatan Pokok</label>
                                             <asp:TextBox ID="txtpenpok" CssClass="form-control" runat="server"></asp:TextBox>
                                         </div>
-                                        <div class="form-group col-md-6">
+                                        <div class="form-group col-md-6" style="display:none;">
                                             <label for="inputState" class="col-form-label">Tunjangan Istri</label>
                                             <asp:TextBox ID="txttistri" CssClass="form-control" runat="server"></asp:TextBox>
                                         </div>
 
                                     </div>
 
-                                    <div class="form-row">
+                                    <div class="form-row" style="display:none;">
                                         <div class="form-group col-md-6">
                                             <label for="inputCity" class="col-form-label">Tunjangan Anak</label>
                                             <asp:TextBox ID="txttanak" CssClass="form-control" runat="server"></asp:TextBox>
@@ -892,7 +903,7 @@
 
                                     </div>
 
-                                    <div class="form-row">
+                                    <div class="form-row" style="display:none;">
                                         <div class="form-group col-md-6">
                                             <label for="inputCity" class="col-form-label">Tunjangan Beras</label>
                                             <asp:TextBox ID="Txttberas" CssClass="form-control" runat="server"></asp:TextBox>
@@ -904,7 +915,7 @@
 
                                     </div>
 
-                                    <div class="form-row">
+                                    <div class="form-row" style="display:none;">
                                         <div class="form-group col-md-6">
                                             <label for="inputCity" class="col-form-label">Pembulatan</label>
                                             <asp:TextBox ID="txttbulat" CssClass="form-control" runat="server"></asp:TextBox>
@@ -916,7 +927,7 @@
 
                                     </div>
 
-                                    <div class="form-row">
+                                    <div class="form-row" style="display:none;">
                                         <div class="form-group col-md-6">
                                             <label for="inputCity" class="col-form-label">Bersih</label>
                                             <asp:TextBox ID="TxtBersih" CssClass="form-control" runat="server"></asp:TextBox>
@@ -932,7 +943,7 @@
                                 <!-- end card-box -->
                             </div>
 
-                            <div class="col-lg-6">
+                            <div class="col-lg-6" >
 
                                 <div class="card-box">
                                     <h4 class="m-t-0 header-title">Penerima</h4>
@@ -971,7 +982,7 @@
                                 <!-- end card-box -->
                             </div>
 
-                            <div class="col-lg-6">
+                            <div class="col-lg-6" style="display:none;">
 
                                 <div class="card-box">
                                     <h4 class="m-t-0 header-title">Lain-Lain</h4>

@@ -677,8 +677,19 @@ public partial class SD_REPORT_FORM_SuratRekapDropping : System.Web.UI.Page
             worksheet.PageSetup.PaperSize = XLPaperSize.A4Paper;
             worksheet.Style.Font.FontName = "Tahoma";
             worksheet.Style.Font.FontSize = 10;
+/*            worksheet.Columns().AdjustToContents();
+*/
+            /*            worksheet.PageSetup.Margins.Top = 0.4;
+                        worksheet.PageSetup.Margins.Left = 0.3;
+                        worksheet.PageSetup.Margins.Right = 0.3;
+                        worksheet.PageSetup.Margins.Bottom = 0.5;
 
-            worksheet.Column(1).Width = 10;
+                        worksheet.PageSetup.Margins.Header = 0.3;
+                        worksheet.PageSetup.Margins.Footer = 0.3;*/
+/*            worksheet.RowHeight = 13;
+
+
+            worksheet.Column(1).Width = 10;*/
             worksheet.Cell(1, 1).Style.Font.Bold = true;
             worksheet.Cell(1, 3).Style.Font.Bold = true;
             worksheet.Cell(2, 1).Style.Font.Bold = true;

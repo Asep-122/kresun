@@ -1863,7 +1863,7 @@
                                                                 </div>
                                                                 <div class="col-md-6">
 
-                                                                     <asp:TextBox CssClass="form-control" ID="txtnopen" text="0" MaxLength="50"  runat="server"  ></asp:TextBox> 
+                                                                     <asp:TextBox CssClass="form-control" ID="txtnopen" runat="server"  ></asp:TextBox> 
                                                                 </div>
                                                             </div>
 
@@ -2347,7 +2347,7 @@
                                                                     <p class="form-control">THT</p>                                                                    
                                                                 </div>
                                                                 <div class="col-md-6">
-                                                              <asp:TextBox ID="txtTHT" CssClass="form-control"  runat="server" text="0,00"  onkeyup="javascript:this.value=Comma(this.value);" onblur="checkTextField1(this);" onkeypress="return isnumerickey(event);" AutoPostBack ="true" OnTextChanged="Data_Formula" ></asp:TextBox> 
+                                                              <asp:TextBox ID="txtTHT" CssClass="form-control"  runat="server" text="0,00"  onkeyup="javascript:this.value=Comma(this.value);" onblur="checkTextField1(this);" onkeypress="return isnumerickey(event);" AutoPostBack ="true" OnTextChanged="Data_Formula" Enabled="false"></asp:TextBox> 
 
                                                                 </div>
                                                             </div>
@@ -2458,10 +2458,12 @@
                                                                         <%--<asp:TextBox ID="TextBox1" CssClass="form-control" required="required" runat="server" MaxLength="20" Enabled ="false" Text="Gaji Pokok/Bln" OnTextChanged="TextBox6_TextChanged" ></asp:TextBox>--%> 
                                                                 </div>
                                                                 <div class="col-md-6">
-                                                                      <asp:DropDownList ID="ddlAO" CssClass="selectpicker show-tick" runat="server" data-style="btn-custom" OnSelectedIndexChanged="ddlao_SelectedIndexChanged" AutoPostBack="true"></asp:DropDownList>
+                                                                      <asp:DropDownList ID="ddlAO" CssClass="selectpicker show-tick" runat="server" data-style="btn-custom" OnSelectedIndexChanged="ddlao_SelectedIndexChanged" AutoPostBack="true">
+																	  
+																	  </asp:DropDownList>
                                                                 </div>
-                                                            </div>
-                                                     <div class ="form-row">
+														</div>
+                                                     <div class ="form-row" style="display:none;">
                                                                 <div class="col-md-6">
                                                                     <p class="form-control">Staff Non Account Office (AO)</p>
                                                                         <%--<asp:TextBox ID="TextBox1" CssClass="form-control" required="required" runat="server" MaxLength="20" Enabled ="false" Text="Gaji Pokok/Bln" OnTextChanged="TextBox6_TextChanged" ></asp:TextBox>--%> 
@@ -2979,7 +2981,7 @@
                                                         <div class="form-group col-md-6">
 
                                                           <div class="form-group">
-                                                                <asp:label ID="Label7" runat="server" class="col-form-label">Foto 1</asp:label>
+                                                                <asp:label ID="Label7" runat="server" class="col-form-label">Foto KTP</asp:label>
                                                                  
                                                             </div> 
                                                             <div>
@@ -3000,7 +3002,7 @@
                                                               
                                                          
                                                             <div class="form-group">
-                                                                <asp:label ID="Label33" runat="server" class="col-form-label">Foto 2</asp:label>
+                                                                <asp:label ID="Label33" runat="server" class="col-form-label">Foto KK</asp:label>
                                                                 
                                                             </div> 
                                                             <div>
@@ -3019,7 +3021,7 @@
                                                             </div>
 
                                                                <div class="form-group">
-                                                                <asp:label ID="Label73" runat="server" class="col-form-label">Foto 3</asp:label>
+                                                                <asp:label ID="Label73" runat="server" class="col-form-label">Foto Berdiri Sehat</asp:label>
                                                                 
                                                             </div> 
                                                             <div>
@@ -3047,7 +3049,7 @@
                                                          <div class="form-group col-md-6">
         
                                                             <div class="form-group">
-                                                                <asp:label ID="Label74" runat="server" class="col-form-label">Foto 4</asp:label>
+                                                                <asp:label ID="Label74" runat="server" class="col-form-label">Foto pegang KTP</asp:label>
                                                                 
                                                             </div> 
                                                             <div>
@@ -3067,7 +3069,7 @@
 
                                                            
                                                             <div class="form-group">
-                                                                <asp:label ID="Label75" runat="server" class="col-form-label">Foto 5</asp:label>
+                                                                <asp:label ID="Label75" runat="server" class="col-form-label">Foto survei</asp:label>
                                                                 
                                                             </div> 
                                                             <div>

@@ -100,6 +100,52 @@ public partial class Kresun_View_CetakKartuAngsuran : System.Web.UI.Page
 
     }
 
+    protected void btnprint1_Click(object sender, EventArgs e)
+    {
+        ReportDocument rprt = new ReportDocument();
+        try
+        {
+            string[] splitdata = txtno_rekening.Text.Split('-');
+            string no_rekening = splitdata[0];
+
+            DefaultClass.Global.SqlHelper[] var = new DefaultClass.Global.SqlHelper[2];
+            var[0] = gb.CreateSPParameter("@no_rekening", ParameterDirection.Input, SqlDbType.VarChar, 50, no_rekening, typeof(string));
+            var[1] = gb.CreateSPParameter("@kdpersh", ParameterDirection.Input, SqlDbType.VarChar, 5, SessKdpersh, typeof(string));
+
+            ge.ListDataTable = gb.GetDataJustOutPut("KP_CETAK_KARTU_ANGSURAN_NASABAH", var, "constrmf").Tables[0];
+
+            rprt.Load(Server.MapPath("~/Kresun/Report/KartuPinjaman/KP_KARTU_ANGSURAN_NB.rpt"));
+
+            rprt.SetDataSource(ge.ListDataTable);
+
+            Response.ClearContent();
+            Response.ClearHeaders();
+
+            //Response.ContentType = "application/pdf";
+            //rprt.ExportToHttpResponse(ExportFormatType.PortableDocFormat, Response, false, "ExportedFile");
+            //Response.Flush();
+            //HttpContext.Current.ApplicationInstance.CompleteRequest();
+            string fileName = "KP_KARTU_ANGSURAN_" + no_rekening;
+            ReportHelper.ExportPdfInline(rprt, fileName, Response);
+        }
+        catch (Exception ex)
+        {
+            if (ex.Message != "Thread was being aborted.")
+            {
+                ScriptManager.RegisterStartupScript(this, this.GetType(), "Javascript", "javascript:SweetAlert('" + ex.Message.ToString() + "');", true);
+            }
+
+        }
+        finally
+        {
+            rprt.Close();
+            rprt.Dispose();
+        }
+
+    }
+
+
+
     protected void btnCancel_Click(object sender, EventArgs e)
     {
         Response.Redirect(Request.Url.AbsoluteUri);

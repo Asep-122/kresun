@@ -782,13 +782,15 @@ public partial class OE_Process_TransaksiBiayaApprovalPusat : System.Web.UI.Page
 
 
 
-                DefaultClass.Global.SqlHelper[] var = new DefaultClass.Global.SqlHelper[6];
+                DefaultClass.Global.SqlHelper[] var = new DefaultClass.Global.SqlHelper[7];
                 var[0] = gb.CreateSPParameter("@kdpersh", ParameterDirection.Input, SqlDbType.VarChar, 5, SessKdpersh, typeof(string));
                 var[1] = gb.CreateSPParameter("@kodecabang", ParameterDirection.Input, SqlDbType.VarChar, 5, hdncabang.Value, typeof(string));
                 var[2] = gb.CreateSPParameter("@STATE", ParameterDirection.Input, SqlDbType.VarChar, 50, "TOLAK", typeof(string));
                 var[3] = gb.CreateSPParameter("@ErrMsg", ParameterDirection.Output, SqlDbType.VarChar, 8000, ParameterDirection.Output, typeof(string));
                 var[4] = gb.CreateSPParameter("@userlogin", ParameterDirection.Input, SqlDbType.VarChar, 50, SessLoginID, typeof(string));
                 var[5] = gb.CreateSPParameter("@Nobukti", ParameterDirection.Input, SqlDbType.VarChar, 30, txtnobukti.Text, typeof(string));
+                var[6] = gb.CreateSPParameter("@notememo", ParameterDirection.Input, SqlDbType.VarChar, 100, txtcatatanpusat.Text, typeof(string));
+                
 
                 ge.ListDataset = gb.GetDataJustOutPut("OE_Biaya_Approval_PUSAT", var, "constrmf");
 

@@ -44,73 +44,653 @@ public partial class Kresun_View_CetakPK : System.Web.UI.Page
 
     private Dictionary<string, CetakAction> _cetakActions;
 
-    protected void GRData_RowCommand(object sender, GridViewCommandEventArgs e)
-    {
+	protected void GRData_RowCommand(object sender, GridViewCommandEventArgs e)
+	{
+		try
+		{
+			_cetakActions = new Dictionary<string, CetakAction>();
 
+			if (e.CommandName != "printPreview")
+				return;
 
-        try
-        {
-            _cetakActions = new Dictionary<string, CetakAction>();
+			// ============================================================
+			// 1. VALIDASI INDEX GRIDVIEW
+			// ============================================================
 
-            if (e.CommandName == "printPreview")
-            {
-                string produk = ((Label)GRData.Rows[Convert.ToInt32(e.CommandArgument)].FindControl("lblProduk")).Text;
-                int form = (produk.ToString() != "5" ? 1 : 2);
-                string sumberdana = ((Label)GRData.Rows[Convert.ToInt32(e.CommandArgument)].FindControl("lblSumberDana")).Text;
-                string norekening = ((Label)GRData.Rows[Convert.ToInt32(e.CommandArgument)].FindControl("lblnorekening")).Text;
-                string noNasabah = ((Label)GRData.Rows[Convert.ToInt32(e.CommandArgument)].FindControl("lblnonasabah")).Text;
+			int rowIndex;
 
+			if (!int.TryParse(Convert.ToString(e.CommandArgument), out rowIndex))
+			{
+				ShowSweetAlert("Index data tidak valid.");
+				return;
+			}
 
-                DefaultClass.Global.SqlHelper[] prm = new DefaultClass.Global.SqlHelper[2];
-                prm[0] = gb.CreateSPParameter("@form", ParameterDirection.Input, SqlDbType.Int, 2, form, typeof(int));
-                prm[1] = gb.CreateSPParameter("@KodeBank", ParameterDirection.Input, SqlDbType.VarChar, 4, sumberdana, typeof(string));
-                ge.ListDataset = gb.GetDataJustOutPut("KP_GET_MAPPING_CETAKAN_PK", prm, "constrmf");
+			if (rowIndex < 0 || rowIndex >= GRData.Rows.Count)
+			{
+				ShowSweetAlert("Data yang dipilih tidak ditemukan.");
+				return;
+			}
 
-                if (ge.ListDataset != null && ge.ListDataset.Tables.Count > 0)
-                {
-                    string reportPath = ge.ListDataset.Tables[0].Rows[0]["ReportPath"].ToString();
-                    string kategoriPk = ge.ListDataset.Tables[0].Rows[0]["CategoryPK"].ToString();
-                    using (ReportDocument rprt = new ReportDocument())
-                    {
-                        if (noNasabah.Substring(0, 3) == SessBranchID)
-                        {
-                            var paramList = new List<DefaultClass.Global.SqlHelper>
-                            {
-                                gb.CreateSPParameter("@action", ParameterDirection.Input, SqlDbType.VarChar, 50, "action", typeof(string)),
-                                gb.CreateSPParameter("@no_nasabah", ParameterDirection.Input, SqlDbType.VarChar, 50, noNasabah, typeof(string)),
-                                gb.CreateSPParameter("@kode_cabang", ParameterDirection.Input, SqlDbType.VarChar, 20, SessBranchID, typeof(string)),
-                                gb.CreateSPParameter("@kode_bank", ParameterDirection.Input, SqlDbType.VarChar, 5, sumberdana, typeof(string)),
-                                gb.CreateSPParameter("@kategori_pk", ParameterDirection.Input, SqlDbType.VarChar, 50, kategoriPk, typeof(string)),
-                                gb.CreateSPParameter("@no_rekening", ParameterDirection.Input, SqlDbType.VarChar, 50, norekening, typeof(string))
-                            };
+			GridViewRow selectedRow = GRData.Rows[rowIndex];
 
+			// ============================================================
+			// 2. AMBIL DATA DARI GRID
+			// ============================================================
 
-                            ge.ListDataTable = gb.GetDataJustOutPut("KP_CETAK_PERJANJIAN_KREDIT", paramList.ToArray(), "constrmf").Tables[0];
+			Label lblProduk = selectedRow.FindControl("lblProduk") as Label;
+			Label lblSumberDana = selectedRow.FindControl("lblSumberDana") as Label;
+			Label lblNoRekening = selectedRow.FindControl("lblnorekening") as Label;
+			Label lblNoNasabah = selectedRow.FindControl("lblnonasabah") as Label;
 
-                            rprt.Load(Server.MapPath(reportPath));
-                            rprt.SetDataSource(ge.ListDataTable);
+			if (lblProduk == null ||
+				lblSumberDana == null ||
+				lblNoRekening == null ||
+				lblNoNasabah == null)
+			{
+				ShowSweetAlert("Data pada baris yang dipilih tidak lengkap.");
+				return;
+			}
 
-                            // Export ke stream
-                            ReportHelper.ExportPdfInline(rprt, "pdf", Response);
-                        }
-                        else
-                        {
-                            ScriptManager.RegisterStartupScript(this, this.GetType(), "Javascript", "javascript:SweetAlert('Kantor bayar tidak sesuai!');", true);
-                        }
+			string produk = lblProduk.Text.Trim();
+			string sumberdana = lblSumberDana.Text.Trim();
+			string norekening = lblNoRekening.Text.Trim();
+			string noNasabah = lblNoNasabah.Text.Trim();
 
-                        rprt.Close();
-                        //rprt.Dispose();
-                    }
+			// ============================================================
+			// 3. VALIDASI NO NASABAH
+			// ============================================================
 
+			if (string.IsNullOrEmpty(noNasabah))
+			{
+				ShowSweetAlert("Nomor nasabah tidak ditemukan.");
+				return;
+			}
 
-                }
-            }
-        }
-        catch (Exception ex)
-        {
-            ScriptManager.RegisterStartupScript(this, this.GetType(), "Javascript", "javascript:SweetAlert('" + ex.Message.ToString() + "');", true);
-        }
-    }
+			if (noNasabah.Length < 3)
+			{
+				ShowSweetAlert("Format nomor nasabah tidak valid.");
+				return;
+			}
+
+			if (string.IsNullOrEmpty(SessBranchID))
+			{
+				ShowSweetAlert("Session kantor cabang tidak ditemukan.");
+				return;
+			}
+
+			if (noNasabah.Substring(0, 3) != SessBranchID)
+			{
+				ShowSweetAlert("Kantor bayar tidak sesuai!");
+				return;
+			}
+
+			// ============================================================
+			// 4. TENTUKAN FORM
+			// ============================================================
+
+			int form = produk != "5" ? 1 : 2;
+
+			// ============================================================
+			// 5. GET MAPPING REPORT
+			// ============================================================
+
+			DefaultClass.Global.SqlHelper[] prm =
+				new DefaultClass.Global.SqlHelper[2];
+
+			prm[0] = gb.CreateSPParameter(
+				"@form",
+				ParameterDirection.Input,
+				SqlDbType.Int,
+				2,
+				form,
+				typeof(int)
+			);
+
+			prm[1] = gb.CreateSPParameter(
+				"@KodeBank",
+				ParameterDirection.Input,
+				SqlDbType.VarChar,
+				4,
+				sumberdana,
+				typeof(string)
+			);
+
+			ge.ListDataset = gb.GetDataJustOutPut(
+				"KP_GET_MAPPING_CETAKAN_PK",
+				prm,
+				"constrmf"
+			);
+
+			if (ge.ListDataset == null ||
+				ge.ListDataset.Tables.Count == 0)
+			{
+				ShowSweetAlert("Mapping cetakan tidak ditemukan.");
+				return;
+			}
+
+			if (ge.ListDataset.Tables[0].Rows.Count == 0)
+			{
+				ShowSweetAlert("Mapping cetakan tidak ditemukan.");
+				return;
+			}
+
+			DataRow mappingRow = ge.ListDataset.Tables[0].Rows[0];
+
+			if (!ge.ListDataset.Tables[0].Columns.Contains("ReportPath") ||
+				!ge.ListDataset.Tables[0].Columns.Contains("CategoryPK"))
+			{
+				ShowSweetAlert("Mapping cetakan tidak memiliki ReportPath atau CategoryPK.");
+				return;
+			}
+
+			string reportPath = Convert.ToString(mappingRow["ReportPath"]);
+			string kategoriPk = Convert.ToString(mappingRow["CategoryPK"]);
+
+			if (string.IsNullOrWhiteSpace(reportPath))
+			{
+				ShowSweetAlert("Report path tidak ditemukan.");
+				return;
+			}
+
+			// ============================================================
+			// 6. PANGGIL SP DATA CETAK
+			// ============================================================
+
+			var paramList = new List<DefaultClass.Global.SqlHelper>
+			{
+				gb.CreateSPParameter(
+					"@action",
+					ParameterDirection.Input,
+					SqlDbType.VarChar,
+					50,
+					"action",
+					typeof(string)
+				),
+
+				gb.CreateSPParameter(
+					"@no_nasabah",
+					ParameterDirection.Input,
+					SqlDbType.VarChar,
+					50,
+					noNasabah,
+					typeof(string)
+				),
+
+				gb.CreateSPParameter(
+					"@kode_cabang",
+					ParameterDirection.Input,
+					SqlDbType.VarChar,
+					20,
+					SessBranchID,
+					typeof(string)
+				),
+
+				gb.CreateSPParameter(
+					"@kode_bank",
+					ParameterDirection.Input,
+					SqlDbType.VarChar,
+					5,
+					sumberdana,
+					typeof(string)
+				),
+
+				gb.CreateSPParameter(
+					"@kategori_pk",
+					ParameterDirection.Input,
+					SqlDbType.VarChar,
+					50,
+					kategoriPk,
+					typeof(string)
+				),
+
+				gb.CreateSPParameter(
+					"@no_rekening",
+					ParameterDirection.Input,
+					SqlDbType.VarChar,
+					50,
+					norekening,
+					typeof(string)
+				)
+			};
+
+			DataSet dsCetak = gb.GetDataJustOutPut(
+				"KP_CETAK_PERJANJIAN_KREDIT",
+				paramList.ToArray(),
+				"constrmf"
+			);
+
+			// ============================================================
+			// 7. VALIDASI DATASET HASIL SP
+			// ============================================================
+
+			if (dsCetak == null)
+			{
+				ShowSweetAlert("Data cetakan tidak ditemukan.");
+				return;
+			}
+
+			if (dsCetak.Tables.Count == 0)
+			{
+				ShowSweetAlert("Data cetakan tidak memiliki result table.");
+				return;
+			}
+
+			DataTable dt = dsCetak.Tables[0];
+
+			if (dt == null || dt.Rows.Count == 0)
+			{
+				ShowSweetAlert("Data cetakan tidak ditemukan.");
+				return;
+			}
+
+			DataRow row = dt.Rows[0];
+
+			// ============================================================
+			// 8. LOAD CRYSTAL REPORT
+			// ============================================================
+
+			using (ReportDocument rprt = new ReportDocument())
+			{
+				string fullReportPath = Server.MapPath(reportPath);
+
+				if (string.IsNullOrWhiteSpace(fullReportPath))
+				{
+					ShowSweetAlert("Report path tidak valid.");
+					return;
+				}
+
+				if (!System.IO.File.Exists(fullReportPath))
+				{
+					ShowSweetAlert(
+						"File report tidak ditemukan: " +
+						reportPath
+					);
+
+					return;
+				}
+
+				rprt.Load(fullReportPath);
+
+				rprt.SetDataSource(dt);
+
+				// ========================================================
+				// 9. SET PARAMETER CRYSTAL
+				//    HANYA JIKA PARAMETER MEMANG ADA
+				// ========================================================
+
+				SetCrystalParameter(
+					rprt,
+					"@no_nasabah",
+					noNasabah
+				);
+
+				SetCrystalParameter(
+					rprt,
+					"@no_rekening",
+					norekening
+				);
+
+				SetCrystalParameter(
+					rprt,
+					"@Kodecabang",
+					SessBranchID
+				);
+
+				// ========================================================
+				// DATA DARI SP
+				// ========================================================
+
+				if (dt.Columns.Contains("nama_nasabah"))
+				{
+					SetCrystalParameter(
+						rprt,
+						"@nama_nasabah",
+						row["nama_nasabah"]
+					);
+				}
+
+				if (dt.Columns.Contains("no_spk"))
+				{
+					SetCrystalParameter(
+						rprt,
+						"@no_pk",
+						row["no_spk"]
+					);
+				}
+
+				if (dt.Columns.Contains("tgl_drop"))
+				{
+					SetCrystalParameter(
+						rprt,
+						"@tgl_drop",
+						row["tgl_drop"]
+					);
+
+					SetCrystalParameter(
+						rprt,
+						"tglDrop",
+						row["tgl_drop"]
+					);
+				}
+
+				if (dt.Columns.Contains("tgl_due"))
+				{
+					SetCrystalParameter(
+						rprt,
+						"@tgl_due",
+						row["tgl_due"]
+					);
+				}
+
+				if (dt.Columns.Contains("jangka"))
+				{
+					SetCrystalParameter(
+						rprt,
+						"@jangka",
+						row["jangka"]
+					);
+
+					SetCrystalParameter(
+						rprt,
+						"hari",
+						row["jangka"]
+					);
+
+					SetCrystalParameter(
+						rprt,
+						"terbilangjangka",
+						Terbilang(row["jangka"])
+					);
+				}
+
+				if (dt.Columns.Contains("plafon"))
+				{
+					SetCrystalParameter(
+						rprt,
+						"@plafon",
+						row["plafon"]
+					);
+
+					SetCrystalParameter(
+						rprt,
+						"terbilangplafon",
+						Terbilang(row["plafon"])
+					);
+				}
+
+				if (dt.Columns.Contains("denda"))
+				{
+					SetCrystalParameter(
+						rprt,
+						"@denda",
+						row["denda"]
+					);
+
+					SetCrystalParameter(
+						rprt,
+						"terbilangdenda",
+						Terbilang(row["denda"])
+					);
+				}
+
+				// ========================================================
+				// PARAMETER YANG BELUM ADA DI SP
+				// ========================================================
+
+				SetCrystalParameter(
+					rprt,
+					"@meterai",
+					0
+				);
+
+				SetCrystalParameter(
+					rprt,
+					"@nm_pnjmn",
+					""
+				);
+
+				SetCrystalParameter(
+					rprt,
+					"@kol",
+					""
+				);
+
+				SetCrystalParameter(
+					rprt,
+					"@usrupd",
+					""
+				);
+
+				SetCrystalParameter(
+					rprt,
+					"@noHp_penjamin",
+					""
+				);
+
+				SetCrystalParameter(
+					rprt,
+					"@AlasanTolak",
+					""
+				);
+
+				SetCrystalParameter(
+					rprt,
+					"@STATE",
+					""
+				);
+
+				// ========================================================
+				// TERBILANG LAINNYA
+				// ========================================================
+
+				if (dt.Columns.Contains("bunga"))
+				{
+					SetCrystalParameter(
+						rprt,
+						"terbilangbunga",
+						Terbilang(row["bunga"])
+					);
+				}
+
+				if (dt.Columns.Contains("biaya_provisi"))
+				{
+					SetCrystalParameter(
+						rprt,
+						"terbilangprovisi",
+						Terbilang(row["biaya_provisi"])
+					);
+				}
+
+				if (dt.Columns.Contains("asuransi"))
+				{
+					SetCrystalParameter(
+						rprt,
+						"terbilangasuransi",
+						Terbilang(row["asuransi"])
+					);
+				}
+
+				if (dt.Columns.Contains("angsuran_bulanan"))
+				{
+					SetCrystalParameter(
+						rprt,
+						"terbilangangsuran",
+						Terbilang(row["angsuran_bulanan"])
+					);
+				}
+
+				// ========================================================
+				// 10. EXPORT
+				// ========================================================
+
+				ReportHelper.ExportPdfInline(
+					rprt,
+					"pdf",
+					Response
+				);
+			}
+		}
+		catch (Exception ex)
+		{
+			string message = ex.Message;
+
+			if (ex.InnerException != null)
+			{
+				message += " | " + ex.InnerException.Message;
+			}
+
+			ShowSweetAlert(message);
+		}
+	}
+	
+	private string Terbilang(object value)
+	{
+		if (value == null || value == DBNull.Value)
+			return "";
+
+		decimal angka;
+
+		if (!decimal.TryParse(
+			value.ToString(),
+			System.Globalization.NumberStyles.Any,
+			System.Globalization.CultureInfo.InvariantCulture,
+			out angka))
+		{
+			return value.ToString();
+		}
+
+		angka = Math.Abs(angka);
+
+		string hasil = TerbilangDecimal(angka);
+
+		if (value.ToString().StartsWith("-"))
+			hasil = "Minus " + hasil;
+
+		return hasil.Trim();
+	}
+
+	private string TerbilangDecimal(decimal angka)
+	{
+		string[] bilangan =
+		{
+			"",
+			"Satu",
+			"Dua",
+			"Tiga",
+			"Empat",
+			"Lima",
+			"Enam",
+			"Tujuh",
+			"Delapan",
+			"Sembilan",
+			"Sepuluh",
+			"Sebelas"
+		};
+
+		if (angka < 12)
+			return bilangan[(int)angka];
+
+		if (angka < 20)
+			return TerbilangDecimal(angka - 10) + " Belas";
+
+		if (angka < 100)
+			return TerbilangDecimal(Math.Floor(angka / 10))
+				+ " Puluh "
+				+ TerbilangDecimal(angka % 10);
+
+		if (angka < 200)
+			return "Seratus " + TerbilangDecimal(angka - 100);
+
+		if (angka < 1000)
+			return TerbilangDecimal(Math.Floor(angka / 100))
+				+ " Ratus "
+				+ TerbilangDecimal(angka % 100);
+
+		if (angka < 2000)
+			return "Seribu " + TerbilangDecimal(angka - 1000);
+
+		if (angka < 1000000)
+			return TerbilangDecimal(Math.Floor(angka / 1000))
+				+ " Ribu "
+				+ TerbilangDecimal(angka % 1000);
+
+		if (angka < 1000000000)
+			return TerbilangDecimal(Math.Floor(angka / 1000000))
+				+ " Juta "
+				+ TerbilangDecimal(angka % 1000000);
+
+		if (angka < 1000000000000)
+			return TerbilangDecimal(Math.Floor(angka / 1000000000))
+				+ " Miliar "
+				+ TerbilangDecimal(angka % 1000000000);
+
+		return TerbilangDecimal(Math.Floor(angka / 1000000000000))
+			+ " Triliun "
+			+ TerbilangDecimal(angka % 1000000000000);
+	}
+
+	private void SetCrystalParameter(
+		ReportDocument report,
+		string parameterName,
+		object value)
+	{
+		try
+		{
+			if (report == null)
+				return;
+
+			if (string.IsNullOrWhiteSpace(parameterName))
+				return;
+
+			foreach (
+				CrystalDecisions.CrystalReports.Engine.ParameterFieldDefinition parameter
+				in report.DataDefinition.ParameterFields)
+			{
+				if (string.Equals(
+					parameter.Name,
+					parameterName,
+					StringComparison.OrdinalIgnoreCase))
+				{
+					report.SetParameterValue(
+						parameterName,
+						value ?? ""
+					);
+
+					return;
+				}
+			}
+
+			// Parameter tidak ada -> jangan panggil SetParameterValue
+			// agar tidak terkena DISP_E_BADINDEX.
+		}
+		catch (Exception ex)
+		{
+			throw new Exception(
+				"Gagal mengisi parameter Crystal '" +
+				parameterName +
+				"': " +
+				ex.Message,
+				ex
+			);
+		}
+	}
+	
+	private void ShowSweetAlert(string message)
+	{
+		string safeMessage = (message ?? "")
+			.Replace("\\", "\\\\")
+			.Replace("'", "\\'")
+			.Replace("\r", "")
+			.Replace("\n", "\\n");
+
+		ScriptManager.RegisterStartupScript(
+			this,
+			this.GetType(),
+			Guid.NewGuid().ToString(),
+			"SweetAlert('" + safeMessage + "');",
+			true
+		);
+	}
 
     protected void Page_Load(object sender, EventArgs e)
     {

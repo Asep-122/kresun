@@ -280,8 +280,15 @@
                                                         <div class="form-group" style="width: 100%;">
                                                             <asp:GridView ID="GRUser" runat="server" CssClass="table table-bordered table-bordered dt-responsive nowrap" OnRowDataBound="GRUser_RowDataBound" OnRowCommand="GRUser_RowCommand" ShowHeaderWhenEmpty="true"
                                                                 AutoGenerateColumns="False">
-                                                                <Columns>
-                                                                     <asp:TemplateField HeaderText="Jenis">
+                                                                <Columns> 
+																 <asp:TemplateField HeaderText="Cabang">
+                                                                        <HeaderStyle CssClass="align-center"></HeaderStyle>
+                                                                        <ItemStyle HorizontalAlign="Left"></ItemStyle>
+                                                                        <ItemTemplate>
+                                                                            <asp:Label ID="lblnamacabang" runat="server" Text='<%#DataBinder.Eval(Container.DataItem, "nama_cabang")%>'></asp:Label>
+                                                                        </ItemTemplate>
+                                                                </asp:TemplateField>
+																 <asp:TemplateField HeaderText="Jenis">
                                                                         <HeaderStyle CssClass="align-center"></HeaderStyle>
                                                                         <ItemStyle HorizontalAlign="Left"></ItemStyle>
                                                                         <ItemTemplate>
@@ -367,7 +374,7 @@
                                                                         <ItemStyle HorizontalAlign="Center"></ItemStyle>
                                                                         <ItemTemplate>
                                                                             <asp:LinkButton ID="lnkEditUser" data-placement="top" data-toggle="tooltip" class="tooltips" data-original-title="Approve Database" runat="server" CommandName="GRUPAPPROVE1" CommandArgument="<%# ((GridViewRow) Container).RowIndex %>"><i class="fa fa-edit"></i>Approve</asp:LinkButton>
-                                                                            <asp:LinkButton ID="LinkButton1" data-placement="top" data-toggle="tooltip" class="tooltips" data-original-title="Approve Cancel" runat="server" CommandName="GRUPAPPROVE2" CommandArgument="<%# ((GridViewRow) Container).RowIndex %>"><i class="fa fa-edit"></i>Cancel</asp:LinkButton>
+                                                                            <asp:LinkButton ID="LinkButton1" data-placement="top" data-toggle="tooltip" class="tooltips" data-original-title="Approve Cancel" runat="server" CommandName="GRUPAPPROVE2" CommandArgument="<%# ((GridViewRow) Container).RowIndex %>"><i class="fa fa-edit"></i>Reject</asp:LinkButton>
                                                                             <asp:LinkButton ID="LinkButton2" data-placement="top" data-toggle="tooltip" class="tooltips" data-original-title="Tolak" runat="server" CommandName="GRUPAPPROVE3" CommandArgument="<%# ((GridViewRow) Container).RowIndex %>"><i class="fa fa-edit"></i>Tolak</asp:LinkButton>
                                                                         </ItemTemplate>
                                                                     </asp:TemplateField>

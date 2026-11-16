@@ -58,29 +58,33 @@ public partial class Report_datafollowupmarket : System.Web.UI.Page
                 ddlProduk.Items.Add("TASPEN");
                 ddlProduk.Items.Add("ASABRI");
 
-                DefaultClass.Global.SqlHelper[] var = new DefaultClass.Global.SqlHelper[3];
-                var[0] = gb.CreateSPParameter("@STATE", ParameterDirection.Input, SqlDbType.VarChar, 50, "ALLAREA", typeof(string));
-                var[1] = gb.CreateSPParameter("@Kdpersh", ParameterDirection.Input, SqlDbType.VarChar, 30, SessKdpersh, typeof(string));
-                var[2] = gb.CreateSPParameter("@KodeUser", ParameterDirection.Input, SqlDbType.VarChar, 30, SessLoginID, typeof(string));
-                //var[3] = gb.CreateSPParameter("@kodekoperasi", ParameterDirection.Input, SqlDbType.VarChar, 15, Koperasi, typeof(string));
+                // DefaultClass.Global.SqlHelper[] var = new DefaultClass.Global.SqlHelper[3];
+                // var[0] = gb.CreateSPParameter("@STATE", ParameterDirection.Input, SqlDbType.VarChar, 50, "ALLAREA", typeof(string));
+                // var[1] = gb.CreateSPParameter("@Kdpersh", ParameterDirection.Input, SqlDbType.VarChar, 30, SessKdpersh, typeof(string));
+                // var[2] = gb.CreateSPParameter("@KodeUser", ParameterDirection.Input, SqlDbType.VarChar, 30, SessLoginID, typeof(string));
+                // //var[3] = gb.CreateSPParameter("@kodekoperasi", ParameterDirection.Input, SqlDbType.VarChar, 15, Koperasi, typeof(string));
 
-                ge.ListDataset = gb.GetDataJustOutPut("BG_GetCabang_Login", var, "constrmf");
-                ge.ListDataset.Tables[0].DefaultView.Sort = "kode_area asc";
-                ddlAreaSena.DataSource = ge.ListDataset.Tables[0].DefaultView.ToTable();
-                ddlAreaSena.DataTextField = "nama";
-                ddlAreaSena.DataValueField = "kode_area";
-                ddlAreaSena.DataBind();
-                ddlAreaSena.Items.Insert(0, new ListItem("Filter Area", "ALL"));
+                // ge.ListDataset = gb.GetDataJustOutPut("BG_GetCabang_Login", var, "constrmf");
+                // ge.ListDataset.Tables[0].DefaultView.Sort = "kode_area asc";
+                // ddlAreaSena.DataSource = ge.ListDataset.Tables[0].DefaultView.ToTable();
+                // ddlAreaSena.DataTextField = "nama";
+                // ddlAreaSena.DataValueField = "kode_area";
+                // ddlAreaSena.DataBind();
+                // ddlAreaSena.Items.Insert(0, new ListItem("Filter Area", "ALL"));
 
-              
+				BindDdlMarketing();
 
 
             }
+			
+			if (string.IsNullOrWhiteSpace(SessLoginID))
+			{
+				Response.Redirect("~/Login.aspx", true);
+			}
         }
         catch (System.Exception X)
         {
             ScriptManager.RegisterStartupScript(this, this.GetType(), "Javascript", "javascript:SweetAlert('" + X.Message.ToString() + "');", true);
-
             //gb.SaveErroLog(X.Message.ToString(), Path.GetFileName(Request.Path), SessLoginID, Server.MapPath("~/ErrorLog/" + "ErrorLog" + DateTime.Now.ToString("MM") + DateTime.Now.ToString("yyyy") + ".xml"));
 
         }
@@ -130,8 +134,6 @@ public partial class Report_datafollowupmarket : System.Web.UI.Page
 
             if (ddlProduk.SelectedValue == "TASPEN")
             {
-                
-
                 BindGridDataFollowUpTaspen();
 
                 pnlFollowUpTaspen.Visible = true;
@@ -139,7 +141,6 @@ public partial class Report_datafollowupmarket : System.Web.UI.Page
             }
             else
             {
-
                 BindGridDataFollowUpAsabri();
 
                 pnlAsabriFollowUp.Visible = true;
@@ -148,13 +149,11 @@ public partial class Report_datafollowupmarket : System.Web.UI.Page
         }
         else
         {
-            
-
             //GenerateDataRekap();
             BindGridDataRekap();
             Pnlrekap.Visible = true;
-
         }
+		
         ScriptManager.RegisterStartupScript(this, this.GetType(), "Javascript", "javascript:jv_openModal_root();", true);
     }
 
@@ -334,69 +333,52 @@ public partial class Report_datafollowupmarket : System.Web.UI.Page
     public void BindGridDataFollowUpAsabri()
     {
         
-        DefaultClass.Global.SqlHelper[] var = new DefaultClass.Global.SqlHelper[6];
+        DefaultClass.Global.SqlHelper[] var = new DefaultClass.Global.SqlHelper[7];
         var[0] = gb.CreateSPParameter("@STATE", ParameterDirection.Input, SqlDbType.VarChar, 50, "BG_ASABRI", typeof(string));
         var[1] = gb.CreateSPParameter("@produk", ParameterDirection.Input, SqlDbType.VarChar, 50, ddlProduk.SelectedValue, typeof(string));
         var[2] = gb.CreateSPParameter("@Marketing", ParameterDirection.Input, SqlDbType.VarChar, 30, ddlMarketing.SelectedValue, typeof(string));
         var[3] = gb.CreateSPParameter("@statusfollow", ParameterDirection.Input, SqlDbType.VarChar, 10, ddlstatusfollow.SelectedValue, typeof(string));
         var[4] = gb.CreateSPParameter("@bulan", ParameterDirection.Input, SqlDbType.VarChar, 10, ddlbulan.SelectedValue, typeof(string));
         var[5] = gb.CreateSPParameter("@tahun", ParameterDirection.Input, SqlDbType.VarChar, 10, ddltahun.SelectedValue, typeof(string));
+        var[6] = gb.CreateSPParameter("@KodeUser", ParameterDirection.Input, SqlDbType.VarChar, 30, SessLoginID, typeof(string));
         ge.ListDataset = gb.GetDataJustOutPut("BG_Get_Data_Report", var, "constrmf");
 
         ge.ListDataset.Tables[0].DefaultView.Sort = "nopens asc";
-
 
         grdAsabriFollowUp.DataSource = ge.ListDataset.Tables[0].DefaultView.ToTable();
         grdAsabriFollowUp.DataBind();
 
         grdAsabriFollowUp.UseAccessibleHeader = true;
-
         grdAsabriFollowUp.HeaderRow.TableSection = TableRowSection.TableHeader;
-
-       
-       
-
-
     }
+	
     public void BindGridDataFollowUpTaspen()
     {
-        DefaultClass.Global.SqlHelper[] var = new DefaultClass.Global.SqlHelper[6];
+        DefaultClass.Global.SqlHelper[] var = new DefaultClass.Global.SqlHelper[7];
         var[0] = gb.CreateSPParameter("@STATE", ParameterDirection.Input, SqlDbType.VarChar, 50, "BG_TASPEN", typeof(string));
         var[1] = gb.CreateSPParameter("@produk", ParameterDirection.Input, SqlDbType.VarChar, 50, ddlProduk.SelectedValue, typeof(string));
         var[2] = gb.CreateSPParameter("@Marketing", ParameterDirection.Input, SqlDbType.VarChar, 30, ddlMarketing.SelectedValue, typeof(string));
         var[3] = gb.CreateSPParameter("@statusfollow", ParameterDirection.Input, SqlDbType.VarChar, 10, ddlstatusfollow.SelectedValue, typeof(string));
         var[4] = gb.CreateSPParameter("@bulan", ParameterDirection.Input, SqlDbType.VarChar, 10, ddlbulan.SelectedValue, typeof(string));
         var[5] = gb.CreateSPParameter("@tahun", ParameterDirection.Input, SqlDbType.VarChar, 10, ddltahun.SelectedValue, typeof(string));
+        var[6] = gb.CreateSPParameter("@KodeUser", ParameterDirection.Input, SqlDbType.VarChar, 30, SessLoginID, typeof(string));
         ge.ListDataset = gb.GetDataJustOutPut("BG_Get_Data_Report", var, "constrmf");
 
         ge.ListDataset.Tables[0].DefaultView.Sort = "notas asc";
-
 
         grdFollowUpTaspen.DataSource = ge.ListDataset.Tables[0].DefaultView.ToTable();
         grdFollowUpTaspen.DataBind();
 
         grdFollowUpTaspen.UseAccessibleHeader = true;
-
         grdFollowUpTaspen.HeaderRow.TableSection = TableRowSection.TableHeader;
-
-
-
     }
-
 
     //public void GenerateDataRekap()
     //{
-
     //    string query;
-
     //    query = "SELECT * FROM generate_rekap_kunjungan('" + ddlbulan.SelectedValue + "','" + ddltahun.SelectedValue + "','" + ddlCabangSena.SelectedValue + "','ALL','" + SessLoginID + "')";
     //    DataTable dt = GetData(query);
-
-
-
-
     //}
-
 
     public void BindGridDataRekap()
     {
@@ -420,49 +402,65 @@ public partial class Report_datafollowupmarket : System.Web.UI.Page
 
         GrdReport.HeaderRow.TableSection = TableRowSection.TableHeader;
 
-
-
-       
-
     }
 
  
-    protected void ddlAreaSena_SelectedIndexChanged(object sender, EventArgs e)
-    {
+    // protected void ddlAreaSena_SelectedIndexChanged(object sender, EventArgs e)
+    // {
+        // var datamarket = "";
+		// datamarket = SessLoginID;
 
+        // DefaultClass.Global.SqlHelper[] var = new DefaultClass.Global.SqlHelper[5];
+        // var[0] = gb.CreateSPParameter("@STATE", ParameterDirection.Input, SqlDbType.VarChar, 50, "BAHAN", typeof(string));
+        // var[1] = gb.CreateSPParameter("@Kdpersh", ParameterDirection.Input, SqlDbType.VarChar, 30, SessKdpersh, typeof(string));
+        // var[2] = gb.CreateSPParameter("@Produk", ParameterDirection.Input, SqlDbType.VarChar, 30, ddlProduk.SelectedValue, typeof(string));
+        // var[3] = gb.CreateSPParameter("@kodekoperasi", ParameterDirection.Input, SqlDbType.VarChar, 15, ddlAreaSena.SelectedValue, typeof(string));
+        // var[4] = gb.CreateSPParameter("@Marketing", ParameterDirection.Input, SqlDbType.VarChar, 30, datamarket, typeof(string));
+		
+        // ge.ListDataset = gb.GetDataJustOutPut("BG_Get_Data_Report", var, "constrmf");
+        // ge.ListDataset.Tables[0].DefaultView.Sort = "username asc";
+		
+        // ddlMarketing.DataSource = ge.ListDataset.Tables[0].DefaultView.ToTable();
+		
+        // ddlMarketing.DataTextField = "name";
+        // ddlMarketing.DataValueField = "username";
+		
+        // ddlMarketing.DataBind();
+        // ddlMarketing.Items.Insert(0, new ListItem("Pilih Marketing", "ALL"));
+		
+        // ddlMarketing.Enabled = true;
+    // }
+	
+	private void BindDdlMarketing()
+	{
         var datamarket = "";
+		datamarket = SessLoginID;
 
-      
-            datamarket = SessLoginID;
-      
-
-        DefaultClass.Global.SqlHelper[] var = new DefaultClass.Global.SqlHelper[5];
+        DefaultClass.Global.SqlHelper[] var = new DefaultClass.Global.SqlHelper[4];
         var[0] = gb.CreateSPParameter("@STATE", ParameterDirection.Input, SqlDbType.VarChar, 50, "BAHAN", typeof(string));
         var[1] = gb.CreateSPParameter("@Kdpersh", ParameterDirection.Input, SqlDbType.VarChar, 30, SessKdpersh, typeof(string));
         var[2] = gb.CreateSPParameter("@Produk", ParameterDirection.Input, SqlDbType.VarChar, 30, ddlProduk.SelectedValue, typeof(string));
-        var[3] = gb.CreateSPParameter("@kodekoperasi", ParameterDirection.Input, SqlDbType.VarChar, 15, ddlAreaSena.SelectedValue, typeof(string));
-        var[4] = gb.CreateSPParameter("@Marketing", ParameterDirection.Input, SqlDbType.VarChar, 30, datamarket, typeof(string));
+        //var[3] = gb.CreateSPParameter("@kodekoperasi", ParameterDirection.Input, SqlDbType.VarChar, 15, ddlAreaSena.SelectedValue, typeof(string));
+        var[3] = gb.CreateSPParameter("@Marketing", ParameterDirection.Input, SqlDbType.VarChar, 30, datamarket, typeof(string));
+		
         ge.ListDataset = gb.GetDataJustOutPut("BG_Get_Data_Report", var, "constrmf");
         ge.ListDataset.Tables[0].DefaultView.Sort = "username asc";
+		
         ddlMarketing.DataSource = ge.ListDataset.Tables[0].DefaultView.ToTable();
+		
         ddlMarketing.DataTextField = "name";
         ddlMarketing.DataValueField = "username";
+		
         ddlMarketing.DataBind();
         ddlMarketing.Items.Insert(0, new ListItem("Pilih Marketing", "ALL"));
+		
         ddlMarketing.Enabled = true;
-
-    }
+	}
+	
     //protected void ddlCabangSena_SelectedIndexChanged(object sender, EventArgs e)
     //{
 
-
-       
-
-
-
     //}
-
- 
 
     protected void btndetail_Click(object sender, EventArgs e)
     {

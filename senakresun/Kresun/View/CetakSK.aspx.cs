@@ -145,10 +145,14 @@ public partial class Kresun_View_CetakSK : System.Web.UI.Page
 
                 rprt.SetParameterValue("terbilangplafon", gb.Terbilang(decimal.Parse(HDPlafon.Value)));
                 rprt.SetParameterValue("terbilangangsuran", gb.Terbilang(decimal.Parse(ge.ListDataTable.Rows[0][12].ToString())));
-                rprt.SetParameterValue("nipbendahara", txtnipbendahara.Text);
-                rprt.SetParameterValue("namabendahara", txtbendahara.Text);
-                rprt.SetParameterValue("nipkabis", txtnipkabis.Text);
-                rprt.SetParameterValue("namakabis", txtkabis.Text);
+                //rprt.SetParameterValue("nipbendahara", txtnipbendahara.Text);
+                //rprt.SetParameterValue("namabendahara", txtbendahara.Text);
+                //rprt.SetParameterValue("nipkabis", txtnipkabis.Text);
+                //rprt.SetParameterValue("namakabis", txtkabis.Text);
+                rprt.SetParameterValue("nipbendahara", "");
+                rprt.SetParameterValue("namabendahara", "");
+                rprt.SetParameterValue("nipkabis", "");
+                rprt.SetParameterValue("namakabis", "");
 
                 Response.ClearContent();
                 Response.ClearHeaders();

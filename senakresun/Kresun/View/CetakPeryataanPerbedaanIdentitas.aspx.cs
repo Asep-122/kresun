@@ -118,7 +118,8 @@ public partial class Kresun_View_CetakPeryataanPerbedaanIdentitas : System.Web.U
                 }
                 else
                 {
-                    ScriptManager.RegisterStartupScript(this, this.GetType(), "Javascript", "javascript:SweetAlert('Tidak Tersedia Untuk Sumber Dana Ini');", true);
+					rprt.Load(Server.MapPath("~/Kresun/Report/SuratPernyataanPerbedaanIdentitas.rpt"));
+                    // ScriptManager.RegisterStartupScript(this, this.GetType(), "Javascript", "javascript:SweetAlert('Tidak Tersedia Untuk Sumber Dana Ini');", true);
                 }
 
 

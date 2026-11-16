@@ -116,6 +116,7 @@
                                                         <asp:ListItem Value="3">Export PDF</asp:ListItem>
                                                         <asp:ListItem Value="4">Export Excel</asp:ListItem>
                                                         <asp:ListItem Value="5">Export CSV</asp:ListItem>
+                                                        <asp:ListItem Value="6">Custom Excel</asp:ListItem>
                                                 </asp:DropDownList> 
                                     </div>
                                     <div class="form-group col-md-8">

@@ -161,7 +161,25 @@ public partial class AR_Process_PermohonanPinjamanKreditApprovalBank: System.Web
     {
         try
         {
-            var SP = ddlproduk.SelectedValue == "5" ? "CL_Trn_KP_Insert_Cair_Kresun_tht" : "CL_Trn_KP_Insert_Cair_Kresun";
+            var SP = string.Empty;
+            var rate = string.Empty;
+
+            if (ddlproduk.SelectedValue == "5")
+            {
+                SP = "CL_Trn_KP_Insert_Cair_Kresun_tht";
+                rate = txtratebungapinjaman.Text;
+            }
+            else if (ddlproduk.SelectedValue == "1" && ddlkategori.SelectedValue == "B")
+            {
+                SP = "CL_Trn_KP_Insert_Cair_Kresun_prapen";
+                rate = txtratebungaefektif.Text;
+            }
+            else
+            {
+                SP = "CL_Trn_KP_Insert_Cair_Kresun";
+                rate = txtratebungaefektif.Text;
+
+            }
 
             DefaultClass.Global.SqlHelper[] var88 = new DefaultClass.Global.SqlHelper[18];
             var88[0] = gb.CreateSPParameter("@userlogin", ParameterDirection.Input, SqlDbType.VarChar, 30, SessLoginID, typeof(string));
@@ -173,7 +191,19 @@ public partial class AR_Process_PermohonanPinjamanKreditApprovalBank: System.Web
             var88[6] = gb.CreateSPParameter("@ErrMsg", ParameterDirection.Output, SqlDbType.VarChar, 8000, ParameterDirection.Output, typeof(string));
             var88[7] = gb.CreateSPParameter("@AngsuranPerbulanSena", ParameterDirection.Input, SqlDbType.Money, 0, txtangsuran.Text, typeof(decimal));
             var88[8] = gb.CreateSPParameter("@AngsuranPerbulanBank", ParameterDirection.Input, SqlDbType.Money, 0, txtangsuranperbulanbank.Text, typeof(string));
-            var88[9] = gb.CreateSPParameter("@BungaSena", ParameterDirection.Input, SqlDbType.Float, 0, float.Parse(txtratebungapinjaman.Text), typeof(float));
+            double nilaiRate = double.Parse(
+                rate,
+                System.Globalization.CultureInfo.GetCultureInfo("id-ID")
+            );
+
+            var88[9] = gb.CreateSPParameter(
+                "@BungaSena",
+                ParameterDirection.Input,
+                SqlDbType.Float,
+                0,
+                nilaiRate,
+                typeof(double)
+            );
             var88[10] = gb.CreateSPParameter("@BungaBank", ParameterDirection.Input, SqlDbType.Float, 0, float.Parse(txtbungabank.Text), typeof(float));
             var88[11] = gb.CreateSPParameter("@jangkasena", ParameterDirection.Input, SqlDbType.Int, 0, int.Parse(ddljangkawaktu.SelectedValue), typeof(int));
             var88[12] = gb.CreateSPParameter("@provisibankrp", ParameterDirection.Input, SqlDbType.Money, 0, txtprovisitf.Text, typeof(string));
@@ -2731,6 +2761,7 @@ public partial class AR_Process_PermohonanPinjamanKreditApprovalBank: System.Web
                         ddlpropinsiktp.SelectedValue = ge.ListDataset.Tables[0].Rows[0]["provinsi_ktp"].ToString();
                         txtkecamatanktp.Text = ge.ListDataset.Tables[0].Rows[0]["kecamatan_ktp"].ToString();
                         txtkotaktp.Text = ge.ListDataset.Tables[0].Rows[0]["kabupaten"].ToString();
+                        txtkabupatenktp.Text = ge.ListDataset.Tables[0].Rows[0]["kabupaten"].ToString();
                         txttempatlahirktp.Text = ge.ListDataset.Tables[0].Rows[0]["tempat_lahir"].ToString();
                         txttgllahirktp.Text = string.Format("{0:dd/MM/yyyy}", DateTime.Parse(ge.ListDataset.Tables[0].Rows[0]["tanggal_lahir"].ToString())); //ge.ListDataset.Tables[0].Rows[0]["tanggal_lahir"].ToString();
                         txtnoidentitasktp.Text = ge.ListDataset.Tables[0].Rows[0]["no_identitas"].ToString();
@@ -2743,6 +2774,7 @@ public partial class AR_Process_PermohonanPinjamanKreditApprovalBank: System.Web
                         txtjenisusahaKtp.Text = ge.ListDataset.Tables[0].Rows[0]["jenisusaha"].ToString();
 
                         txtusiajthtempo.Text = ge.ListDataset.Tables[0].Rows[0]["usiajatuhtempo"].ToString();
+                        txttglterbitidentitasktp.Text = string.Format("{0:dd-MMMM-yyy}", DateTime.Parse((ge.ListDataset.Tables[0].Rows[0]["tanggal_terbit_identitas"].ToString())));
 
 
                         //ddlPekerjaan.SelectedValue = ge.ListDataset.Tables[0].Rows[0]["pekerjaan_penjamin"].ToString();
@@ -2946,16 +2978,8 @@ public partial class AR_Process_PermohonanPinjamanKreditApprovalBank: System.Web
                         rtjangkawaktu = ge.ListDataset.Tables[0].Rows[0]["permohonan_jangka_bulan"].ToString();
                         kodematerai = ge.ListDataset.Tables[0].Rows[0]["materai"].ToString();
                         AngsuranDimukaAsuransi = ge.ListDataset.Tables[0].Rows[0]["angsuranmukaasuransi"].ToString();
-                        if (ge.ListDataset.Tables[0].Rows[0]["MutasiKantorBayar"].ToString() == "" || ge.ListDataset.Tables[0].Rows[0]["MutasiKantorBayar"].ToString() == "Tidak")
-                        {
-                            ddlmutasikantorbayar.SelectedValue = "0";
+                        ddlmutasikantorbayar.SelectedValue = ge.ListDataset.Tables[0].Rows[0]["MutasiKantorBayar"].ToString();
 
-                        }
-                        else
-                        {
-
-                            ddlmutasikantorbayar.SelectedValue = "1";
-                        }
                         ddlAO.SelectedValue = ge.ListDataset.Tables[0].Rows[0]["kodeao"].ToString();
                         ddlnonao.SelectedValue = ge.ListDataset.Tables[0].Rows[0]["kodenonao"].ToString();
                         //InsertCombo();
@@ -3076,7 +3100,7 @@ public partial class AR_Process_PermohonanPinjamanKreditApprovalBank: System.Web
                                           .ToString()
                                           .Replace(".", ",");
                         ddlprovisi.SelectedValue = provisi;
-                        ddlangsurandimuka.SelectedValue = txtangsurandimukakali.Text;
+                        ddlangsurandimuka.SelectedValue = ge.ListDataset.Tables[0].Rows[0]["angsuranmukaangsuran"].ToString();
                         ddlangsurandimukablokir.SelectedValue = txtangsuranblokirkali.Text;
                         txtmateraipcs.Text = kodematerai;
 
@@ -3147,7 +3171,7 @@ public partial class AR_Process_PermohonanPinjamanKreditApprovalBank: System.Web
 
                         ge.ListDataset = gb.GetDataJustOutPut("KP_MASTER_PERMOHONAN_NEW", var, "constrmf");
 
-                        DefaultClass.Global.SqlHelper[] varSD = new DefaultClass.Global.SqlHelper[10];
+                        DefaultClass.Global.SqlHelper[] varSD = new DefaultClass.Global.SqlHelper[11];
                         varSD[0] = gb.CreateSPParameter("@kdpersh", ParameterDirection.Input, SqlDbType.VarChar, 10, SessKdpersh, typeof(string));
                         varSD[1] = gb.CreateSPParameter("@jangka", ParameterDirection.Input, SqlDbType.Int, 0, int.Parse(ddljangkawaktu.SelectedValue), typeof(int));
                         varSD[2] = gb.CreateSPParameter("@statuspensiun", ParameterDirection.Input, SqlDbType.Int, 0, int.Parse(ddlpensiun.SelectedValue), typeof(int));
@@ -3158,6 +3182,7 @@ public partial class AR_Process_PermohonanPinjamanKreditApprovalBank: System.Web
                         varSD[7] = gb.CreateSPParameter("@ErrMsg", ParameterDirection.Output, SqlDbType.VarChar, 8000, ParameterDirection.Output, typeof(string));
                         varSD[8] = gb.CreateSPParameter("@plafon", ParameterDirection.Input, SqlDbType.Money, 0, txtplafon.Text, typeof(decimal));
                         varSD[9] = gb.CreateSPParameter("@umur", ParameterDirection.Input, SqlDbType.VarChar, 0, txtusiapinjaman.Text, typeof(string));
+                        varSD[10] = gb.CreateSPParameter("@idPermohonan", ParameterDirection.Input, SqlDbType.VarChar, 0, txtidpermohonan.Text, typeof(string));
                         ge.ListDataset = gb.GetDataJustOutPut("KP_MASTER_PERMOHONAN_NEW", varSD, "constrmf");
                         float bungabank = 0;
                         decimal angsuranperbulanbank = 0;
@@ -3345,18 +3370,10 @@ public partial class AR_Process_PermohonanPinjamanKreditApprovalBank: System.Web
                     txtangsurandimukakali.Text = string.Format("{0:N0}", decimal.Parse(ge.ListDataset.Tables[0].Rows[0]["AngsDimukaKali"].ToString()));
                     txtangdimukaasuransikali.Text = string.Format("{0:N0}", decimal.Parse(ge.ListDataset.Tables[0].Rows[0]["angsdimukaasuransi"].ToString()));
 
-                    if (ge.ListDataset.Tables[0].Rows[0]["MutasiKantorBayar"].ToString()=="" || ge.ListDataset.Tables[0].Rows[0]["MutasiKantorBayar"].ToString()== "Tidak")
-                    {
-                        ddlmutasikantorbayar.SelectedValue = "0";
+                    ddlmutasikantorbayar.SelectedValue = ge.ListDataset.Tables[0].Rows[0]["MutasiKantorBayar"].ToString();
 
-                    }
-                    else
-                    {
 
-                        ddlmutasikantorbayar.SelectedValue = "1";
-                    }
-                    
-                   
+
 
                     DefaultClass.Global.SqlHelper[] varx = new DefaultClass.Global.SqlHelper[4];
                     varx[0] = gb.CreateSPParameter("@STATE", ParameterDirection.Input, SqlDbType.VarChar, 50, "LISTPROVISI", typeof(string));
@@ -3391,7 +3408,7 @@ public partial class AR_Process_PermohonanPinjamanKreditApprovalBank: System.Web
                     ddlmaterai.SelectedValue = "2";
                     ddlmaterai_SelectedIndexChanged(sender, e);
                     DdlAngsurandimuka();
-                    ddlangsurandimuka.SelectedValue = txtangsurandimukakali.Text;
+                    ddlangsurandimuka.SelectedValue = ge.ListDataset.Tables[0].Rows[0]["angsuranmukaangsuran"].ToString();
                     ddlangsurandimukablokir.SelectedValue = txtangsuranblokirkali.Text;
                     //PersenAngsuran();
                     //PersenSisaGaji();
@@ -3649,7 +3666,7 @@ public partial class AR_Process_PermohonanPinjamanKreditApprovalBank: System.Web
             decimal hitung = 10000;
             decimal x = 0;
             ddlmaterai.Items.Clear();
-            for (int i = 1; i <= 5; i++)
+            for (int i = 1; i <= 20; i++)
             {
                 x = i * hitung;
                 ddlmaterai.Items.Add(new ListItem(x.ToString(), i.ToString()));
@@ -3676,7 +3693,7 @@ public partial class AR_Process_PermohonanPinjamanKreditApprovalBank: System.Web
 
 
             ddlangsurandimuka.Items.Clear();
-            for (int i = 1; i <= 30; i++)
+            for (int i = 1; i <= 300; i++)
             {
                 ddlangsurandimuka.Items.Add(new ListItem(i.ToString(), i.ToString()));
 
@@ -3684,7 +3701,7 @@ public partial class AR_Process_PermohonanPinjamanKreditApprovalBank: System.Web
             ddlangsurandimuka.Items.Insert(0, new ListItem("Pilih Angsuran Dimuka Angsuran", "0"));
 
             ddlangsurandimukablokir.Items.Clear();
-            for (int i = 1; i <= 30; i++)
+            for (int i = 1; i <= 300; i++)
             {
                 ddlangsurandimukablokir.Items.Add(new ListItem(i.ToString(), i.ToString()));
 
@@ -3692,7 +3709,7 @@ public partial class AR_Process_PermohonanPinjamanKreditApprovalBank: System.Web
             ddlangsurandimukablokir.Items.Insert(0, new ListItem("Pilih Angsuran Blokir", "0"));
 
             ddlangsurandimukaasuransi.Items.Clear();
-            for (int i = 1; i <= 30; i++)
+            for (int i = 1; i <= 300; i++)
             {
                 ddlangsurandimukaasuransi.Items.Add(new ListItem(i.ToString(), i.ToString()));
 
@@ -3707,6 +3724,7 @@ public partial class AR_Process_PermohonanPinjamanKreditApprovalBank: System.Web
         }
         return ddlangsurandimuka.Text;
     }
+
 
     protected void ddlkantorbayar_SelectedIndexChanged(object sender, EventArgs e)
     {

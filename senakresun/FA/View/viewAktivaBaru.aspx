@@ -1,4 +1,5 @@
 ﻿<%@ Page Language="C#" AutoEventWireup="true" CodeFile="viewAktivaBaru.aspx.cs" Inherits="Report_viewAktivaBaru" %>
+
 <%@ Register Assembly="AjaxControlToolkit" Namespace="AjaxControlToolkit" TagPrefix="ajaxToolkit" %>
 <!DOCTYPE html>
 
@@ -15,17 +16,17 @@
     <meta content="Coderthemes" name="author" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
 
-        <!-- App icon -->
-        <link rel="shortcut icon" href="../../assets/images/icon.ico"/>
+    <!-- App icon -->
+    <link rel="shortcut icon" href="../../assets/images/icon.ico" />
 
 
 
- <!-- Plugins css-->
-            <link rel="stylesheet" href="../../plugins/tooltipster/tooltipster.bundle.min.css" />
-            <link href="../../plugins/sweet-alert/sweetalert2.min.css" rel="stylesheet" type="text/css" />
-            <link href="../../plugins/jquery-toastr/jquery.toast.min.css" rel="stylesheet" />
+    <!-- Plugins css-->
+    <link rel="stylesheet" href="../../plugins/tooltipster/tooltipster.bundle.min.css" />
+    <link href="../../plugins/sweet-alert/sweetalert2.min.css" rel="stylesheet" type="text/css" />
+    <link href="../../plugins/jquery-toastr/jquery.toast.min.css" rel="stylesheet" />
 
-            <!-- Plugins css-->
+    <!-- Plugins css-->
     <link href="../../plugins/bootstrap-select/css/bootstrap-select.min.css" rel="stylesheet" />
 
 
@@ -36,34 +37,33 @@
 
 
 
-      <link href="../../plugins/bootstrap-tagsinput/css/bootstrap-tagsinput.css" rel="stylesheet" />
-        <link href="../../plugins/select2/css/select2.min.css" rel="stylesheet" type="text/css" />
-        <link rel="stylesheet" href="../../plugins/switchery/switchery.min.css" />
-    
+    <link href="../../plugins/bootstrap-tagsinput/css/bootstrap-tagsinput.css" rel="stylesheet" />
+    <link href="../../plugins/select2/css/select2.min.css" rel="stylesheet" type="text/css" />
+    <link rel="stylesheet" href="../../plugins/switchery/switchery.min.css" />
+
 
     <!-- App css -->
     <link href="../../assets/css/bootstrap.min.css" rel="stylesheet" type="text/css" />
     <link href="../../assets/css/icons.css" rel="stylesheet" type="text/css" />
     <link href="../../assets/css/style.css" rel="stylesheet" type="text/css" />
     <script src="../../assets/js/modernizr.min.js"></script>
-        <!-- jQuery  -->
+    <!-- jQuery  -->
     <script src="../../Javascript/jquery-1.12.0.min.js"></script>
     <script src="../../assets/js/popper.min.js"></script>
     <script src="../../assets/js/bootstrap.min.js"></script>
     <script src="../../assets/js/waves.js"></script>
     <script src="../../assets/js/jquery.slimscroll.js"></script>
 
-  <!-- jQuery  -->
+    <!-- jQuery  -->
     <script src="../../Javascript/jquery-1.12.0.min.js"></script>
-   
+
     <%--<script src="../assets/js/bootstrap.min.js"></script>--%>
-  
+
 
     <script src="../../Javascript/jquery-ui.js"></script>
 
     <style type="text/css">
-       .modalPopup
-        {           
+        .modalPopup {
             position: fixed;
             z-index: 999;
             height: 100%;
@@ -74,8 +74,8 @@
             opacity: 0.6;
             -moz-opacity: 0.8;
         }
-               .xcenter
-        {
+
+        .xcenter {
             z-index: 1000;
             margin: 300px auto;
             padding: 10px;
@@ -86,6 +86,7 @@
             opacity: 1;
             -moz-opacity: 1;
         }
+
         .ui-autocomplete {
             max-height: 500px;
             overflow-y: auto;
@@ -98,14 +99,14 @@
         * html .ui-autocomplete {
             height: 500px;
         }
+
         .ui-autocomplete-loading {
             background: white url("../assets/images/Cube-1s-30px.gif") right center no-repeat;
         }
+    </style>
 
-        </style>
 
-
-  <script type="text/javascript">
+    <script type="text/javascript">
 
         function jv_openModal_root() {
             setTimeout(function () { $('#lnkopenGroup').click(); $("div").remove(".tooltip"); window.top.cekResize(); }, 200);
@@ -122,52 +123,52 @@
                         confirmButtonClass: 'btn btn-confirm mt-2'
                     }
                 ).then(function () {
-                    }).catch(swal.noop)
+                }).catch(swal.noop)
             }, 100);
 
         }
 
         $(document).ready(InIEvent);
-      function InIEvent() {
-              $('#datatable').DataTable();
+        function InIEvent() {
+            $('#datatable').DataTable();
 
-                //Buttons examples
-                var table = $('#Grdtagihank').DataTable({
-                    lengthChange: false,
-                    buttons: ['copy', 'excel', 'pdf']
-          });
-                      
-                //var table = $('#GRData').DataTable({
-                //    lengthChange: false,
-                //    buttons: ['copy', 'excel', 'pdf']
-                //});
-                // Key Tables
+            //Buttons examples
+            var table = $('#Grdtagihank').DataTable({
+                lengthChange: false,
+                buttons: ['copy', 'excel', 'pdf']
+            });
 
-                $('#key-table').DataTable({
-                    keys: true
-                });
+            //var table = $('#GRData').DataTable({
+            //    lengthChange: false,
+            //    buttons: ['copy', 'excel', 'pdf']
+            //});
+            // Key Tables
 
-                // Responsive Datatable
-                $('#responsive-datatable').DataTable();
+            $('#key-table').DataTable({
+                keys: true
+            });
 
-                // Multi Selection Datatable
-                $('#selection-datatable').DataTable({
-                    select: {
-                        style: 'multi'
-                    }
-          });
+            // Responsive Datatable
+            $('#responsive-datatable').DataTable();
 
-                   table.buttons().container().appendTo('#Grdtagihank_wrapper .col-md-6:eq(0)');
-           
+            // Multi Selection Datatable
+            $('#selection-datatable').DataTable({
+                select: {
+                    style: 'multi'
+                }
+            });
 
-      
+            table.buttons().container().appendTo('#Grdtagihank_wrapper .col-md-6:eq(0)');
+
+
+
             $("div").remove(".tooltip");
             $.getScript("../../assets/js/jquery.core.js");
 
             $('#LnkAdd, #lnkCari, #lnkSaveGR,#btnsearch').tooltipster({
                 animation: 'grow'
             });
-                $('.selectpicker').selectpicker();
+            $('.selectpicker').selectpicker();
             document.onclick = function (event) {
                 // Compensate for IE<9's non-standard event model
                 //
@@ -185,19 +186,19 @@
 
                 }
             };
-                        $('#txtTglL').datepicker({
+            $('#txtTglL').datepicker({
                 format: 'dd-mm-yyyy',
                 autoclose: true,
                 todayHighlight: true
-          });
+            });
 
             $('#txtTglLto').datepicker({
                 format: 'dd-mm-yyyy',
                 autoclose: true,
                 todayHighlight: true
             });
-          
-        
+
+
 
             $(function () {
                 var table = $('#Grdtagihank').dataTable({
@@ -211,8 +212,8 @@
 
 
 
-          });
-  
+            });
+
             $(".dataTables_scrollHeadInner").css({ "width": "100%" });
 
             $(".table ").css({ "width": "100%" });
@@ -228,36 +229,36 @@
         <asp:ScriptManager ID="ScriptManager1" runat="server"></asp:ScriptManager>
 
         <script type="text/javascript">
-        Sys.WebForms.PageRequestManager.getInstance().add_endRequest(InIEvent);
-        var prm = Sys.WebForms.PageRequestManager.getInstance();
-        prm.add_beginRequest(BeginRequestHandler);
-        prm.add_endRequest(EndRequestHandler);
-        function BeginRequestHandler(sender, args) {
-        //Shows the modal popup - the update progress
-        //alert("1");
-        var popup = $find('<%= modalPopup.ClientID %>');
-        if (popup != null) {
-        popup.show();
-        }
-        }
-        function EndRequestHandler(sender, args) {
-        //Hide the modal popup - the update progress
-        //alert("2");
-        var popup = $find('<%= modalPopup.ClientID %>');
-        if (popup != null) {
-        popup.hide();
-        }
-        }
+            Sys.WebForms.PageRequestManager.getInstance().add_endRequest(InIEvent);
+            var prm = Sys.WebForms.PageRequestManager.getInstance();
+            prm.add_beginRequest(BeginRequestHandler);
+            prm.add_endRequest(EndRequestHandler);
+            function BeginRequestHandler(sender, args) {
+                //Shows the modal popup - the update progress
+                //alert("1");
+                var popup = $find('<%= modalPopup.ClientID %>');
+                if (popup != null) {
+                    popup.show();
+                }
+            }
+            function EndRequestHandler(sender, args) {
+                //Hide the modal popup - the update progress
+                //alert("2");
+                var popup = $find('<%= modalPopup.ClientID %>');
+                if (popup != null) {
+                    popup.hide();
+                }
+            }
         </script>
         <asp:UpdateProgress ID="UpdateProgress" runat="server">
-<ProgressTemplate>
-<div class="xcenter">
-<asp:Image ID="Image1" ImageUrl="../../assets/images/loadx.gif" AlternateText="Processing" runat="server" Width="136px"/>
-</div>
-</ProgressTemplate>
-</asp:UpdateProgress>
-<ajaxToolkit:ModalPopupExtender ID="modalPopup" runat="server" TargetControlID="UpdateProgress"
-PopupControlID="UpdateProgress" BackgroundCssClass="modalPopup" />
+            <ProgressTemplate>
+                <div class="xcenter">
+                    <asp:Image ID="Image1" ImageUrl="../../assets/images/loadx.gif" AlternateText="Processing" runat="server" Width="136px" />
+                </div>
+            </ProgressTemplate>
+        </asp:UpdateProgress>
+        <ajaxToolkit:ModalPopupExtender ID="modalPopup" runat="server" TargetControlID="UpdateProgress"
+            PopupControlID="UpdateProgress" BackgroundCssClass="modalPopup" />
         <asp:UpdatePanel ID="UpdatePanel1" runat="server" UpdateMode="Conditional">
             <ContentTemplate>
                 <div class="container-fluid">
@@ -271,122 +272,122 @@ PopupControlID="UpdateProgress" BackgroundCssClass="modalPopup" />
                                         <div class="row">
                                             <div class="col-md-12">
                                                 <div class="card-box">
-                                                 
 
-                                                       <div class="form-group row">
-                                                                        <label for="inputpid" class="col-3 col-form-label">Pilih Periode</label>
-                                                                        <div class="col-9">
 
-                                                                            <div class="form-row">
-                                            <div class="form-group col-md-4">
-                                                <label for="inputCity" class="col-form-label">Periode</label>
-                                                <asp:DropDownList ID="ddlSP" Enabled="false" runat="server" AutoPostBack="true" CssClass="form-control" data-style="btn-custom" OnSelectedIndexChanged="ddlsp_SelectedIndexChanged">
-                                                    <asp:ListItem Value="1">Januari</asp:ListItem>
-                                                    <asp:ListItem Value="2">Februari</asp:ListItem>
-                                                    <asp:ListItem Value="3">March</asp:ListItem>
-                                                    <asp:ListItem Value="4">April</asp:ListItem>
-                                                    <asp:ListItem Value="5">May</asp:ListItem>
-                                                    <asp:ListItem Value="6">June</asp:ListItem>
-                                                    <asp:ListItem Value="7">July</asp:ListItem>
-                                                    <asp:ListItem Value="8">Agustus</asp:ListItem>
-                                                    <asp:ListItem Value="9">September</asp:ListItem>
-                                                    <asp:ListItem Value="10">October</asp:ListItem>
-                                                    <asp:ListItem Value="11">November</asp:ListItem>
-                                                    <asp:ListItem Value="12">December</asp:ListItem>
-                                                </asp:DropDownList>
-                                            </div>
-                                            <div class="form-group col-md-4">
-                                                <label for="inputState" class="col-form-label">This Month From</label>
-                                                <asp:TextBox ID="txtStart" Enabled="false" CssClass="form-control" runat="server" Type="date" ></asp:TextBox>
-                                            </div>
-                                            <div class="form-group col-md-4">
-                                                <label for="inputZip" class="col-form-label">This Month To</label>
-                                                <asp:TextBox ID="txtEnd" Enabled="false" CssClass="form-control" runat="server" Type="date" ></asp:TextBox>
-                                            </div>
-                                        </div>
-                                          
-                                                                                                                                                  
-                                                                        </div>
-                                                                    </div>
-                                                              
-                                                                    <div class="form-group row">
-                                                                        <label for="inputpid" class="col-3 col-form-label">Pilih Golongan</label>
-                                                                        <div class="col-9">
-                                                                            <asp:DropDownList ID="ddlgolongan" runat="server" CssClass="selectpicker show-tick" data-style="btn-custom" >
-                                                                            <asp:ListItem  Selected="True" Value="ALL">Semua Golongan</asp:ListItem>
-                                                                            <asp:ListItem  Value="1">Bangunan</asp:ListItem>
-                                                                            <asp:ListItem Value="2">Bukan Bangunan</asp:ListItem>            
+                                                    <div class="form-group row">
+                                                        <label for="inputpid" class="col-3 col-form-label">Pilih Periode</label>
+                                                        <div class="col-9">
 
-                                                                            <%--<asp:ListItem Value="3">Anggota WO</asp:ListItem>--%>   
-                                                                            </asp:DropDownList>
-                                                                                                                                                  
-                                                                        </div>
-                                                                    </div>
+                                                            <div class="form-row">
+                                                                <div class="form-group col-md-4">
+                                                                    <label for="inputCity" class="col-form-label">Periode</label>
+                                                                    <asp:DropDownList ID="ddlSP" Enabled="false" runat="server" AutoPostBack="true" CssClass="form-control" data-style="btn-custom" OnSelectedIndexChanged="ddlsp_SelectedIndexChanged">
+                                                                        <asp:ListItem Value="1">Januari</asp:ListItem>
+                                                                        <asp:ListItem Value="2">Februari</asp:ListItem>
+                                                                        <asp:ListItem Value="3">March</asp:ListItem>
+                                                                        <asp:ListItem Value="4">April</asp:ListItem>
+                                                                        <asp:ListItem Value="5">May</asp:ListItem>
+                                                                        <asp:ListItem Value="6">June</asp:ListItem>
+                                                                        <asp:ListItem Value="7">July</asp:ListItem>
+                                                                        <asp:ListItem Value="8">Agustus</asp:ListItem>
+                                                                        <asp:ListItem Value="9">September</asp:ListItem>
+                                                                        <asp:ListItem Value="10">October</asp:ListItem>
+                                                                        <asp:ListItem Value="11">November</asp:ListItem>
+                                                                        <asp:ListItem Value="12">December</asp:ListItem>
+                                                                    </asp:DropDownList>
+                                                                </div>
+                                                                <div class="form-group col-md-4">
+                                                                    <label for="inputState" class="col-form-label">This Month From</label>
+                                                                    <asp:TextBox ID="txtStart" Enabled="false" CssClass="form-control" runat="server" Type="date"></asp:TextBox>
+                                                                </div>
+                                                                <div class="form-group col-md-4">
+                                                                    <label for="inputZip" class="col-form-label">This Month To</label>
+                                                                    <asp:TextBox ID="txtEnd" Enabled="false" CssClass="form-control" runat="server" Type="date"></asp:TextBox>
+                                                                </div>
+                                                            </div>
 
-                                                                    
-                                                             <div class="form-group row">
-                                                                        <label for="inputpid" class="col-3 col-form-label">CABANG</label>
-                                                                        <div class="col-9">
-                                                                            <asp:DropDownList ID="ddlcabang" CssClass="selectpicker show-tick" runat="server" data-style="btn-custom" ></asp:DropDownList>
-                                                                        </div>
-                                                                    </div>
-                                                                  
-                                                                    <div class="form-group row">
-                                                                        <label for="inputpid" class="col-3 col-form-label">Group</label>
-                                                                        <div class="col-9">
-                                                                           <asp:DropDownList ID="ddlgroup" runat="server" CssClass="form-control" data-style="btn-custom">
-                                                                                    <asp:ListItem Value="ALL">Semua Group</asp:ListItem>
-                                                                                    <asp:ListItem Value="TNH">Tanah</asp:ListItem>
-                                                                                    <asp:ListItem Value="GDG">Gedung</asp:ListItem>
-                                                                                    <asp:ListItem Value="KDN">Kendaraan</asp:ListItem>
-                                                                                    <asp:ListItem Value="FNT">Peralatan Kantor Elektronik</asp:ListItem>
-                                                                                    <asp:ListItem Value="FNN">Peralatan Kantor Non Elektronik</asp:ListItem>
-                                                                                    <asp:ListItem Value="INV">Perlengkapan Kantor Elektronik</asp:ListItem>
-                                                                                    <asp:ListItem Value="INN">Perlengkapan Kantor Non Elektronik</asp:ListItem>
-                                                                        </asp:DropDownList>
-                                                                        </div>
-                                                                    </div>
 
-                                                                <div class="form-group row">
-                                                                        <label for="inputpid" class="col-3 col-form-label">Type</label>
-                                                                        <div class="col-9">
-                                                                           <asp:DropDownList ID="ddltype" runat="server" CssClass="form-control" data-style="btn-custom">
-                                                                                    <asp:ListItem Value="ALL">Semua type</asp:ListItem>
-                                                                                    <asp:ListItem Value="A">Saldo Awal</asp:ListItem>
-                                                                                    <asp:ListItem Value="B">Beli Aktiva</asp:ListItem>
+                                                        </div>
+                                                    </div>
 
-                                                                        </asp:DropDownList>
-                                                                        </div>
-                                                                    </div>
-                                            
-                                                                  
-                                                             <div class="form-group row">
-                                                                        <div class="col-3">
-                                                                            <asp:Button ID="btnsearchdata" class="btn btn-custom waves-light text-white" runat="server" Text="Search" OnClick="btnsearchdata_Click" />
-                                                                            <button type="button" id="btnsearch" class="btn btn-outline-custom waves-light waves-effect" href="#" runat="server" onserverclick="lnkCari_Click">Report</button>
-                                                                        <%--<button type="button" id="Button1" class="btn btn-outline-custom waves-light waves-effect" href="#" runat="server" onserverclick="lnkCari_Click">Search</button>--%>
-                                                                        </div>
-                                                                    </div>
-                                                        
-                                                        
-                                                    
+                                                    <div class="form-group row">
+                                                        <label for="inputpid" class="col-3 col-form-label">Pilih Golongan</label>
+                                                        <div class="col-9">
+                                                            <asp:DropDownList ID="ddlgolongan" runat="server" CssClass="selectpicker show-tick" data-style="btn-custom">
+                                                                <asp:ListItem Selected="True" Value="ALL">Semua Golongan</asp:ListItem>
+                                                                <asp:ListItem Value="1">Bangunan</asp:ListItem>
+                                                                <asp:ListItem Value="2">Bukan Bangunan</asp:ListItem>
+
+                                                                <%--<asp:ListItem Value="3">Anggota WO</asp:ListItem>--%>
+                                                            </asp:DropDownList>
+
+                                                        </div>
+                                                    </div>
+
+
+                                                    <div class="form-group row">
+                                                        <label for="inputpid" class="col-3 col-form-label">CABANG</label>
+                                                        <div class="col-9">
+                                                            <asp:DropDownList ID="ddlcabang" CssClass="selectpicker show-tick" runat="server" data-style="btn-custom"></asp:DropDownList>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="form-group row">
+                                                        <label for="inputpid" class="col-3 col-form-label">Group</label>
+                                                        <div class="col-9">
+                                                            <asp:DropDownList ID="ddlgroup" runat="server" CssClass="form-control" data-style="btn-custom">
+                                                                <asp:ListItem Value="ALL">Semua Group</asp:ListItem>
+                                                                <asp:ListItem Value="TNH">Tanah</asp:ListItem>
+                                                                <asp:ListItem Value="GDG">Gedung</asp:ListItem>
+                                                                <asp:ListItem Value="KDN">Kendaraan</asp:ListItem>
+                                                                <asp:ListItem Value="FNT">Peralatan Kantor Elektronik</asp:ListItem>
+                                                                <asp:ListItem Value="FNN">Peralatan Kantor Non Elektronik</asp:ListItem>
+                                                                <asp:ListItem Value="INV">Perlengkapan Kantor Elektronik</asp:ListItem>
+                                                                <asp:ListItem Value="INN">Perlengkapan Kantor Non Elektronik</asp:ListItem>
+                                                            </asp:DropDownList>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="form-group row">
+                                                        <label for="inputpid" class="col-3 col-form-label">Type</label>
+                                                        <div class="col-9">
+                                                            <asp:DropDownList ID="ddltype" runat="server" CssClass="form-control" data-style="btn-custom">
+                                                                <asp:ListItem Value="ALL">Semua type</asp:ListItem>
+                                                                <asp:ListItem Value="A">Saldo Awal</asp:ListItem>
+                                                                <asp:ListItem Value="B">Beli Aktiva</asp:ListItem>
+
+                                                            </asp:DropDownList>
+                                                        </div>
+                                                    </div>
+
+
+                                                    <div class="form-group row">
+                                                        <div class="col-3">
+                                                            <asp:Button ID="btnsearchdata" class="btn btn-custom waves-light text-white" runat="server" Text="Search" OnClick="btnsearchdata_Click" />
+                                                            <button type="button" id="btnsearch" class="btn btn-outline-custom waves-light waves-effect" href="#" runat="server" onserverclick="lnkCari_Click">Report</button>
+                                                            <%--<button type="button" id="Button1" class="btn btn-outline-custom waves-light waves-effect" href="#" runat="server" onserverclick="lnkCari_Click">Search</button>--%>
+                                                        </div>
+                                                    </div>
+
+
+
                                                 </div>
-                                            
-                                                
+
+
                                             </div>
                                         </div>
                                 </div>
                             </div>
                         </div>
                     </asp:Panel>
-     
+
                     <asp:Panel ID="PnlFront" runat="server">
                         <div class="row">
                             <div class="col-md-12">
                                 <div class="card-box">
                                     <h4 class="m-t-0 header-title">Transaksi Saldo Awal Aktiva & Pembelian Aktiva Baru</h4>
-                                    
-                                    
+
+
                                     <div class="form-row">
                                         <div class="form-group" style="width: 95%;">
 
@@ -421,7 +422,7 @@ PopupControlID="UpdateProgress" BackgroundCssClass="modalPopup" />
                                                         <HeaderStyle Height="30px" CssClass="align-center"></HeaderStyle>
                                                         <ItemStyle HorizontalAlign="Center"></ItemStyle>
                                                     </asp:TemplateField>
-                                                     <asp:TemplateField HeaderText="Keterangan">
+                                                    <asp:TemplateField HeaderText="Keterangan">
                                                         <ItemTemplate>
                                                             <asp:Label ID="lblKeterangan" runat="server" Text='<%#DataBinder.Eval(Container.DataItem, "Keterangan")%>'></asp:Label>
                                                         </ItemTemplate>
@@ -435,7 +436,7 @@ PopupControlID="UpdateProgress" BackgroundCssClass="modalPopup" />
                                                         <HeaderStyle Height="30px" CssClass="align-center"></HeaderStyle>
                                                         <ItemStyle HorizontalAlign="Center"></ItemStyle>
                                                     </asp:TemplateField>
-                                                        <asp:TemplateField HeaderText="Nama Aktiva">
+                                                    <asp:TemplateField HeaderText="Nama Aktiva">
                                                         <ItemTemplate>
                                                             <asp:Label ID="lblNamaAktiva" runat="server" Text='<%#DataBinder.Eval(Container.DataItem, "NamaAktiva")%>'></asp:Label>
                                                         </ItemTemplate>
@@ -449,15 +450,15 @@ PopupControlID="UpdateProgress" BackgroundCssClass="modalPopup" />
                                                         <HeaderStyle Height="30px" CssClass="align-center"></HeaderStyle>
                                                         <ItemStyle HorizontalAlign="Center"></ItemStyle>
                                                     </asp:TemplateField>
-                                              
-                                                       <asp:TemplateField HeaderText="Group">
+
+                                                    <asp:TemplateField HeaderText="Group">
                                                         <ItemTemplate>
                                                             <asp:Label ID="lblnama_group" runat="server" Text='<%#DataBinder.Eval(Container.DataItem, "nama_group")%>'></asp:Label>
                                                         </ItemTemplate>
                                                         <HeaderStyle Height="30px" CssClass="align-center"></HeaderStyle>
                                                         <ItemStyle HorizontalAlign="Center"></ItemStyle>
                                                     </asp:TemplateField>
-                                                      <asp:TemplateField HeaderText="Masa Susut">
+                                                    <asp:TemplateField HeaderText="Masa Susut">
                                                         <ItemTemplate>
                                                             <asp:Label ID="lblnama_group" runat="server" Text='<%#DataBinder.Eval(Container.DataItem, "MasaSusut")%>'></asp:Label>
                                                         </ItemTemplate>
@@ -472,15 +473,15 @@ PopupControlID="UpdateProgress" BackgroundCssClass="modalPopup" />
                                                         <HeaderStyle Height="30px" CssClass="align-center"></HeaderStyle>
                                                         <ItemStyle HorizontalAlign="Left"></ItemStyle>
                                                     </asp:TemplateField>
-                                                       <asp:TemplateField HeaderText="Tgl Akhir Susut">
+                                                    <asp:TemplateField HeaderText="Tgl Akhir Susut">
                                                         <ItemTemplate>
                                                             <asp:Label ID="lbltglTrn" runat="server" Text='<%#DataBinder.Eval(Container.DataItem, "TglAkhirSusut","{0:dd-MM-yyyy}")%>'></asp:Label>
                                                         </ItemTemplate>
                                                         <HeaderStyle Height="30px" CssClass="align-center"></HeaderStyle>
                                                         <ItemStyle HorizontalAlign="Left"></ItemStyle>
                                                     </asp:TemplateField>
-                                                    
-                                                   
+
+
                                                     <asp:TemplateField HeaderText="Jlh Perolehan">
                                                         <ItemTemplate>
                                                             <asp:Label ID="lblJumlah" CssClass="" runat="server" Text='<%#Eval("JlhPerolehan","{0:N0}")%>'></asp:Label>
@@ -498,32 +499,32 @@ PopupControlID="UpdateProgress" BackgroundCssClass="modalPopup" />
                                                     <asp:TemplateField HeaderText="Nilai Buku">
                                                         <ItemTemplate>
                                                             <asp:Label ID="lblJlhResidu" CssClass="" runat="server" Text='<%#Eval("JlhResidu","{0:N0}")%>'></asp:Label>
-                                                        </ItemTemplate>                                                       
+                                                        </ItemTemplate>
                                                         <HeaderStyle Height="30px" CssClass="text-right"></HeaderStyle>
                                                         <ItemStyle HorizontalAlign="Right"></ItemStyle>
                                                     </asp:TemplateField>
-                                                       <asp:TemplateField HeaderText="AKumulasi Penyusutan">
+                                                    <asp:TemplateField HeaderText="AKumulasi Penyusutan">
                                                         <ItemTemplate>
                                                             <asp:Label ID="lblHargaAkumulasi" CssClass="" runat="server" Text='<%#Eval("HargaAkumulasi","{0:N0}")%>'></asp:Label>
-                                                        </ItemTemplate>                                                       
+                                                        </ItemTemplate>
                                                         <HeaderStyle Height="30px" CssClass="text-right"></HeaderStyle>
                                                         <ItemStyle HorizontalAlign="Right"></ItemStyle>
                                                     </asp:TemplateField>
-                                                      <asp:TemplateField HeaderText="Nilai Susut">
+                                                    <asp:TemplateField HeaderText="Nilai Susut">
                                                         <ItemTemplate>
                                                             <asp:Label ID="lblnilaisusut" CssClass="" runat="server" Text='<%#Eval("nilaisusut","{0:N0}")%>'></asp:Label>
-                                                        </ItemTemplate>                                                       
+                                                        </ItemTemplate>
                                                         <HeaderStyle Height="30px" CssClass="text-right"></HeaderStyle>
                                                         <ItemStyle HorizontalAlign="Right"></ItemStyle>
                                                     </asp:TemplateField>
-                                                       <asp:TemplateField HeaderText="Tgl Susut">
+                                                    <asp:TemplateField HeaderText="Tgl Susut">
                                                         <ItemTemplate>
                                                             <asp:Label ID="lbltglTrn" runat="server" Text='<%#DataBinder.Eval(Container.DataItem, "Tglsusut","{0:dd-MM-yyyy}")%>'></asp:Label>
                                                         </ItemTemplate>
                                                         <HeaderStyle Height="30px" CssClass="align-center"></HeaderStyle>
                                                         <ItemStyle HorizontalAlign="Left"></ItemStyle>
                                                     </asp:TemplateField>
-                                                     <asp:TemplateField HeaderText="Tgl Entry">
+                                                    <asp:TemplateField HeaderText="Tgl Entry">
                                                         <ItemTemplate>
                                                             <asp:Label ID="lbltglEntry" runat="server" Text='<%#DataBinder.Eval(Container.DataItem, "TglEntry","{0:dd-MM-yyyy}")%>'></asp:Label>
                                                         </ItemTemplate>
@@ -547,29 +548,28 @@ PopupControlID="UpdateProgress" BackgroundCssClass="modalPopup" />
 
                     </asp:Panel>
 
-     
 
-          
-    
-            
-         </div>
+
+
+
+
+                </div>
             </ContentTemplate>
             <Triggers>
                 <asp:PostBackTrigger ControlID="btnsearch" />
-          
+
                 <asp:PostBackTrigger ControlID="ddlcabang" />
-                      <asp:PostBackTrigger ControlID="btnsearchdata" />
-     
-             
-              <%--  <asp:PostBackTrigger ControlID="A1" />
+                <asp:PostBackTrigger ControlID="btnsearchdata" />
+
+
+                <%--  <asp:PostBackTrigger ControlID="A1" />
                 <asp:PostBackTrigger ControlID="A4" />--%>
-                
             </Triggers>
         </asp:UpdatePanel>
 
     </form>
 </body>
-        
+
 <!-- App js -->
 <script src="../../assets/js/jquery.app.js"></script>
 <!-- Toastr js -->
@@ -579,7 +579,7 @@ PopupControlID="UpdateProgress" BackgroundCssClass="modalPopup" />
 
 <!-- Parsley js -->
 <script type="text/javascript" src="../../plugins/parsleyjs/parsley.min.js"></script>
-  <script src="../../plugins/bootstrap-select/js/bootstrap-select.js" type="text/javascript"></script>
+<script src="../../plugins/bootstrap-select/js/bootstrap-select.js" type="text/javascript"></script>
 
 <!-- Tooltipster js -->
 <script src="../../plugins/tooltipster/tooltipster.bundle.min.js"></script>
@@ -590,23 +590,23 @@ PopupControlID="UpdateProgress" BackgroundCssClass="modalPopup" />
 
 <!-- Responsive examples -->
 <script src="../../plugins/datatables/dataTables.responsive.min.js"></script>
-<script src="../../plugins/datatables/responsive.bootstrap4.min.js"></script>  
+<script src="../../plugins/datatables/responsive.bootstrap4.min.js"></script>
 
 
 
-    <script src="../../plugins/tablesaw/js/tablesaw.js"></script>
-        <script src="../../plugins/tablesaw/js/tablesaw-init.js"></script>
-    <script src="../../plugins/bootstrap-datepicker/js/bootstrap-datepicker.min.js"></script>
-            <!-- Buttons examples -->
-        <script src="../../plugins/datatables/dataTables.buttons.min.js"></script>
-        <script src="../../plugins/datatables/buttons.bootstrap4.min.js"></script>
-        <script src="../../plugins/datatables/jszip.min.js"></script>
-        <script src="../../plugins/datatables/pdfmake.min.js"></script>
-        <script src="../../plugins/datatables/vfs_fonts.js"></script>
-        <script src="../../plugins/datatables/buttons.html5.min.js"></script>
-        <script src="../../plugins/datatables/buttons.print.min.js"></script>
-           <!-- Key Tables -->
-        <script src="../../plugins/datatables/dataTables.keyTable.min.js"></script>
+<script src="../../plugins/tablesaw/js/tablesaw.js"></script>
+<script src="../../plugins/tablesaw/js/tablesaw-init.js"></script>
+<script src="../../plugins/bootstrap-datepicker/js/bootstrap-datepicker.min.js"></script>
+<!-- Buttons examples -->
+<script src="../../plugins/datatables/dataTables.buttons.min.js"></script>
+<script src="../../plugins/datatables/buttons.bootstrap4.min.js"></script>
+<script src="../../plugins/datatables/jszip.min.js"></script>
+<script src="../../plugins/datatables/pdfmake.min.js"></script>
+<script src="../../plugins/datatables/vfs_fonts.js"></script>
+<script src="../../plugins/datatables/buttons.html5.min.js"></script>
+<script src="../../plugins/datatables/buttons.print.min.js"></script>
+<!-- Key Tables -->
+<script src="../../plugins/datatables/dataTables.keyTable.min.js"></script>
 
 </html>
 

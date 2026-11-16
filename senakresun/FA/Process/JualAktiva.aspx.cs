@@ -165,6 +165,8 @@ public partial class FA_Process_JualAktiva: System.Web.UI.Page
                 ddltype.DataBind();
                 ddltype.Items.Insert(0, new ListItem("Pilih Data", "-"));
 
+                BindDropDownKodeBank();
+
                 if ((ddltype.Items[1].Value == "A") && (ddltype.Items[2].Value == "C"))
                 {
                     ddltype.Items.RemoveAt(1);
@@ -209,7 +211,26 @@ public partial class FA_Process_JualAktiva: System.Web.UI.Page
 
         }
     }
-   
+
+    protected void BindDropDownKodeBank() {
+        //KODEBANK
+        DefaultClass.Global.SqlHelper[] varx5 = new DefaultClass.Global.SqlHelper[4];
+        varx5[0] = gb.CreateSPParameter("@kdPersh", ParameterDirection.Input, SqlDbType.VarChar, 50, SessKdpersh, typeof(string));
+        varx5[1] = gb.CreateSPParameter("@kodecabang", ParameterDirection.Input, SqlDbType.VarChar, 50, SessBranchID, typeof(string));
+        varx5[2] = gb.CreateSPParameter("@STATE", ParameterDirection.Input, SqlDbType.VarChar, 50, "SELECTCLMST", typeof(string));
+        varx5[3] = gb.CreateSPParameter("@ErrMsg", ParameterDirection.Output, SqlDbType.VarChar, 8000, ParameterDirection.Output, typeof(string));
+        ge.ListDataset = gb.GetDataJustOutPut("CL_Trn_CL", varx5, "constrmf");
+
+        ge.ListDataset.Tables[0].DefaultView.Sort = "KodeBank asc";
+
+
+        ddlKdBank.DataSource = ge.ListDataset.Tables[0].DefaultView.ToTable();
+        ddlKdBank.DataTextField = "namabank";
+        ddlKdBank.DataValueField = "KodeBank";
+        ddlKdBank.DataBind();
+
+        ddlKdBank.SelectedValue = "110191";
+    }
     protected void ddltype_SelectedIndexChanged(object sender, EventArgs e)
     {
         try
@@ -1062,7 +1083,7 @@ public partial class FA_Process_JualAktiva: System.Web.UI.Page
                     else
                     {
 
-                        DefaultClass.Global.SqlHelper[] var = new DefaultClass.Global.SqlHelper[26];
+                        DefaultClass.Global.SqlHelper[] var = new DefaultClass.Global.SqlHelper[27];
                         var[0] = gb.CreateSPParameter("@KodeAktiva", ParameterDirection.Input, SqlDbType.VarChar, 30, ddlkdaktiva.SelectedValue, typeof(string));
                         var[1] = gb.CreateSPParameter("@NoBukti", ParameterDirection.Input, SqlDbType.VarChar, 20, txtNoBukti.Text, typeof(string));
                         var[2] = gb.CreateSPParameter("@TglTrn", ParameterDirection.Input, SqlDbType.SmallDateTime, 0, txttgltransaksi.Text, typeof(string));
@@ -1089,6 +1110,7 @@ public partial class FA_Process_JualAktiva: System.Web.UI.Page
                         var[23] = gb.CreateSPParameter("@kdpersh", ParameterDirection.Input, SqlDbType.VarChar, 50, SessKdpersh, typeof(string));
                         var[24] = gb.CreateSPParameter("@kodecabang", ParameterDirection.Input, SqlDbType.VarChar, 50, SessBranchID, typeof(string));
                         var[25] = gb.CreateSPParameter("@group", ParameterDirection.Input, SqlDbType.VarChar, 10, ddlgroupaktiva.SelectedValue, typeof(string));
+                        var[26] = gb.CreateSPParameter("@KodeBank", ParameterDirection.Input, SqlDbType.VarChar, 10, ddlKdBank.SelectedValue, typeof(string));
 
                         ge.ListDataset = gb.GetDataJustOutPut("FA_Trn_MUTASI_X_SAVE", var, "constrmf");
 
