@@ -193,13 +193,13 @@ public partial class AS_Process_MasukTrnPengajuanPolis : System.Web.UI.Page
 
             pnltrn.Visible = true;
 
-            DefaultClass.Global.SqlHelper[] var1 = new DefaultClass.Global.SqlHelper[4];
+            DefaultClass.Global.SqlHelper[] var1 = new DefaultClass.Global.SqlHelper[5];
             var1[0] = gb.CreateSPParameter("@kdpersh", ParameterDirection.Input, SqlDbType.VarChar, 10, SessKdpersh, typeof(String));
             var1[1] = gb.CreateSPParameter("@kodeasuransi", ParameterDirection.Input, SqlDbType.VarChar, 50, bank, typeof(String));
 
             var1[2] = gb.CreateSPParameter("@STATE", ParameterDirection.Input, SqlDbType.VarChar, 50, "SELECTDATA", typeof(string));
             var1[3] = gb.CreateSPParameter("@ErrMsg", ParameterDirection.Output, SqlDbType.VarChar, 8000, ParameterDirection.Output, typeof(string));
-
+            var1[4] = gb.CreateSPParameter("@kodecabang", ParameterDirection.Input, SqlDbType.VarChar, 50, SessBranchID, typeof(string));
 
             ge.ListDataTable = gb.GetDataJustOutPut("dbo.AS_Trn_Pengajuan", var1, "constrmf").Tables[0];
 
@@ -748,12 +748,14 @@ public partial class AS_Process_MasukTrnPengajuanPolis : System.Web.UI.Page
             //invoce yg dibayarkan
             decimal jlhdibayar = decimal.Parse(txtbayar.Text);
 
-            if (jlhdibayar <= 0)
+            if (jlhdibayar <= 0 && ddlKdBank.SelectedValue != "AS01011010022")
             {
                 ScriptManager.RegisterStartupScript(this, this.GetType(), "Javascript", "javascript:SweetAlert('Transaksi Bayar Masih Kosong!');", true);
             }
+
             else
             {
+
 
                 dtBayar.Columns.Clear();
 

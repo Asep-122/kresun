@@ -303,7 +303,13 @@
                                                         </div>
                                                     </div>
                                                     <div class="form-group row">
-                                                        <label for="inputpid" class="col-3 col-form-label">PRODUK</label>
+                                                        <label for="inputpid" class="col-3 col-form-label">Sumber Dana</label>
+                                                        <div class="col-9">
+                                                            <asp:DropDownList ID="ddlsumberdana" CssClass="form-control"  runat="server" data-style="btn-custom"></asp:DropDownList>
+                                                        </div>
+                                                    </div>                                                   
+                                                    <div class="form-group row" style="display:none;">
+                                                        <label for="inputpid" class="col-3 col-form-label" >PRODUK</label>
                                                         <div class="col-9">
                                                             <asp:DropDownList ID="ddlproduk" CssClass="form-control"  runat="server" data-style="btn-custom"></asp:DropDownList>
                                                         </div>

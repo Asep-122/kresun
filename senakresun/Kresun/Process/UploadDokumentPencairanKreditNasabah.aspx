@@ -413,9 +413,18 @@
             
             $('.selectpicker').selectpicker();
 
-
             $(function () {
+                var table = $('#GRData').dataTable({
+                    "order": [],
+                    "columnDefs": [{
+                        "targets": 'no-sort',
+                        "orderable": false,
+                    }],
+                    ordering: [[0, 'asc']],
+                    "scrollX": true,
+                    retrieve: true
 
+                });
 
             });
 
@@ -679,8 +688,14 @@
                                 <asp:FileUpload ID="fileuploadpdf1" runat="server"/> 
                                 <asp:Button ID="btnPdf1" Text="Upload" runat="server"   OnClientClick="return CheckFilePdfNasabah()" OnClick="btnPdf1_Click"/>
                         <hr />
-                            <asp:TextBox ID="txtPdf1" CssClass="form-control" enabled = "false"   runat="server" MaxLength="400">-</asp:TextBox>
+                            <%--<asp:TextBox ID="txtPdf1" CssClass="form-control" enabled = "false"   runat="server" MaxLength="400">-</asp:TextBox>--%>
                             <asp:TextBox ID="txtfilename1" Visible="false" CssClass="form-control" enabled = "false"   runat="server" MaxLength="50"></asp:TextBox>                                                                                                                             
+                                 <asp:HyperLink
+                                    ID="txtPdf1"
+                                    runat="server"
+                                    CssClass="form-control"
+                                    Target="_blank">
+                                 </asp:HyperLink>
                             </div>
                         </div>                          
                     <div class="form-group col-md-6">                    
@@ -689,8 +704,14 @@
                                 <asp:FileUpload ID="fileuploadpdf2" runat="server"/> 
                                 <asp:Button ID="btnPdf2" Text="Upload" runat="server"   OnClientClick="return CheckFilePdfSumberDana()" OnClick="btnPdf2_Click"/>
                         <hr />
-                            <asp:TextBox ID="txtPdf2" CssClass="form-control" enabled = "false"   runat="server" MaxLength="400">-</asp:TextBox>
+                            <%--<asp:TextBox ID="txtPdf2" CssClass="form-control" enabled = "false"   runat="server" MaxLength="400">-</asp:TextBox>--%>
                             <asp:TextBox ID="txtfilename2" Visible="false" CssClass="form-control" enabled = "false"   runat="server" MaxLength="50"></asp:TextBox>                                                                                                                             
+                                <asp:HyperLink
+                                    ID="txtPdf2"
+                                    runat="server"
+                                    CssClass="form-control"
+                                    Target="_blank">
+                                 </asp:HyperLink>
                             </div>
                     </div>   
                     <div class="form-group col-md-6">                    
@@ -699,8 +720,15 @@
                                 <asp:FileUpload ID="fileuploadpdf3" runat="server"/> 
                                 <asp:Button ID="btnPdf3" Text="Upload" runat="server"   OnClientClick="return CheckFilePdfTakeOver()" OnClick="btnPdf3_Click"/>
                         <hr />
-                            <asp:TextBox ID="txtPdf3" CssClass="form-control" enabled = "false"   runat="server" MaxLength="400">-</asp:TextBox>
+                            <%--<asp:TextBox ID="txtPdf3" CssClass="form-control" enabled = "false"   runat="server" MaxLength="400">-</asp:TextBox>--%>
                             <asp:TextBox ID="txtfilename3" Visible="false" CssClass="form-control" enabled = "false"   runat="server" MaxLength="50"></asp:TextBox>                                                                                                                             
+                                  <asp:HyperLink
+                                    ID="txtPdf3"
+                                    runat="server"
+                                    CssClass="form-control"
+                                    Target="_blank">
+                                 </asp:HyperLink>
+                            </div>
                             </div>
                     </div>   
                         <div class="form-group">

@@ -81,7 +81,8 @@ public partial class AS_Process_MappingPengajuanAsuransi : System.Web.UI.Page
         if (!Page.IsPostBack)
         {
             BindGridEntity();
-
+            CultureName = CultureInfo.CurrentCulture.TextInfo.CultureName;
+            CultureName = "id-ID";
             pnlHeader.Visible = true;
             Pnlcustomer.Visible = false;
             pnlData.Visible = false;
@@ -168,7 +169,7 @@ public partial class AS_Process_MappingPengajuanAsuransi : System.Web.UI.Page
                     txtpremiasuransi.Text= ((Label)GRData.Rows[Convert.ToInt32(e.CommandArgument)].FindControl("lblpremigrossasuransi")).Text;
                     txtselisihasuransi.Text= ((Label)GRData.Rows[Convert.ToInt32(e.CommandArgument)].FindControl("lblselisihasuransivrf")).Text;
 
-
+                    txtrateasuransipanggil.Text = string.Format("{0:N2}", decimal.Parse(txtrateasuransipanggil.Text));
                     // Combo MO dan REF Non MO
                     PnlFront.Visible = false;
                     pnlData.Visible = true;
@@ -311,21 +312,21 @@ public partial class AS_Process_MappingPengajuanAsuransi : System.Web.UI.Page
                 }
                 else
                 {
-                    ScriptManager.RegisterStartupScript(this, this.GetType(), "Javascript", "javascript:SweetAlert('Data Tidak ditemukan');", true);
+                    //ScriptManager.RegisterStartupScript(this, this.GetType(), "Javascript", "javascript:SweetAlert('Data Tidak ditemukan');", true);
 
                     txtpremiasuransi.Text = "0";
                     txtrateasuransipanggil.Text = "0";
-                    txtnamaasuransi.Text = "";
+                    txtnamaasuransi.Text = ddlkodeasuransi.SelectedItem.Text;
                     txtselisihasuransi.Text = "0";
                 }
             }
             else
             {
-                ScriptManager.RegisterStartupScript(this, this.GetType(), "Javascript", "javascript:SweetAlert('Data Tidak ditemukan, periksa kembali inputan anda');", true);
+                //ScriptManager.RegisterStartupScript(this, this.GetType(), "Javascript", "javascript:SweetAlert('Data Tidak ditemukan, periksa kembali inputan anda');", true);
 
                 txtpremiasuransi.Text = "0";
                 txtrateasuransipanggil.Text = "0";
-                txtnamaasuransi.Text = "";
+                txtnamaasuransi.Text = ddlkodeasuransi.SelectedItem.Text;
                 txtselisihasuransi.Text = "0";
             }
 
@@ -338,6 +339,27 @@ public partial class AS_Process_MappingPengajuanAsuransi : System.Web.UI.Page
         }
 
     }
+    protected void txtrateasuransiBaru_TextChanged(object sender, EventArgs e)
+    {
+        if (decimal.Parse(txtrateasuransipanggil.Text) > 0)
+        {
+
+            txtpremiasuransi.Text = string.Format("{0:N2}", decimal.Parse(txtPlafon.Text) * decimal.Parse(txtrateasuransipanggil.Text) / 1000);
+            txtselisihasuransi.Text = string.Format("{0:N2}", decimal.Parse(txtasuransi.Text) - decimal.Parse(txtpremiasuransi.Text));
+
+
+
+
+        }
+        else
+        {
+
+            txtpremiasuransi.Text = "0";
+            txtselisihasuransi.Text = "0";
+        }
+
+    }
+
 
 
     protected void btnSimpan_Click(object sender, EventArgs e)
@@ -355,7 +377,7 @@ public partial class AS_Process_MappingPengajuanAsuransi : System.Web.UI.Page
             var88[0] = gb.CreateSPParameter("@userlogin", ParameterDirection.Input, SqlDbType.VarChar, 50, SessLoginID, typeof(string));
             var88[1] = gb.CreateSPParameter("@kodeasuransi", ParameterDirection.Input, SqlDbType.VarChar, 30, ddlkodeasuransi.SelectedValue, typeof(string));
             var88[2] = gb.CreateSPParameter("@KodeCabang", ParameterDirection.Input, SqlDbType.VarChar, 10, SessBranchID, typeof(string));
-            var88[3] = gb.CreateSPParameter("@bukti", ParameterDirection.Input, SqlDbType.VarChar, 30, txtIdPermohonan.Text, typeof(string));
+            var88[3] = gb.CreateSPParameter("@bukti", ParameterDirection.Input, SqlDbType.VarChar, 30, txtNoRekening.Text, typeof(string));
             var88[4] = gb.CreateSPParameter("@no_nasabah", ParameterDirection.Input, SqlDbType.VarChar, 50, txtNoAnggota.Text, typeof(string));
             var88[5] = gb.CreateSPParameter("@STATE", ParameterDirection.Input, SqlDbType.VarChar, 50, "APPROVEASURANSI", typeof(string));
             var88[6] = gb.CreateSPParameter("@ErrMsg", ParameterDirection.Output, SqlDbType.VarChar, 8000, ParameterDirection.Output, typeof(string));
@@ -388,7 +410,7 @@ public partial class AS_Process_MappingPengajuanAsuransi : System.Web.UI.Page
             var88[0] = gb.CreateSPParameter("@userlogin", ParameterDirection.Input, SqlDbType.VarChar, 50, SessLoginID, typeof(string));
             var88[1] = gb.CreateSPParameter("@kodeasuransi", ParameterDirection.Input, SqlDbType.VarChar, 30, ddlkodeasuransi.SelectedValue, typeof(string));
             var88[2] = gb.CreateSPParameter("@KodeCabang", ParameterDirection.Input, SqlDbType.VarChar, 10, SessBranchID, typeof(string));
-            var88[3] = gb.CreateSPParameter("@bukti", ParameterDirection.Input, SqlDbType.VarChar, 30, txtIdPermohonan.Text, typeof(string));
+            var88[3] = gb.CreateSPParameter("@bukti", ParameterDirection.Input, SqlDbType.VarChar, 30, txtNoRekening.Text, typeof(string));
             var88[4] = gb.CreateSPParameter("@no_nasabah", ParameterDirection.Input, SqlDbType.VarChar, 50, txtNoAnggota.Text, typeof(string));
             var88[5] = gb.CreateSPParameter("@STATE", ParameterDirection.Input, SqlDbType.VarChar, 50, "DELETEASURANSI", typeof(string));
             var88[6] = gb.CreateSPParameter("@ErrMsg", ParameterDirection.Output, SqlDbType.VarChar, 8000, ParameterDirection.Output, typeof(string));

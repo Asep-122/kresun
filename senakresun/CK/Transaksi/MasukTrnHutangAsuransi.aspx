@@ -377,6 +377,7 @@ function sweetAlertsave(btnSimpan,errMsg) {
                         "targets": 'no-sort',
                         "orderable": false,
                     }],
+                    paging : false,
                     ordering: [[0, 'asc']],
                     "scrollX": true,
                     retrieve: true

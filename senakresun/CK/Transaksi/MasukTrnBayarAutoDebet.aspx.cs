@@ -205,7 +205,8 @@ public partial class CL_Process_MasukTrnBayarAutoDebet : System.Web.UI.Page
                 txtNmBank.Text = NamaBank;
                 ddlkursbank.SelectedValue = kdcrc;
                 txtkursbank.Text = "1";
-
+                GRTP.UseAccessibleHeader = true;
+                GRTP.HeaderRow.TableSection = TableRowSection.TableHeader;
             }
             else
             {
@@ -215,8 +216,6 @@ public partial class CL_Process_MasukTrnBayarAutoDebet : System.Web.UI.Page
                 ddlkursbank.SelectedValue = "IDR";
                 txtkursbank.Text = "1";
             }
-            GRTP.UseAccessibleHeader = true;
-            GRTP.HeaderRow.TableSection = TableRowSection.TableHeader;
 
         }
         catch(Exception X)
@@ -968,6 +967,7 @@ public partial class CL_Process_MasukTrnBayarAutoDebet : System.Web.UI.Page
             txtnamakantorbayar.Text = "";
             txtnamamitra.Text = "";
         }
+
 
     }
 

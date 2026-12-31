@@ -51,521 +51,494 @@
     <link href="/plugins/datatables/buttons.bootstrap4.min.css" rel="stylesheet" type="text/css" />
     <!-- Responsive datatable examples -->
     <link href="/plugins/datatables/responsive.bootstrap4.min.css" rel="stylesheet" type="text/css" />
-    <link href="https://cdn.quilljs.com/1.3.6/quill.snow.css" rel="stylesheet" />
-    <link href="https://fonts.googleapis.com/css?family=Roboto&display=swap" rel="stylesheet" />
-    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
+    <link href="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.snow.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/quill-table-better@1/dist/quill-table-better.css" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/quill-table-better@1/dist/quill-table-better.js"></script>
 
-    <script src="https://cdn.quilljs.com/1.3.6/quill.js"></script>
-    <script type="text/javascript">
+<script type="text/javascript">
 
-        var quill;
+    var quill = null;
 
-        document.addEventListener("DOMContentLoaded", function () {
-            quill = new Quill('#editor', { theme: 'snow' });
+    // Registrasi cukup sekali (bukan di dalam InIEvent)
+    (function () {
+        var Font = Quill.import('formats/font');
+        Font.whitelist = ['sans-serif', 'serif', 'monospace', 'roboto', 'arial', 'times-new-roman', 'comic-sans'];
+        Quill.register(Font, true);
+        Quill.register({ 'modules/table-better': QuillTableBetter }, true);
+    })();
+
+    // Salin isi editor ke HiddenField (aman walau editor belum ada)
+    function SyncQuillContent() {
+        var hdn = document.getElementById('<%= hdnEditorContent.ClientID %>');
+        if (quill && hdn) {
+            hdn.value = quill.getSemanticHTML();
+        }
+        return true;
+    }
+
+    function InitQuill() {
+        var el = document.getElementById('editor');
+        if (!el) return;                                   // panel Editor belum tampil
+        if (el.classList.contains('ql-container')) return; // sudah pernah dibuat
+
+        var Font = Quill.import('formats/font');
+
+        quill = new Quill('#editor', {
+            theme: 'snow',
+            modules: {
+                toolbar: [
+                    [{ 'font': Font.whitelist }, { 'size': [] }],
+                    [{ 'header': [1, 2, 3, 4, 5, 6, false] }],
+                    ['bold', 'italic', 'underline', 'strike'],
+                    [{ 'color': [] }, { 'background': [] }],
+                    [{ 'script': 'sub' }, { 'script': 'super' }],
+                    [{ 'list': 'ordered' }, { 'list': 'bullet' }],
+                    [{ 'indent': '-1' }, { 'indent': '+1' }],
+                    [{ 'direction': 'rtl' }],
+                    [{ 'align': [] }],
+                    ['link', 'video'],
+                    ['table-better'],
+                    ['clean']
+                ],
+                table: false,
+                'table-better': {
+                    language: 'en_US',
+                    menus: ['column', 'row', 'merge', 'table', 'cell', 'wrap', 'copy', 'delete'],
+                    toolbarTable: true
+                },
+                keyboard: {
+                    bindings: QuillTableBetter.keyboardBindings
+                }
+            }
         });
 
+        // Tolak gambar lewat paste / drag-drop
+        quill.clipboard.addMatcher('IMG', function (node, delta) {
+            var Delta = Quill.import('delta');
+            return new Delta().insert('');
+        });
 
-
-        function jv_openModal_root() {
-            setTimeout(function () { $('#lnkopenGroup').click(); $("div").remove(".tooltip"); window.top.cekResize(); }, 500);
+        // Muat isi tersimpan dari HiddenField
+        var savedContent = document.getElementById('<%= hdnEditorContent.ClientID %>').value;
+        if (savedContent !== '') {
+            quill.setContents(quill.clipboard.convert({ html: savedContent }), 'silent');
         }
 
-        history.pushState(null, null, location.href);
-/*        window.onpopstate = function () {
-            history.go(1);
-        };
-*/
-        function IsValid(args) {
-            if (args.value.length == 0) {
-                return false;
-            }
-            else {
-                return true;
-            }
+        // Simpan otomatis ke HiddenField supaya isi tidak hilang saat postback parsial
+        quill.on('text-change', function () {
+            SyncQuillContent();
+        });
+    }
+
+    function jv_openModal_root() {
+        setTimeout(function () { $('#lnkopenGroup').click(); $("div").remove(".tooltip"); window.top.cekResize(); }, 500);
+    }
+
+    history.pushState(null, null, location.href);
+
+    function IsValid(args) {
+        if (args.value.length == 0) {
+            return false;
         }
-
-        function CheckFilePdfDisposisi() {
-
-            var filePath = document.getElementById('<%= this.fileuploadpdf1.ClientID %>').value;
-
-            if (filePath.length < 1) {
-
-                alert("File Pdf Disposisi belum di pilih!");
-
-
-                return false;
-            }
-        }
-
-        function checkTextField1(field) {
-
-            var region = '<%=CultureName%>';
-            var splitnya;
-            var dolarnya;
-            var koma;
-
-            if (region == 'id-ID') {
-                splitnya = '.';
-                koma = ',';
-                dolarnya = '$1.';
-            }
-            else {
-                splitnya = ',';
-                koma = '.';
-                dolarnya = '$1,';
-            }
-
-            if (field.value == '' || field.value == 0 || field.value == koma) {
-                field.value = 0;
-            }
-
-
-            var nilai = field.value.split(splitnya).join('');
-            var output = nilai;
-            if (parseFloat(nilai)) {
-                input = new String(nilai); // so you can perform string operations
-                var parts = input.split(koma); // remove the decimal part
-                parts[0] = parts[0].split("").reverse().join("").replace(/(\d{3})(?!$)/g, dolarnya).split("").reverse().join("");
-                output = parts.join(koma);
-            }
-            field.value = output;
-        }
-
-        function Simpan() {
-
-            setTimeout(function () {
-                swal(
-                    {
-                        title: "Data berhasil disimpan",
-                        type: "success",
-                        position: "top-end",
-                        //   icon: "success",
-                        showConfirmButton: false,
-                        timer: 2000
-                        //title: errMsg,
-                        //confirmButtonClass: 'btn btn-confirm mt-2'
-                    }
-                ).catch(swal.noop)
-            }, 100);
-        }
-        function sweetAlerttolak(btnSimpanTolakan, errMsg) {
-            if (btnSimpanTolakan.dataset.confirmed) {
-                // The action was already confirmed by the user, proceed with server event
-                btnSimpanTolakan.dataset.confirmed = false;
-                return true;
-            } else {
-                // Ask the user to confirm/cancel the action
-                event.preventDefault();
-                swal({
-                    title: errMsg,
-                    confirmButtonClass: 'btn btn-confirm mt-2',
-                    type: 'warning',
-                    showCancelButton: true,
-                    confirmButtonText: "Yes",
-                    cancelButtonText: "No",
-                })
-                    .then(function () {
-                        // Set data-confirmed attribute to indicate that the action was confirmed
-                        btnSimpanTolakan.dataset.confirmed = true;
-                        btnSimpanTolakan.click();
-
-                    }).catch(function (reason) {
-                        // The action was canceled by the user
-                        return false
-                    });
-            }
-        }
-
-        function sweetAlertdelete(btndelete, errMsg) {
-            if (btndelete.dataset.confirmed) {
-                // The action was already confirmed by the user, proceed with server event
-                btndelete.dataset.confirmed = false;
-                return true;
-            } else {
-                // Ask the user to confirm/cancel the action
-                event.preventDefault();
-                swal({
-                    title: errMsg,
-                    confirmButtonClass: 'btn btn-confirm',
-                    cancelButtonClass: 'btn btn-confirm',
-                    type: 'warning',
-                    showCancelButton: true,
-                    confirmButtonText: "Yes",
-                    cancelButtonText: "No",
-                })
-                    .then(function () {
-                        // Set data-confirmed attribute to indicate that the action was confirmed
-                        btndelete.dataset.confirmed = true;
-                        btndelete.click();
-
-                    }).catch(function (reason) {
-                        // The action was canceled by the user
-                        return false
-                    });
-            }
-        }
-
-        function sweetAlertsave(btnSimpan, errMsg) {
-            if (btnSimpan.dataset.confirmed) {
-                var myEditor = document.querySelector('#editor')
-                var html = myEditor.children[0].innerHTML;
-
-                document.getElementById('<%= hdnEditorContent.ClientID %>').value = (html);
-
-                console.log("tester " + html);
-                btnSimpan.dataset.confirmed = false;
-
-                return true;
-            } else {
-                // Ask the user to confirm/cancel the action
-                event.preventDefault();
-                swal({
-                    title: errMsg,
-                    confirmButtonClass: 'btn btn-confirm',
-                    cancelButtonClass: 'btn btn-confirm',
-                    type: 'warning',
-                    showCancelButton: true,
-                    confirmButtonText: "Yes",
-                    cancelButtonText: "No",
-                })
-                    .then(function () {
-                        // Set data-confirmed attribute to indicate that the action was confirmed
-
-                        btnSimpan.dataset.confirmed = true;
-                        btnSimpan.click();
-                        btnSimpan.disabled = true;
-
-
-                        return true;
-
-                    }).catch(function (reason) {
-                        // The action was canceled by the user
-                        return false
-                    });
-            }
-        }
-
-        function SyncQuillContent() {
-            var content = quill.root.innerHTML;
-
-            document.getElementById('<%= hdnEditorContent.ClientID %>').value = content;
-
+        else {
             return true;
         }
+    }
 
-        function AlertSuccess(h, t, p, i, fr) {
-            console.log(fr)
-            setTimeout(function () {
+    function CheckFilePdfDisposisi() {
+        var filePath = document.getElementById('<%= this.fileuploadpdf1.ClientID %>').value;
 
+        if (filePath.length < 1) {
+            alert("File Pdf Disposisi belum di pilih!");
+            return false;
+        }
+    }
 
-                Swal.fire({
-                    title: h,
-                    text: t,
-                    icon: "success"
-                }).then((result) => {
-                    if (fr === 'true') {
-                        window.location.href = "CreateDeviasi.aspx"
-                    }
-                });;
-            }, 100);
+    function checkTextField1(field) {
+        var region = '<%=CultureName%>';
+        var splitnya;
+        var dolarnya;
+        var koma;
 
+        if (region == 'id-ID') {
+            splitnya = '.';
+            koma = ',';
+            dolarnya = '$1.';
+        }
+        else {
+            splitnya = ',';
+            koma = '.';
+            dolarnya = '$1,';
         }
 
-        function Alertfailed(h, t, p, i) {
-            setTimeout(function () {
-                Swal.fire({
-                    title: h,
-                    text: t,
-                    icon: "error"
-                });
-            }, 200);
-
+        if (field.value == '' || field.value == 0 || field.value == koma) {
+            field.value = 0;
         }
 
-        function sweetAlertApproveGrid(btnSimpan, errMsg) {
-            if (btnSimpan.dataset.confirmed) {
-                // The action was already confirmed by the user, proceed with server event
-                var myEditor = document.querySelector('#editor')
-                var html = myEditor.children[0].innerHTML;
-                // simpan ke hidden field ASP.NET
-                document.getElementById('<%= hdnEditorContent.ClientID %>').value = (html);
-
-                console.log("tester " + html);
-                btnSimpan.dataset.confirmed = false;
-
-                return true;
-            } else {
-                // Ask the user to confirm/cancel the action
-                event.preventDefault();
-                swal({
-                    title: errMsg,
-                    confirmButtonClass: 'btn btn-confirm',
-                    type: 'warning',
-                    showCancelButton: true,
-                    confirmButtonText: "Yes",
-                    cancelButtonText: "No",
-                })
-                    .then(function () {
-                        // Set data-confirmed attribute to indicate that the action was confirmed
-
-                        btnSimpan.dataset.confirmed = true;
-                        btnSimpan.click();
-                        btnSimpan.disabled = true;
-
-
-                        return true;
-
-                    }).catch(function (reason) {
-                        // The action was canceled by the user
-                        return false
-                    });
-            }
+        var nilai = field.value.split(splitnya).join('');
+        var output = nilai;
+        if (parseFloat(nilai)) {
+            input = new String(nilai);
+            var parts = input.split(koma);
+            parts[0] = parts[0].split("").reverse().join("").replace(/(\d{3})(?!$)/g, dolarnya).split("").reverse().join("");
+            output = parts.join(koma);
         }
+        field.value = output;
+    }
 
-        function SweetAlert(errMsg) {
+    function Simpan() {
+        setTimeout(function () {
+            swal({
+                title: "Data berhasil disimpan",
+                type: "success",
+                position: "top-end",
+                showConfirmButton: false,
+                timer: 2000
+            }).catch(swal.noop)
+        }, 100);
+    }
 
-            setTimeout(function () {
-                swal(
-                    {
-                        title: errMsg,
-                        confirmButtonClass: 'btn btn-confirm'
-                    }
-                ).catch(swal.noop)
-            }, 100);
-
-        }
-
-
-        function stringToArray(items) {
-            return items.replace(/'/g, '"');
-        } // "
-
-        function isnumerickey(e) {
-            var region = '<%=CultureName%>';
-
-
-            if (window.event)
-                var txt = window.event.keyCode; // IE
-            else
-                var txt = e.which;
-
-            if (txt > 31 && (txt < 48 || txt > 57)) {
-
-
-                if (txt == 44 && region == 'id-ID') {
-                    return true;
-                }
-                if (txt == 46 && region != 'id-ID') {
-                    return true;
-                }
-                else {
-                    //alert("Input is Number only")
-                    return false;
-                }
-
-            }
+    function sweetAlerttolak(btnSimpanTolakan, errMsg) {
+        if (btnSimpanTolakan.dataset.confirmed) {
+            btnSimpanTolakan.dataset.confirmed = false;
             return true;
-        }
-
-        function Alert(h, t, p, i, fr) {
-            setTimeout(function () {
-                $.toast({
-                    heading: h,
-                    text: t,
-                    position: p,
-                    loaderBg: '#5ba035',
-                    icon: i,
-                    hideAfter: 500,
-                    stack: 1,
-                    afterHidden: function () {
-                        if (fr == '1') {
-                            setTimeout(function () { <%=btnafterDelete()%>; }, 100); //Delete
-                        }
-
-
-                    }
+        } else {
+            event.preventDefault();
+            swal({
+                title: errMsg,
+                confirmButtonClass: 'btn btn-confirm mt-2',
+                type: 'warning',
+                showCancelButton: true,
+                confirmButtonText: "Yes",
+                cancelButtonText: "No",
+            })
+                .then(function () {
+                    btnSimpanTolakan.dataset.confirmed = true;
+                    btnSimpanTolakan.click();
+                }).catch(function (reason) {
+                    return false
                 });
-            }, 0);
-
         }
-        function Comma(Num) { //function to add commas to textboxes
+    }
 
-            console.log('<%=CultureName%>');
-            var splitnya;
-            var koma;
+    function sweetAlertdelete(btndelete, errMsg) {
+        if (btndelete.dataset.confirmed) {
+            btndelete.dataset.confirmed = false;
+            return true;
+        } else {
+            event.preventDefault();
+            swal({
+                title: errMsg,
+                confirmButtonClass: 'btn btn-confirm',
+                cancelButtonClass: 'btn btn-confirm',
+                type: 'warning',
+                showCancelButton: true,
+                confirmButtonText: "Yes",
+                cancelButtonText: "No",
+            })
+                .then(function () {
+                    btndelete.dataset.confirmed = true;
+                    btndelete.click();
+                }).catch(function (reason) {
+                    return false
+                });
+        }
+    }
 
-            var region = '<%=CultureName%>';
+    function sweetAlertsave(btnSimpan, errMsg) {
+        if (btnSimpan.dataset.confirmed) {
+            SyncQuillContent();
+            btnSimpan.dataset.confirmed = false;
+            return true;
+        } else {
+            event.preventDefault();
+            swal({
+                title: errMsg,
+                confirmButtonClass: 'btn btn-confirm',
+                cancelButtonClass: 'btn btn-confirm',
+                type: 'warning',
+                showCancelButton: true,
+                confirmButtonText: "Yes",
+                cancelButtonText: "No",
+            })
+                .then(function () {
+                    btnSimpan.dataset.confirmed = true;
+                    btnSimpan.click();
+                    btnSimpan.disabled = true;
+                    return true;
+                }).catch(function (reason) {
+                    return false
+                });
+        }
+    }
 
-            if (region == 'id-ID') {
-                splitnya = '.';
-                koma = ',';
+    function sweetAlertApproveGrid(btnSimpan, errMsg) {
+        if (btnSimpan.dataset.confirmed) {
+            SyncQuillContent();
+            btnSimpan.dataset.confirmed = false;
+            return true;
+        } else {
+            event.preventDefault();
+            swal({
+                title: errMsg,
+                confirmButtonClass: 'btn btn-confirm',
+                type: 'warning',
+                showCancelButton: true,
+                confirmButtonText: "Yes",
+                cancelButtonText: "No",
+            })
+                .then(function () {
+                    btnSimpan.dataset.confirmed = true;
+                    btnSimpan.click();
+                    btnSimpan.disabled = true;
+                    return true;
+                }).catch(function (reason) {
+                    return false
+                });
+        }
+    }
+
+    function AlertSuccess(h, t, p, i, fr) {
+        console.log(fr)
+        setTimeout(function () {
+            Swal.fire({
+                title: h,
+                text: t,
+                icon: "success"
+            }).then((result) => {
+                if (fr === 'true') {
+                    window.location.href = "CreateDeviasi.aspx"
+                }
+            });
+        }, 100);
+    }
+
+    function Alertfailed(h, t, p, i) {
+        setTimeout(function () {
+            Swal.fire({
+                title: h,
+                text: t,
+                icon: "error"
+            });
+        }, 200);
+    }
+
+    function SweetAlert(errMsg) {
+        setTimeout(function () {
+            swal({
+                title: errMsg,
+                confirmButtonClass: 'btn btn-confirm'
+            }).catch(swal.noop)
+        }, 100);
+    }
+
+    function stringToArray(items) {
+        return items.replace(/'/g, '"');
+    }
+
+    function isnumerickey(e) {
+        var region = '<%=CultureName%>';
+
+        if (window.event)
+            var txt = window.event.keyCode;
+        else
+            var txt = e.which;
+
+        if (txt > 31 && (txt < 48 || txt > 57)) {
+            if (txt == 44 && region == 'id-ID') {
+                return true;
+            }
+            if (txt == 46 && region != 'id-ID') {
+                return true;
             }
             else {
-                splitnya = ',';
-                koma = '.';
+                return false;
             }
+        }
+        return true;
+    }
 
-            Num += '';
-            Num = Num.replace(splitnya, ''); Num = Num.replace(splitnya, ''); Num = Num.replace(splitnya, '');
-            Num = Num.replace(splitnya, ''); Num = Num.replace(splitnya, ''); Num = Num.replace(splitnya, '');
-            x = Num.split(koma);
-            x1 = x[0];
-            x2 = x.length > 1 ? koma + x[1] : '';
-            var rgx = /(\d+)(\d{3})/;
+    function Alert(h, t, p, i, fr) {
+        setTimeout(function () {
+            $.toast({
+                heading: h,
+                text: t,
+                position: p,
+                loaderBg: '#5ba035',
+                icon: i,
+                hideAfter: 500,
+                stack: 1,
+                afterHidden: function () {
+                    if (fr == '1') {
+                        setTimeout(function () { <%=btnafterDelete()%>; }, 100); //Delete
+                    }
+                }
+            });
+        }, 0);
+    }
 
+    function Comma(Num) {
+        console.log('<%=CultureName%>');
+        var splitnya;
+        var koma;
 
-            while (rgx.test(x1))
-                x1 = x1.replace(rgx, '$1' + splitnya + '$2');
+        var region = '<%=CultureName%>';
 
-
-            return x1 + x2;
-
+        if (region == 'id-ID') {
+            splitnya = '.';
+            koma = ',';
+        }
+        else {
+            splitnya = ',';
+            koma = '.';
         }
 
+        Num += '';
+        Num = Num.replace(splitnya, ''); Num = Num.replace(splitnya, ''); Num = Num.replace(splitnya, '');
+        Num = Num.replace(splitnya, ''); Num = Num.replace(splitnya, ''); Num = Num.replace(splitnya, '');
+        x = Num.split(koma);
+        x1 = x[0];
+        x2 = x.length > 1 ? koma + x[1] : '';
+        var rgx = /(\d+)(\d{3})/;
 
-        $(document).ready(InIEvent);
-        function InIEvent() {
+        while (rgx.test(x1))
+            x1 = x1.replace(rgx, '$1' + splitnya + '$2');
 
-            $("div").remove(".tooltip");
+        return x1 + x2;
+    }
 
+    $(document).ready(InIEvent);
+    function InIEvent() {
 
-            $('#LnkAdd').tooltipster({
-                animation: 'grow'
-            });
+        InitQuill();
+        $("div").remove(".tooltip");
 
-              <%--  {
-                $('#<%=txtketeranganJaminan.ClientID%>').prop('maxlength', 250);
-                
-            }--%>
-            $('#txttglptkp').datepicker({
-                format: 'dd-mm-yyyy',
-                autoclose: true,
-                todayHighlight: true
-            });
-            $('#txttgllahirpasangan').datepicker({
-                format: 'dd-MM-yyyy',
-                autoclose: true,
-                todayHighlight: true
-            });
+        $('#LnkAdd').tooltipster({
+            animation: 'grow'
+        });
 
-            $('#txttglrealisasi').datepicker({
-                format: 'dd-MM-yyyy',
-                autoclose: true,
-                todayHighlight: true
-            });
-            $('#txttgltagih').datepicker({
-                format: 'dd-MM-yyyy',
-                autoclose: true,
-                todayHighlight: true
-            });
-            $('#txtglskpensiun').datepicker({
-                format: 'dd-MM-yyyy',
-                autoclose: true,
-                todayHighlight: true
-            });
-            $('#txtmtpensiun').datepicker({
-                format: 'dd-MM-yyyy',
-                autoclose: true,
-                todayHighlight: true
-            });
-            $('#txttgllahir').datepicker({
-                format: 'dd-MM-yyyy',
-                autoclose: true,
-                todayHighlight: true
-            });
-            $('#txttgllahiranak1').datepicker({
-                format: 'dd-MM-yyyy',
-                autoclose: true,
-                todayHighlight: true
-            });
-            $('#txttgllahiranak2').datepicker({
-                format: 'dd-MM-yyyy',
-                autoclose: true,
-                todayHighlight: true
-            });
-            $('#txttgllahirpp').datepicker({
-                format: 'dd-MM-yyyy',
-                autoclose: true,
-                todayHighlight: true
-            });
-            $('#txttgllahiraw').datepicker({
-                format: 'dd-MM-yyyy',
-                autoclose: true,
-                todayHighlight: true
-            });
+        $('#txttglptkp').datepicker({
+            format: 'dd-mm-yyyy',
+            autoclose: true,
+            todayHighlight: true
+        });
+        $('#txttgllahirpasangan').datepicker({
+            format: 'dd-MM-yyyy',
+            autoclose: true,
+            todayHighlight: true
+        });
+        $('#txttglrealisasi').datepicker({
+            format: 'dd-MM-yyyy',
+            autoclose: true,
+            todayHighlight: true
+        });
+        $('#txttgltagih').datepicker({
+            format: 'dd-MM-yyyy',
+            autoclose: true,
+            todayHighlight: true
+        });
+        $('#txtglskpensiun').datepicker({
+            format: 'dd-MM-yyyy',
+            autoclose: true,
+            todayHighlight: true
+        });
+        $('#txtmtpensiun').datepicker({
+            format: 'dd-MM-yyyy',
+            autoclose: true,
+            todayHighlight: true
+        });
+        $('#txttgllahir').datepicker({
+            format: 'dd-MM-yyyy',
+            autoclose: true,
+            todayHighlight: true
+        });
+        $('#txttgllahiranak1').datepicker({
+            format: 'dd-MM-yyyy',
+            autoclose: true,
+            todayHighlight: true
+        });
+        $('#txttgllahiranak2').datepicker({
+            format: 'dd-MM-yyyy',
+            autoclose: true,
+            todayHighlight: true
+        });
+        $('#txttgllahirpp').datepicker({
+            format: 'dd-MM-yyyy',
+            autoclose: true,
+            todayHighlight: true
+        });
+        $('#txttgllahiraw').datepicker({
+            format: 'dd-MM-yyyy',
+            autoclose: true,
+            todayHighlight: true
+        });
+        $('#txttgltransfer').datepicker({
+            format: 'dd-MM-yyyy',
+            autoclose: true,
+            todayHighlight: true
+        });
 
-            $('#txttgltransfer').datepicker({
-                format: 'dd-MM-yyyy',
-                autoclose: true,
-                todayHighlight: true
+        $('.selectpicker').selectpicker();
+
+        $(function () {
+            var table = $('#GRData').dataTable({
+                "order": [],
+                "columnDefs": [{
+                    "targets": 'no-sort',
+                    "orderable": false,
+                }],
+                ordering: [[0, 'asc']],
+                "scrollX": true,
+                retrieve: true
             });
+        });
 
-            $('.selectpicker').selectpicker();
+        $(".table ").css({ "width": "100%" });
 
+        $('form').parsley();
 
-            $(function () {
-                var table = $('#GRData').dataTable({
-                    "order": [],
-                    "columnDefs": [{
-                        "targets": 'no-sort',
-                        "orderable": false,
-                    }],
-                    ordering: [[0, 'asc']],
-                    "scrollX": true,
-                    retrieve: true
+        $("#txtnonasabah").autocomplete({
+            source: function (request, response) {
 
+                // Ambil nilai dropdown terbaru
+                var kodePurpose = $("#<%=ddlLinkPurpose.ClientID%>").val();
+
+                console.log("Kode Purpose:", kodePurpose);
+
+                $.ajax({
+                    type: "POST",
+                    contentType: "application/json; charset=utf-8",
+                    url: "CreateDeviasi.aspx/GetNoNasabah",
+                    data: JSON.stringify({
+                        InputText: request.term,
+                        SessionBranchID: '<%=SessBranchID%>',
+                        kodelinkpurpose: kodePurpose
+                    }),
+                    dataType: "json",
+                    success: function (data) {
+
+                        var obj = JSON.parse(stringToArray(data.d));
+
+                        var found = $.map(obj, function (item) {
+                            return {
+                                label: item[0],
+                                HDNoNasabah: item[1],
+                                HDNamaNasabah: item[2]
+                            };
+                        });
+
+                        $("[id$=HDNoNasabah]").val('');
+                        $("[id$=HDNamaDebiturVal]").val('');
+
+                        response(found);
+                    },
+                    error: function (XMLHttpRequest, textStatus, errorThrown) {
+                        alert(textStatus);
+                    }
                 });
-
-            });
-
-
-
-            $(".table ").css({ "width": "100%" });
-
-            $('form').parsley();
-
-
-            $("#txtnonasabah").autocomplete({
-                source: function (request, response) {
-
-                    // Ambil nilai dropdown terbaru
-                    var kodePurpose = $("#<%=ddlLinkPurpose.ClientID%>").val();
-
-        console.log("Kode Purpose:", kodePurpose);
-
-        $.ajax({
-            type: "POST",
-            contentType: "application/json; charset=utf-8",
-            url: "CreateDeviasi.aspx/GetNoNasabah",
-            data: JSON.stringify({
-                InputText: request.term,
-                SessionBranchID: '<%=SessBranchID%>',
-                kodelinkpurpose: kodePurpose
-            }),
-            dataType: "json",
-            success: function (data) {
-
-                var obj = JSON.parse(stringToArray(data.d));
-
-                var found = $.map(obj, function (item) {
-                    return {
-                        label: item[0],
-                        HDNoNasabah: item[1],
-                        HDNamaNasabah: item[2]
-                    };
-                });
-
-                $("[id$=HDNoNasabah]").val('');
-                $("[id$=HDNamaDebiturVal]").val('');
-
-                response(found);
             },
-            error: function (XMLHttpRequest, textStatus, errorThrown) {
-                alert(textStatus);
-            }
-        });
-    },
 
             select: function (e, i) {
                 $("[id$=HDNoNasabah]").val(i.item.HDNoNasabah);
@@ -575,100 +548,18 @@
 
             minLength: 3
         });
+    }   // <- InIEvent selesai di sini
+
+</script>
 
 
+<!-- ===================== 3. TAMBAHAN CSS di <style> ===================== -->
+<!-- Hapus dua baris .ql-insertTable lama. Pertahankan/tambahkan ini: -->
+<style type="text/css">
+    .ql-editor table { border-collapse: collapse; }
+    .ql-editor td, .ql-editor th { border: 1px solid #000; padding: 4px 8px; }
+</style>
 
-            var Font = Quill.import('formats/font');
-            Font.whitelist = ['sans-serif', 'serif', 'monospace', 'roboto', 'arial', 'times-new-roman', 'comic-sans'];
-            Quill.register(Font, true);
-
-            var quill = new Quill('#editor', {
-                theme: 'snow',
-                modules: {
-                    toolbar: [
-                        [{ 'font': Font.whitelist }, { 'size': [] }],
-                        [{ 'header': [1, 2, 3, 4, 5, 6, false] }],
-                        ['bold', 'italic', 'underline', 'strike'],
-                        [{ 'color': [] }, { 'background': [] }],
-                        [{ 'script': 'sub' }, { 'script': 'super' }],
-                        [{ 'list': 'ordered' }, { 'list': 'bullet' }],
-                        [{ 'indent': '-1' }, { 'indent': '+1' }],
-                        [{ 'direction': 'rtl' }],
-                        [{ 'align': [] }],
-                        ['link', 'video', 'formula'], // 'image' SUDAH DIHAPUS DARI SINI
-                        ['clean']
-                    ]
-                }
-            });
-
-            // Menolak/memblokir gambar yang dimasukkan lewat Paste / Drag-and-Drop
-            quill.clipboard.addMatcher('IMG', function (node, delta) {
-                var Delta = Quill.import('delta');
-                return new Delta().insert('');
-            });
-
-
-            function submitContent() {
-                var content = quill.root.innerHTML;
-                alert(content);
-            }
-
-
-            var savedContent = document.getElementById('<%= hdnEditorContent.ClientID %>').value;
-
-            if (savedContent != '') {
-                quill.root.innerHTML = savedContent;
-            }
-
-
-           
-        }
-
-    </script>
-    <style type="text/css">
-        .form-control {
-        }
-
-        .ql-snow .ql-picker.ql-font .ql-picker-label[data-value="roboto"]::before,
-        .ql-snow .ql-picker.ql-font .ql-picker-item[data-value="roboto"]::before {
-            content: 'Roboto';
-            font-family: 'Roboto', sans-serif;
-        }
-
-        .ql-font-roboto {
-            font-family: 'Roboto', sans-serif;
-        }
-
-        .ql-snow .ql-picker.ql-font .ql-picker-label[data-value="arial"]::before,
-        .ql-snow .ql-picker.ql-font .ql-picker-item[data-value="arial"]::before {
-            content: 'Arial';
-            font-family: Arial, sans-serif;
-        }
-
-        .ql-font-arial {
-            font-family: Arial, sans-serif;
-        }
-
-        .ql-snow .ql-picker.ql-font .ql-picker-label[data-value="times-new-roman"]::before,
-        .ql-snow .ql-picker.ql-font .ql-picker-item[data-value="times-new-roman"]::before {
-            content: 'Times New Roman';
-            font-family: "Times New Roman", serif;
-        }
-
-        .ql-font-times-new-roman {
-            font-family: "Times New Roman", serif;
-        }
-
-        .ql-snow .ql-picker.ql-font .ql-picker-label[data-value="comic-sans"]::before,
-        .ql-snow .ql-picker.ql-font .ql-picker-item[data-value="comic-sans"]::before {
-            content: 'Comic Sans';
-            font-family: "Comic Sans MS", cursive, sans-serif;
-        }
-
-        .ql-font-comic-sans {
-            font-family: "Comic Sans MS", cursive, sans-serif;
-        }
-    </style>
 </head>
 <body>
     <form id="form1" runat="server" enctype="multipart/form-data">

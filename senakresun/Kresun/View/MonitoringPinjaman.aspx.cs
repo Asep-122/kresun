@@ -5046,8 +5046,7 @@ public partial class AR_View_MonitoringPinjaman : System.Web.UI.Page
         ddlstatus.DataValueField = "id";
         ddlstatus.DataBind();
         ddlstatus.Items.Insert(0, new ListItem("Pilih Status Permohonan", "-"));
-        ddlstatus.Items.Insert(9, new ListItem("Tolak Approval", "11"));
-            ddlstatus.Items.Insert(0, new ListItem("ALL STATUS", "ALL"));
+        ddlstatus.Items.Insert(0, new ListItem("ALL STATUS", "ALL"));
 
             //// --- Combo Jenis Deviasi
             //ge.ListDataset = gb.GetDataFunction("dbo.GetJenisDeviasi()", "constrmf");

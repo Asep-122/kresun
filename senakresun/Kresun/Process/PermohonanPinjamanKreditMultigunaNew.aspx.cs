@@ -5,6 +5,7 @@ using System.Collections.Generic;
 using System.Data;
 using System.IO;
 using System.Linq;
+
 using System.Text;
 using System.Web;
 using System.Web.UI;
@@ -272,7 +273,7 @@ public partial class AR_Process_PermohonanPinjamanKreditMultigunaNew : System.We
     {
         try
         {
-
+            Data_Formula(sender, e);
             decimal a, b, c, d, f, g, h, i, j, k, x, y, z;
             a = decimal.Parse(txtgapok.Text);
             b = decimal.Parse(txttunjistri.Text);
@@ -570,11 +571,48 @@ public partial class AR_Process_PermohonanPinjamanKreditMultigunaNew : System.We
 
             //INSERT INTO KPPermohonanKredit
 
-            if (string.IsNullOrEmpty(ddlKantorBayar.SelectedValue))
+            string[] daftarKata = hdnKodePurposeDeviasi.Value.Split(',');
+            bool adaKataUtuh = daftarKata.Contains("AB", StringComparer.OrdinalIgnoreCase);
+            string tglpencairanbd="0";
+            if (adaKataUtuh)
+            {
+                tglpencairanbd = "1";
+            }
+            else
+            {
+                tglpencairanbd = "0";
+            }
+
+            DefaultClass.Global.SqlHelper[] varT = new DefaultClass.Global.SqlHelper[6];
+            varT[0] = gb.CreateSPParameter("@Anydate", ParameterDirection.Input, SqlDbType.SmallDateTime, 40, txttglrealisasi.Text, typeof(DateTime));
+            varT[1] = gb.CreateSPParameter("@State", ParameterDirection.Input, SqlDbType.VarChar, 40, "CHECKTGL", typeof(string));
+            varT[2] = gb.CreateSPParameter("@kdpersh", ParameterDirection.Input, SqlDbType.VarChar, 10, SessKdpersh, typeof(String));
+            varT[3] = gb.CreateSPParameter("@KodeCabang", ParameterDirection.Input, SqlDbType.VarChar, 10, SessBranchID, typeof(String));
+            varT[4] = gb.CreateSPParameter("@kodeuser", ParameterDirection.Input, SqlDbType.VarChar, 30, SessLoginID, typeof(String));
+            varT[5] = gb.CreateSPParameter("@nobukti", ParameterDirection.Input, SqlDbType.VarChar, 30, ddlsumberdana.SelectedValue, typeof(String));
+            ge.ListDataset = gb.GetDataJustOutPut("MccCheckCabang_NEW", varT, "constrmf");
+
+            string xstatus = ge.ListDataset.Tables[0].Rows[0]["status"].ToString();
+            string xdatamsg = ge.ListDataset.Tables[0].Rows[0]["datamsg"].ToString();
+            DateTime xtanggal = DateTime.Parse(ge.ListDataset.Tables[0].Rows[0]["tanggal"].ToString());
+            if (xstatus == "1" && tglpencairanbd == "0")
+            {
+              
+                ScriptManager.RegisterStartupScript(this, this.GetType(), "Javascript", "javascript:SweetAlert('" + xdatamsg.ToString() + "');", true);
+                return;
+            }
+            else if (xstatus == "2" && tglpencairanbd == "0")
+            {
+
+                ScriptManager.RegisterStartupScript(this, this.GetType(), "Javascript", "javascript:SweetAlert('" + xdatamsg.ToString() + "');", true);
+                return;
+            }
+            else if (string.IsNullOrEmpty(ddlKantorBayar.SelectedValue))
             {
                 ScriptManager.RegisterStartupScript(this, this.GetType(), "Javascript", "javascript:SweetAlert('Mohon pilih Kantor Bayar terlebih dahulu');", true);
                 return;
             }
+
             else if (string.IsNullOrEmpty(ddlsumberdana.SelectedValue) || ddlsumberdana.SelectedValue =="-")
             {
                 ScriptManager.RegisterStartupScript(this, this.GetType(), "Javascript", "javascript:SweetAlert('Mohon pilih Sumber Dana terlebih dahulu');", true);
@@ -732,7 +770,7 @@ public partial class AR_Process_PermohonanPinjamanKreditMultigunaNew : System.We
 
 
 
-                DefaultClass.Global.SqlHelper[] var1 = new DefaultClass.Global.SqlHelper[167];
+                DefaultClass.Global.SqlHelper[] var1 = new DefaultClass.Global.SqlHelper[168];
             var1[0] = gb.CreateSPParameter("@kode_cabang", ParameterDirection.Input, SqlDbType.VarChar, 10, SessBranchID, typeof(string));
             var1[1] = gb.CreateSPParameter("@kdpersh", ParameterDirection.Input, SqlDbType.VarChar, 10, SessKdpersh, typeof(string));
             var1[2] = gb.CreateSPParameter("@userlogin", ParameterDirection.Input, SqlDbType.VarChar, 30, SessLoginID, typeof(string));
@@ -918,6 +956,8 @@ public partial class AR_Process_PermohonanPinjamanKreditMultigunaNew : System.We
                 var1[164] = gb.CreateSPParameter("@namaibukandung", ParameterDirection.Input, SqlDbType.VarChar, 80, txtnamaibukandung.Text, typeof(string));
                 var1[165] = gb.CreateSPParameter("@THT", ParameterDirection.Input, SqlDbType.Money, 80, txtTHT.Text, typeof(decimal));
                 var1[166] = gb.CreateSPParameter("@NoDeviasi", ParameterDirection.Input, SqlDbType.VarChar, 80, hdnNoDeviasi.Value, typeof(string));
+                var1[167] = gb.CreateSPParameter("@tglpencairanbd", ParameterDirection.Input, SqlDbType.VarChar, 2, tglpencairanbd, typeof(string));
+                
                 ge.ListDataset = gb.GetDataJustOutPut("KP_PERMOHONAN_KREDIT_NEW", var1, "constrmf");
 
             if (ge.ListDataset.Tables[0].Rows[0][0].ToString().Contains("Success"))
@@ -2733,7 +2773,7 @@ public partial class AR_Process_PermohonanPinjamanKreditMultigunaNew : System.We
                             txtangdimukaasuransikali.Text = string.Format("{0:N0}", decimal.Parse(ge.ListDataset.Tables[0].Rows[0]["angsurandimukaasuransikali"].ToString()));
 
                             txttgljatuhtempo.Text = string.Format("{0:dd-MMMM-yyy}", DateTime.Parse(ge.ListDataset.Tables[0].Rows[0]["tgl_Jatuh_Tempo"].ToString()));// ge.ListDataset.Tables[0].Rows[0]["berlaku_sampai_dengan"].ToString();    
-
+                            txtTHT.Text = string.Format("{0:N0}", decimal.Parse(ge.ListDataset.Tables[0].Rows[0]["THT"].ToString()));
 
 
                             txtfoto1.Text = ge.ListDataset.Tables[0].Rows[0]["file_path1"].ToString();
@@ -2768,7 +2808,7 @@ public partial class AR_Process_PermohonanPinjamanKreditMultigunaNew : System.We
                             txtnamaBankkantorbayar.Text = ge.ListDataset.Tables[0].Rows[0]["BankRekeningKB"].ToString();
                             txtnorekeningkantorbayar.Text = ge.ListDataset.Tables[0].Rows[0]["NoRekeningKB"].ToString();
                             txtatasnamarekeningkantorbayar.Text = ge.ListDataset.Tables[0].Rows[0]["NamaRekeningKB"].ToString();
-
+                                                txtTHT.Text = string.Format("{0:N0}", decimal.Parse(ge.ListDataset.Tables[0].Rows[0]["THT"].ToString()));
                             ddljangkawaktu.Items.Clear();
                             ddljangkawaktu.SelectedValue = null;
                             ddljangkawaktu.Text = null;
@@ -2803,6 +2843,11 @@ public partial class AR_Process_PermohonanPinjamanKreditMultigunaNew : System.We
                             ddlangsurandimuka.SelectedValue = ge.ListDataset.Tables[0].Rows[0]["angsuranmukaangsuran"].ToString();
                             ddlangsurandimukablokir.SelectedValue = txtangsuranblokirkali.Text;
                             txtmateraipcs.Text = kodematerai;
+
+                            if(ge.ListDataset.Tables[0].Rows[0]["kode_produk"].ToString() == "5")
+                            {
+                                txtTHT.Enabled = true;
+                            }
                           
                             if (AngsuranDimukaAsuransi == "0" || AngsuranDimukaAsuransi=="" || AngsuranDimukaAsuransi=="-")
                             {
@@ -4329,11 +4374,11 @@ public partial class AR_Process_PermohonanPinjamanKreditMultigunaNew : System.We
                     txtTHT.Text = string.Format("{0:N0}", decimal.Parse(ge.ListDataset.Tables[0].Rows[0]["THT"].ToString()));
                     txtangdimukaasuransikali.Text = string.Format("{0:N0}", int.Parse(ge.ListDataset.Tables[0].Rows[0]["angsdimukaasuransi"].ToString()));
                     ddlmutasikantorbayar.SelectedValue = ge.ListDataset.Tables[0].Rows[0]["MutasiKantorBayar"].ToString();
-					
-					
+                    txtgraceperiode.Text = string.Format("{0:N0}", decimal.Parse(ge.ListDataset.Tables[0].Rows[0]["gracePeriode"].ToString()));
 
-					
-					
+
+
+
 
 
 
@@ -4559,8 +4604,14 @@ public partial class AR_Process_PermohonanPinjamanKreditMultigunaNew : System.We
     {
         try
         {
+
+            //string teks = hdnKodePurposeDeviasi.Value;
+            //string kataCari = "B";
             string flag = "0";
-            if(hdnKodePurposeDeviasi.Value == "B" || hdnKodePurposeDeviasi.Value == "K" || hdnKodePurposeDeviasi.Value == "L" || hdnKodePurposeDeviasi.Value == "M")
+            string[] daftarKata = hdnKodePurposeDeviasi.Value.Split(','); 
+            bool adaKataUtuh = daftarKata.Contains("B", StringComparer.OrdinalIgnoreCase);
+
+            if (adaKataUtuh)
             {
                 flag = "All";
             }
@@ -4569,6 +4620,17 @@ public partial class AR_Process_PermohonanPinjamanKreditMultigunaNew : System.We
                 flag = "0";
 
             }
+
+
+            //if(hdnKodePurposeDeviasi.Value == "B" || hdnKodePurposeDeviasi.Value == "K" || hdnKodePurposeDeviasi.Value == "L" || hdnKodePurposeDeviasi.Value == "M")
+            //{
+            //    flag = "All";
+            //}
+            //else
+            //{
+            //    flag = "0";
+
+            //}
 
             DefaultClass.Global.SqlHelper[] var22s = new DefaultClass.Global.SqlHelper[4];
             var22s[0] = gb.CreateSPParameter("@STATE", ParameterDirection.Input, SqlDbType.VarChar, 50, "SUMBERDANA", typeof(string));
@@ -4616,6 +4678,7 @@ public partial class AR_Process_PermohonanPinjamanKreditMultigunaNew : System.We
                 txtkodesimulasi.Text = "B";
                 ddlkategori.Enabled = true;
                 ddlproduk.SelectedValue = "1";
+                txtTHT.Text = "0";
                 txtTHT.Enabled = false;
             }
             else if (ddlKantorBayar.SelectedValue == "A015")
@@ -4625,6 +4688,7 @@ public partial class AR_Process_PermohonanPinjamanKreditMultigunaNew : System.We
                 txtkodesimulasi.Text = "B";
                 ddlkategori.Enabled = true;
                 ddlproduk.SelectedValue = "1";
+                txtTHT.Text = "0";
                 txtTHT.Enabled = false;
             }
             else if (ddlsumberdana.SelectedValue == "A018" || ddlKantorBayar.SelectedValue == "A019" || ddlKantorBayar.SelectedValue == "A020")
@@ -4635,6 +4699,7 @@ public partial class AR_Process_PermohonanPinjamanKreditMultigunaNew : System.We
                 ddlkategori.SelectedValue = "A";
                 ddlkategori.Enabled = false;
                 ddlproduk.SelectedValue = "1";
+                txtTHT.Text = "0";
                 txtTHT.Enabled = false;
             }
             else if (ddlKantorBayar.SelectedValue == "A063")
@@ -4646,6 +4711,7 @@ public partial class AR_Process_PermohonanPinjamanKreditMultigunaNew : System.We
                 ddlkategori.SelectedValue = "B";
                 ddlproduk.SelectedValue = "5";
                 //ddlangsurandimukablokir.Enabled = false;
+                txtTHT.Text = "0";
                 txtTHT.Enabled = true;
             }
 
@@ -4659,8 +4725,25 @@ public partial class AR_Process_PermohonanPinjamanKreditMultigunaNew : System.We
                 //ddlangsurandimukablokir.Enabled = false;
                 ddlproduk.SelectedValue = "1";
                 txtTHT.Enabled = false;
+                txtTHT.Text = "0";
             }
 
+
+            if (txtkodesimulasi.Text == "D")
+            {
+                ddljangkawaktu.Enabled = false;
+            }
+            else
+            {
+                ddljangkawaktu.Enabled = true;
+
+            }
+   
+
+            if (adaKataUtuh)
+            {
+                ddlsumberdana.Enabled = true;
+            }
 
 
             //DefaultClass.Global.SqlHelper[] var2 = new DefaultClass.Global.SqlHelper[4];
@@ -4717,7 +4800,10 @@ public partial class AR_Process_PermohonanPinjamanKreditMultigunaNew : System.We
                 txtmaterai.Text= string.Format("{0:N0}",decimal.Parse(materai));
 
             }
-            Data_Formula(sender, e);
+            //Data_Formula(sender, e);
+            decimal terimabersih = decimal.Parse(txtplafon.Text) - decimal.Parse(txtprovisi.Text) - decimal.Parse(txtadminbank.Text) - decimal.Parse(txtkeanggotaan.Text) -
+                              decimal.Parse(txtangsuranblokir.Text) - decimal.Parse(txtangsurandimuka.Text) - decimal.Parse(txtmaterai.Text) - decimal.Parse(txtbiayaadmin.Text) - decimal.Parse(txtgraceperiode.Text) - decimal.Parse(txtpelunasanRp.Text) - decimal.Parse(txtasuransi.Text);
+            txtterimabersihrp.Text = string.Format("{0:N0}", decimal.Parse(terimabersih.ToString()));
 
         }
         catch (Exception ex)
@@ -4746,7 +4832,10 @@ public partial class AR_Process_PermohonanPinjamanKreditMultigunaNew : System.We
                 txtangsuranblokir.Text = string.Format("{0:N0}", decimal.Parse(ddlangsurandimukablokir.SelectedValue) * decimal.Parse(txtangsuran.Text));
 
             }
-            Data_Formula(sender, e);
+            //Data_Formula(sender, e);
+            decimal terimabersih = decimal.Parse(txtplafon.Text) - decimal.Parse(txtprovisi.Text) - decimal.Parse(txtadminbank.Text) - decimal.Parse(txtkeanggotaan.Text) -
+                              decimal.Parse(txtangsuranblokir.Text) - decimal.Parse(txtangsurandimuka.Text) - decimal.Parse(txtmaterai.Text) - decimal.Parse(txtbiayaadmin.Text) - decimal.Parse(txtgraceperiode.Text) - decimal.Parse(txtpelunasanRp.Text) - decimal.Parse(txtasuransi.Text);
+            txtterimabersihrp.Text = string.Format("{0:N0}", decimal.Parse(terimabersih.ToString()));
 
 
         }
@@ -4771,12 +4860,23 @@ public partial class AR_Process_PermohonanPinjamanKreditMultigunaNew : System.We
             }
             else
             {
-                txtangsurandimukakali.Text = ddlangsurandimuka.SelectedValue;
-                txtangsurandimuka.Text = string.Format("{0:N0}", decimal.Parse(ddlangsurandimuka.SelectedValue) * decimal.Parse(txtangsuran.Text));
+                if (ddlkategori.SelectedValue == "B")
+                {
+                    txtangsurandimukakali.Text = "0";
+                    txtangsurandimuka.Text = "0";
+                }
+                else
+                {
+                    txtangsurandimukakali.Text = ddlangsurandimuka.SelectedValue;
+                    txtangsurandimuka.Text = string.Format("{0:N0}", decimal.Parse(ddlangsurandimuka.SelectedValue) * decimal.Parse(txtangsuran.Text));
+
+                }
 
             }
+            decimal terimabersih = decimal.Parse(txtplafon.Text) - decimal.Parse(txtprovisi.Text) - decimal.Parse(txtadminbank.Text) - decimal.Parse(txtasuransi.Text) - decimal.Parse(txtkeanggotaan.Text) - decimal.Parse(txtangsuranblokir.Text) - decimal.Parse(txtangsurandimuka.Text) - decimal.Parse(txtangdimukaasuransi.Text) - decimal.Parse(txtmaterai.Text) - decimal.Parse(txtbiayaadmin.Text) - decimal.Parse(txtpelunasanRp.Text) - decimal.Parse(txtgraceperiode.Text);
+            txtterimabersihrp.Text = string.Format("{0:N0}", decimal.Parse(terimabersih.ToString()));
 
-            Data_Formula(sender, e);
+            //Data_Formula(sender, e);
 
         }
         catch (Exception ex)
@@ -4787,6 +4887,7 @@ public partial class AR_Process_PermohonanPinjamanKreditMultigunaNew : System.We
         }
 
     }
+
 
     protected void ddlangsurandimukaasuransi_SelectedIndexChanged(object sender, EventArgs e)
     {
@@ -4804,7 +4905,10 @@ public partial class AR_Process_PermohonanPinjamanKreditMultigunaNew : System.We
 
             }
 
-            Data_Formula(sender, e);
+            //Data_Formula(sender, e);
+            decimal terimabersih = decimal.Parse(txtplafon.Text) - decimal.Parse(txtprovisi.Text) - decimal.Parse(txtadminbank.Text) - decimal.Parse(txtkeanggotaan.Text) -
+                              decimal.Parse(txtangsuranblokir.Text) - decimal.Parse(txtangsurandimuka.Text) - decimal.Parse(txtmaterai.Text) - decimal.Parse(txtbiayaadmin.Text) - decimal.Parse(txtgraceperiode.Text) - decimal.Parse(txtpelunasanRp.Text) - decimal.Parse(txtasuransi.Text);
+            txtterimabersihrp.Text = string.Format("{0:N0}", decimal.Parse(terimabersih.ToString()));
 
         }
         catch (Exception ex)
@@ -4837,22 +4941,26 @@ public partial class AR_Process_PermohonanPinjamanKreditMultigunaNew : System.We
 
                     txtprovisi.Text = string.Format("{0:N0}", result);
                     txtpersenprovisi.Text = string.Format("{0:N0}", decimal.Parse(txtprovisi.Text) / decimal.Parse(txtplafon.Text));
-                    Data_Formula(sender, e);
+                    //Data_Formula(sender, e);
                 }
                 else
                 {
                     txtpersenprovisi.Text = ddlprovisi.SelectedValue;
                     txtprovisi.Text = string.Format("{0:N0}", (decimal.Parse(ddlprovisi.SelectedValue) / 100) * decimal.Parse(txtplafon.Text));
-                    Data_Formula(sender, e);
+                    //Data_Formula(sender, e);
                 }
 
 
             }
 
-            
+            decimal terimabersih = decimal.Parse(txtplafon.Text) - decimal.Parse(txtprovisi.Text) - decimal.Parse(txtadminbank.Text) - decimal.Parse(txtkeanggotaan.Text) -
+                              decimal.Parse(txtangsuranblokir.Text) - decimal.Parse(txtangsurandimuka.Text) - decimal.Parse(txtmaterai.Text) - decimal.Parse(txtbiayaadmin.Text) - decimal.Parse(txtgraceperiode.Text) - decimal.Parse(txtpelunasanRp.Text) - decimal.Parse(txtasuransi.Text);
+            txtterimabersihrp.Text = string.Format("{0:N0}", decimal.Parse(terimabersih.ToString()));
 
 
-            
+
+
+
         }
         catch (Exception ex)
         {
@@ -4937,7 +5045,7 @@ public partial class AR_Process_PermohonanPinjamanKreditMultigunaNew : System.We
         //DdlKodeProduk();
         //ddlkantorbayar_SelectedIndexChanged(ddlKantorBayar.SelectedValue, EventArgs.Empty);
         //fungsiAllB();
-        if (txtkodesimulasi.Text =="A")
+        if (txtkodesimulasi.Text =="A" || txtkodesimulasi.Text == "C")
         {
 
 
@@ -5576,7 +5684,7 @@ public partial class AR_Process_PermohonanPinjamanKreditMultigunaNew : System.We
 
             if (ddlsumberdana.Text == "A002")
             {
-                totalMonths = totalMonths - 1;
+                //totalMonths = totalMonths - 1;
                 if (totalMonths <= 35 || totalMonths >= 49)
                 {
                     ddljangkawaktu.SelectedValue = totalMonths.ToString();
@@ -5621,6 +5729,9 @@ public partial class AR_Process_PermohonanPinjamanKreditMultigunaNew : System.We
                 object tglrealisasi = CheckTglNull(txttglrealisasi.Text);
                 object tgllahir = CheckTglNull(txttgllahir.Text);
 
+
+                var gaji = (ddlsumberdana.SelectedValue == "A071" ? decimal.Parse(txtgapok.Text) : decimal.Parse(txtgajidisplay.Text));
+
                 var var = new List<DefaultClass.Global.SqlHelper>
                 {
                     gb.CreateSPParameter("@instansix", ParameterDirection.Input, SqlDbType.VarChar, 2, ddlinstansi.SelectedValue, typeof(string)),
@@ -5629,7 +5740,7 @@ public partial class AR_Process_PermohonanPinjamanKreditMultigunaNew : System.We
                     gb.CreateSPParameter("@C11KantorBayar", ParameterDirection.Input, SqlDbType.VarChar, 30, ddlKantorBayar.SelectedValue, typeof(string)),
                     gb.CreateSPParameter("@F9SUMBERDANA", ParameterDirection.Input, SqlDbType.VarChar, 30, ddlsumberdana.SelectedValue, typeof(string)),
                     gb.CreateSPParameter("@C17jangkawaktubulan", ParameterDirection.Input, SqlDbType.Int, 0, ddljangkawaktu.SelectedValue, typeof(string)),
-                    gb.CreateSPParameter("@C21gajidiplay", ParameterDirection.Input, SqlDbType.Money, 0, txtgajidisplay.Text, typeof(string)),
+                    gb.CreateSPParameter("@C21gajidiplay", ParameterDirection.Input, SqlDbType.Money, 0, gaji, typeof(string)),
                     gb.CreateSPParameter("@C19jenispensiun", ParameterDirection.Input, SqlDbType.VarChar, 1, ddlpensiun.SelectedValue, typeof(string)),
                     gb.CreateSPParameter("@C12ProdukGroup", ParameterDirection.Input, SqlDbType.VarChar, 1, ddlprogrampinjaman.SelectedValue, typeof(string)),
                     gb.CreateSPParameter("@G14Programpinjaman", ParameterDirection.Input, SqlDbType.VarChar, 1, ddlproduk.SelectedValue, typeof(string)),
@@ -5757,7 +5868,8 @@ public partial class AR_Process_PermohonanPinjamanKreditMultigunaNew : System.We
                             ReloadDropdown_Template_A();
                             decimal terimabersih = decimal.Parse(txtplafon.Text) - decimal.Parse(txtprovisi.Text) - decimal.Parse(txtadminbank.Text) - decimal.Parse(txtasuransi.Text) - decimal.Parse(txtkeanggotaan.Text) - decimal.Parse(txtangsuranblokir.Text) - decimal.Parse(txtangsurandimuka.Text) - decimal.Parse(txtangdimukaasuransi.Text) - decimal.Parse(txtmaterai.Text) - decimal.Parse(txtbiayaadmin.Text) - decimal.Parse(txtpelunasanRp.Text);
                             txtterimabersihrp.Text = string.Format("{0:N0}", decimal.Parse(terimabersih.ToString()));
-//                            hdnNoDeviasi.Value = ge.ListDataset.Tables[0].Rows[0]["NoDeviasi"].ToString();
+                            //                            hdnNoDeviasi.Value = ge.ListDataset.Tables[0].Rows[0]["NoDeviasi"].ToString();
+                            ddlprovisi.Enabled = true;
                         }
                         else if (txtkodesimulasi.Text == "B")
                         {
@@ -5823,7 +5935,9 @@ public partial class AR_Process_PermohonanPinjamanKreditMultigunaNew : System.We
                             decimal terimabersih = decimal.Parse(txtplafon.Text) - decimal.Parse(txtasuransi.Text) - decimal.Parse(txtprovisi.Text) - decimal.Parse(txtadminbank.Text) - decimal.Parse(txtkeanggotaan.Text) -
                                 decimal.Parse(txtangsuranblokir.Text) - decimal.Parse(txtangsurandimuka.Text) - decimal.Parse(txtmaterai.Text) - decimal.Parse(txtbiayaadmin.Text) - decimal.Parse(txtgraceperiode.Text) - decimal.Parse(txtpelunasanRp.Text);
                             txtterimabersihrp.Text = string.Format("{0:N0}", decimal.Parse(terimabersih.ToString()));
-//                            hdnNoDeviasi.Value = ge.ListDataset.Tables[0].Rows[0]["NoDeviasi"].ToString();
+                            //                            hdnNoDeviasi.Value = ge.ListDataset.Tables[0].Rows[0]["NoDeviasi"].ToString();
+                            ddlprovisi.Enabled = true;
+                          
                         }
                         else if (txtkodesimulasi.Text == "C")
                         {
@@ -5839,6 +5953,7 @@ public partial class AR_Process_PermohonanPinjamanKreditMultigunaNew : System.We
                             //}
 
                             //ddlangsurandimukablokir.Enabled = false;
+                            ddlproduk.SelectedValue = ge.ListDataset.Tables[0].Rows[0]["Programpinjaman"].ToString();
                             ddlangsurandimukaasuransi.SelectedValue = string.Format("{0:N0}", ge.ListDataset.Tables[0].Rows[0]["kaliangsuranAsuransidiblokir"].ToString());
                             //ddlmaterai.SelectedValue = string.Format("{0:N0}", ge.ListDataset.Tables[0].Rows[0]["kalimaterai"].ToString());
                             //ddlmaterai.Enabled = false;
@@ -5877,7 +5992,8 @@ public partial class AR_Process_PermohonanPinjamanKreditMultigunaNew : System.We
                             decimal terimabersih = decimal.Parse(txtplafon.Text) - decimal.Parse(txtprovisi.Text) - decimal.Parse(txtadminbank.Text) - decimal.Parse(txtkeanggotaan.Text) -
                                 decimal.Parse(txtangsuranblokir.Text) - decimal.Parse(txtangsurandimuka.Text) - decimal.Parse(txtmaterai.Text) - decimal.Parse(txtbiayaadmin.Text) - decimal.Parse(txtgraceperiode.Text) - decimal.Parse(txtpelunasanRp.Text) - decimal.Parse(txtasuransi.Text);
                             txtterimabersihrp.Text = string.Format("{0:N0}", decimal.Parse(terimabersih.ToString()));
-//                            hdnNoDeviasi.Value = ge.ListDataset.Tables[0].Rows[0]["NoDeviasi"].ToString();
+                            //                            hdnNoDeviasi.Value = ge.ListDataset.Tables[0].Rows[0]["NoDeviasi"].ToString();
+                            ddlprovisi.Enabled = true;
 
                         }
                         else if (txtkodesimulasi.Text == "D")
@@ -5919,13 +6035,15 @@ public partial class AR_Process_PermohonanPinjamanKreditMultigunaNew : System.We
                             txtkeanggotaan.Text = string.Format("{0:N0}", decimal.Parse(ge.ListDataset.Tables[0].Rows[0]["keanggotaan"].ToString()));
                             //txtmaterai.Text = string.Format("{0:N0}", decimal.Parse(ge.ListDataset.Tables[0].Rows[0]["materai"].ToString()));
                             //txtmateraipcs.Text = string.Format("{0:N0}", decimal.Parse(ge.ListDataset.Tables[0].Rows[0]["kalimaterai"].ToString()));
-/*                            txtangsuranblokir.Text = string.Format("{0:N0}", decimal.Parse(ge.ListDataset.Tables[0].Rows[0]["angsuranblokir"].ToString()));
-                            txtangsuranblokirkali.Text = string.Format("{0:N0}", decimal.Parse(ge.ListDataset.Tables[0].Rows[0]["kaliangsurandiblokir"].ToString()));
-*/
+                            /*                            txtangsuranblokir.Text = string.Format("{0:N0}", decimal.Parse(ge.ListDataset.Tables[0].Rows[0]["angsuranblokir"].ToString()));
+                                                        txtangsuranblokirkali.Text = string.Format("{0:N0}", decimal.Parse(ge.ListDataset.Tables[0].Rows[0]["kaliangsurandiblokir"].ToString()));
+                            */
                             /*                            txtangsurandimuka.Text = string.Format("{0:N0}", decimal.Parse(ge.ListDataset.Tables[0].Rows[0]["angsurandimuka"].ToString()));
                                                         txtangsurandimukakali.Text = string.Format("{0:N0}", decimal.Parse(ge.ListDataset.Tables[0].Rows[0]["kaliangsurandimuka"].ToString()));
                             */
-                            txtprovisi.Text = string.Format("{0:N0}", decimal.Parse(ge.ListDataset.Tables[0].Rows[0]["provisi"].ToString()));
+                            decimal persenprovisi = decimal.Parse(ge.ListDataset.Tables[0].Rows[0]["persenprovisi"].ToString());
+                            txtpersenprovisi.Text = string.Format("{0:N0}", persenprovisi);
+                            txtprovisi.Text = string.Format("{0:N2}", decimal.Parse(ge.ListDataset.Tables[0].Rows[0]["provisi"].ToString()));
                             txtangdimukaasuransi.Text = string.Format("{0:N0}", decimal.Parse(ge.ListDataset.Tables[0].Rows[0]["angsuranAsuransidiblokir"].ToString()));
                             txtangdimukaasuransikali.Text = string.Format("{0:N0}", decimal.Parse(ge.ListDataset.Tables[0].Rows[0]["kaliangsuranAsuransidiblokir"].ToString()));
                             txtbiayaadmin.Text = string.Format("{0:N0}", decimal.Parse(ge.ListDataset.Tables[0].Rows[0]["tatalaksana"].ToString()));
@@ -5935,7 +6053,9 @@ public partial class AR_Process_PermohonanPinjamanKreditMultigunaNew : System.We
                             decimal terimabersih = decimal.Parse(txtplafon.Text) - decimal.Parse(txtprovisi.Text) - decimal.Parse(txtadminbank.Text) - decimal.Parse(txtkeanggotaan.Text) -
                                 decimal.Parse(txtangsuranblokir.Text) - decimal.Parse(txtangsurandimuka.Text) - decimal.Parse(txtmaterai.Text) - decimal.Parse(txtbiayaadmin.Text) - decimal.Parse(txtgraceperiode.Text) - decimal.Parse(txtpelunasanRp.Text) - decimal.Parse(txtasuransi.Text);
                             txtterimabersihrp.Text = string.Format("{0:N0}", decimal.Parse(terimabersih.ToString()));
-//                            hdnNoDeviasi.Value = ge.ListDataset.Tables[0].Rows[0]["NoDeviasi"].ToString();
+                            //                            hdnNoDeviasi.Value = ge.ListDataset.Tables[0].Rows[0]["NoDeviasi"].ToString();
+                            ddlprovisi.SelectedValue = txtpersenprovisi.Text;
+                            ddlprovisi.Enabled = false;
                         }
 
 
@@ -5988,7 +6108,7 @@ public partial class AR_Process_PermohonanPinjamanKreditMultigunaNew : System.We
                     txtbiayaadmin.Text = "0";
                     txtpelunasanRp.Text = "0";
                     txtterimabersihrp.Text = "0";
-
+                    ddlprovisi.Enabled = true;
 
                 }
 
@@ -7123,10 +7243,21 @@ public partial class AR_Process_PermohonanPinjamanKreditMultigunaNew : System.We
             }
 
         }
+
+
+        ddlangsurandimuka.Items.Clear();
+        for (int i = 1; i <= 300; i++)
+        {
+            ddlangsurandimuka.Items.Add(new ListItem(i.ToString(), i.ToString()));
+
+        }
+        ddlangsurandimuka.Items.Insert(0, new ListItem("Pilih Angsuran Dimuka Angsuran", "0"));
     }
 
     private void ReloadDropdown_Template_C()
     {
+
+
 
         txtangsurandimukakali.Text = ddlangsurandimuka.SelectedValue;
         txtangsurandimuka.Text = string.Format("{0:N0}", decimal.Parse(ddlangsurandimuka.SelectedValue) * decimal.Parse(txtangsuran.Text));
@@ -7184,6 +7315,10 @@ public partial class AR_Process_PermohonanPinjamanKreditMultigunaNew : System.We
             }
 
         }
+   
+    
+        
+    
     }
 
 

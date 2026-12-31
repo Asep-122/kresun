@@ -809,7 +809,7 @@ public partial class OE_Process_TransaksiBiayaNonApproval : System.Web.UI.Page
                 btndelete.Visible = false;
 
                 nobuktidb = ge.ListDataset.Tables[0].Rows[0][1].ToString();
-                ScriptManager.RegisterStartupScript(this, this.GetType(), "Javascript", "javascript:Alert('Delete Done!','zzzzzz','bottom-center','success','1');", true);
+                ScriptManager.RegisterStartupScript(this, this.GetType(), "Javascript", "javascript:Alert('Delete Done!','Delete Has Been succesfuly','bottom-center','success','1');", true);
 
             }
 

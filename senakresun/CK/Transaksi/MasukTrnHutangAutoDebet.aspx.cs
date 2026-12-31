@@ -216,7 +216,8 @@ public partial class CL_Process_MasukTrnHutangAutoDebet : System.Web.UI.Page
             txtNmBank.Text = NamaBank;
             ddlkursbank.SelectedValue = kdcrc;
             txtkursbank.Text = "1";
-
+            GRTP.UseAccessibleHeader = true;
+            GRTP.HeaderRow.TableSection = TableRowSection.TableHeader;
         }
         else
         {

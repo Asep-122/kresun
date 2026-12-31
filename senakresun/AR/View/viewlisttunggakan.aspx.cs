@@ -117,6 +117,17 @@ public partial class Report_viewlisttunggakan : System.Web.UI.Page
                         Pnllist.Visible = false;
                         PnlFront.Visible = true;
                     }
+
+                    ge.ListDataset = gb.GetDataFunction("dbo.getsumberdana()", "constrmf");
+
+                    ge.ListDataset.Tables[0].DefaultView.Sort = "NamaBank asc";
+
+                    ddlsumberdana.DataSource = ge.ListDataset.Tables[0].DefaultView.ToTable();
+                    ddlsumberdana.DataTextField = "NamaBank";
+                    ddlsumberdana.DataValueField = "KodeBank";
+                    ddlsumberdana.DataBind();
+                    ddlsumberdana.Items.Insert(0, new ListItem("Pilih Sumber Dana", ""));
+
                     txtTglL.Text = DateTime.Now.ToString("dd-MM-yyyy");
                 }
             }
@@ -212,7 +223,7 @@ public partial class Report_viewlisttunggakan : System.Web.UI.Page
                 //    XLWorkbook wb = new XLWorkbook();
                 //    for (int i = 0; i < ge.ListDataset.Tables[0].Rows.Count; i++)
                 //    {
-                DefaultClass.Global.SqlHelper[] varx = new DefaultClass.Global.SqlHelper[8];
+                DefaultClass.Global.SqlHelper[] varx = new DefaultClass.Global.SqlHelper[9];
                 varx[0] = gb.CreateSPParameter("@marketing", ParameterDirection.Input, SqlDbType.VarChar, 30, ddlmarketing.SelectedValue, typeof(string));
                 varx[1] = gb.CreateSPParameter("@periode", ParameterDirection.Input, SqlDbType.SmallDateTime, 0, txtTglL.Text, typeof(DateTime));
 
@@ -229,6 +240,7 @@ public partial class Report_viewlisttunggakan : System.Web.UI.Page
                 varx[5] = gb.CreateSPParameter("@kodeproduk", ParameterDirection.Input, SqlDbType.VarChar, 50, ddlproduk.SelectedValue, typeof(string));
                 varx[6] = gb.CreateSPParameter("@ErrMsg", ParameterDirection.Output, SqlDbType.VarChar, 8000, ParameterDirection.Output, typeof(string));
                 varx[7] = gb.CreateSPParameter("@marketing2", ParameterDirection.Input, SqlDbType.VarChar, 30, ddlmarketing2.SelectedValue, typeof(string));
+                varx[8] = gb.CreateSPParameter("@kdsumberdana", ParameterDirection.Input, SqlDbType.VarChar, 30, ddlsumberdana.SelectedValue, typeof(string));
                 dt2.ListDataset = gb.GetDataJustOutPut("AR_TUNGGAKAN", varx, "constrmf");
                 if (dt2.ListDataset.Tables[0].Rows.Count > 0)
                 {
@@ -381,7 +393,7 @@ public partial class Report_viewlisttunggakan : System.Web.UI.Page
                     worksheet.Cell("A4").Style.Font.FontName = "Calibri";
                     worksheet.Cell("A4").Style.Font.FontSize = 9;
 
-                    string namamarketing = ddlmarketing.SelectedValue == ddlmarketing2.SelectedValue ? "" : " s.d. " + ddlmarketing2.SelectedItem.Text;
+                   // string namamarketing = ddlmarketing.SelectedValue == ddlmarketing2.SelectedValue ? "" : " s.d. " + ddlmarketing2.SelectedItem.Text;
 
                     worksheet.Cell("A5").Value = "Marketing : " + ddlmarketing.SelectedItem.Text;
                     worksheet.Cell("A5").Style.Font.FontName = "Calibri";
@@ -822,7 +834,7 @@ public partial class Report_viewlisttunggakan : System.Web.UI.Page
                 string alpha2 = "";
                 int x1 = 1;
 
-                DefaultClass.Global.SqlHelper[] varx = new DefaultClass.Global.SqlHelper[8];
+                DefaultClass.Global.SqlHelper[] varx = new DefaultClass.Global.SqlHelper[9];
                 varx[0] = gb.CreateSPParameter("@marketing", ParameterDirection.Input, SqlDbType.VarChar, 30, "ALL", typeof(string));
                 varx[1] = gb.CreateSPParameter("@periode", ParameterDirection.Input, SqlDbType.SmallDateTime, 0, txtTglL.Text, typeof(DateTime));
                 varx[2] = gb.CreateSPParameter("@STATE", ParameterDirection.Input, SqlDbType.VarChar, 50, "TUNGGAKANREKAP", typeof(string));
@@ -831,6 +843,7 @@ public partial class Report_viewlisttunggakan : System.Web.UI.Page
                 varx[5] = gb.CreateSPParameter("@kodeproduk", ParameterDirection.Input, SqlDbType.VarChar, 50, "ALL", typeof(string));
                 varx[6] = gb.CreateSPParameter("@ErrMsg", ParameterDirection.Output, SqlDbType.VarChar, 8000, ParameterDirection.Output, typeof(string));
                 varx[7] = gb.CreateSPParameter("@marketing2", ParameterDirection.Input, SqlDbType.VarChar, 30, ddlmarketing2.SelectedValue, typeof(string));
+                varx[8] = gb.CreateSPParameter("@kdsumberdana", ParameterDirection.Input, SqlDbType.VarChar, 30, ddlsumberdana.SelectedValue, typeof(string));
                 dt2.ListDataset = gb.GetDataJustOutPut("AR_TUNGGAKAN", varx, "constrmf");
                 if (dt2.ListDataset.Tables[0].Rows.Count > 0)
                 {
@@ -1307,7 +1320,7 @@ public partial class Report_viewlisttunggakan : System.Web.UI.Page
                         kodenik = ge.ListDataset.Tables[0].Rows[i]["kodenik"].ToString();
                         namanik = ge.ListDataset.Tables[0].Rows[i]["nama"].ToString();
 
-                        DefaultClass.Global.SqlHelper[] varx = new DefaultClass.Global.SqlHelper[8];
+                        DefaultClass.Global.SqlHelper[] varx = new DefaultClass.Global.SqlHelper[9];
                         varx[0] = gb.CreateSPParameter("@marketing", ParameterDirection.Input, SqlDbType.VarChar, 30, kodenik, typeof(string));
                         varx[1] = gb.CreateSPParameter("@periode", ParameterDirection.Input, SqlDbType.SmallDateTime, 0, txtTglL.Text, typeof(DateTime));
                         varx[2] = gb.CreateSPParameter("@STATE", ParameterDirection.Input, SqlDbType.VarChar, 50, "LISTTUNGGAKANDETAIL", typeof(string));
@@ -1316,6 +1329,7 @@ public partial class Report_viewlisttunggakan : System.Web.UI.Page
                         varx[5] = gb.CreateSPParameter("@kodeproduk", ParameterDirection.Input, SqlDbType.VarChar, 50, ddlproduk.SelectedValue, typeof(string));
                         varx[6] = gb.CreateSPParameter("@ErrMsg", ParameterDirection.Output, SqlDbType.VarChar, 8000, ParameterDirection.Output, typeof(string));
                         varx[7] = gb.CreateSPParameter("@marketing2", ParameterDirection.Input, SqlDbType.VarChar, 30, ddlmarketing2.SelectedValue, typeof(string));
+                        varx[8] = gb.CreateSPParameter("@kdsumberdana", ParameterDirection.Input, SqlDbType.VarChar, 30, ddlsumberdana.SelectedValue, typeof(string));
                         dt2.ListDataset = gb.GetDataJustOutPut("AR_TUNGGAKAN", varx, "constrmf");
                         if (dt2.ListDataset.Tables[0].Rows.Count > 0)
                         {
@@ -1862,7 +1876,7 @@ public partial class Report_viewlisttunggakan : System.Web.UI.Page
                 ge.ListDataset = gb.GetDataJustOutPut("gettglsekarang", varT, "constrmf");
                 DateTime xtanggal = DateTime.Parse(ge.ListDataset.Tables[0].Rows[0]["tanggal"].ToString());
 
-                DefaultClass.Global.SqlHelper[] varx = new DefaultClass.Global.SqlHelper[8];
+                DefaultClass.Global.SqlHelper[] varx = new DefaultClass.Global.SqlHelper[9];
                 varx[0] = gb.CreateSPParameter("@marketing", ParameterDirection.Input, SqlDbType.VarChar, 30, ddlmarketing.SelectedValue, typeof(string));
                 varx[1] = gb.CreateSPParameter("@periode", ParameterDirection.Input, SqlDbType.SmallDateTime, 0, txtTglL.Text, typeof(DateTime));
                 varx[2] = gb.CreateSPParameter("@STATE", ParameterDirection.Input, SqlDbType.VarChar, 50, "LISTTUNGGAKANDETAIL", typeof(string));
@@ -1871,6 +1885,7 @@ public partial class Report_viewlisttunggakan : System.Web.UI.Page
                 varx[5] = gb.CreateSPParameter("@kodeproduk", ParameterDirection.Input, SqlDbType.VarChar, 50, ddlproduk.SelectedValue, typeof(string));
                 varx[6] = gb.CreateSPParameter("@ErrMsg", ParameterDirection.Output, SqlDbType.VarChar, 8000, ParameterDirection.Output, typeof(string));
                 varx[7] = gb.CreateSPParameter("@marketing2", ParameterDirection.Input, SqlDbType.VarChar, 30, ddlmarketing2.SelectedValue, typeof(string));
+                varx[8] = gb.CreateSPParameter("@kdsumberdana", ParameterDirection.Input, SqlDbType.VarChar, 30, ddlsumberdana.SelectedValue, typeof(string));
                 ge.ListDataset = gb.GetDataJustOutPut("AR_TUNGGAKAN", varx, "constrmf");
 
                 //ge.ListDataset.Tables[0].DefaultView.Sort = "tgl_due ASC";
@@ -1894,7 +1909,7 @@ public partial class Report_viewlisttunggakan : System.Web.UI.Page
             {
               
 
-                DefaultClass.Global.SqlHelper[] varx = new DefaultClass.Global.SqlHelper[8];
+                DefaultClass.Global.SqlHelper[] varx = new DefaultClass.Global.SqlHelper[9];
                 varx[0] = gb.CreateSPParameter("@marketing", ParameterDirection.Input, SqlDbType.VarChar, 30, ddlmarketing.SelectedValue, typeof(string));
                 varx[1] = gb.CreateSPParameter("@periode", ParameterDirection.Input, SqlDbType.SmallDateTime, 0, txtTglL.Text, typeof(DateTime));
                 varx[2] = gb.CreateSPParameter("@STATE", ParameterDirection.Input, SqlDbType.VarChar, 50, "TUNGGAKANREKAP", typeof(string));
@@ -1903,6 +1918,7 @@ public partial class Report_viewlisttunggakan : System.Web.UI.Page
                 varx[5] = gb.CreateSPParameter("@kodeproduk", ParameterDirection.Input, SqlDbType.VarChar, 50, "ALL", typeof(string));
                 varx[6] = gb.CreateSPParameter("@ErrMsg", ParameterDirection.Output, SqlDbType.VarChar, 8000, ParameterDirection.Output, typeof(string));
                 varx[7] = gb.CreateSPParameter("@marketing2", ParameterDirection.Input, SqlDbType.VarChar, 30, ddlmarketing2.SelectedValue, typeof(string));
+                varx[8] = gb.CreateSPParameter("@kdsumberdana", ParameterDirection.Input, SqlDbType.VarChar, 30, ddlsumberdana.SelectedValue, typeof(string));
                 ge.ListDataset = gb.GetDataJustOutPut("AR_TUNGGAKAN", varx, "constrmf");
                 //ge.ListDataset.Tables[0].DefaultView.Sort = "status_wo,ao asc";
 

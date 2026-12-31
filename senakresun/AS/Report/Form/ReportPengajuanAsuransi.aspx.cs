@@ -236,7 +236,7 @@ public partial class AS_Report_Form_ReportPengajuanAsuransi : System.Web.UI.Page
                         var wsDek = wbDeklarasi.Worksheets.Add("Deklarasi Pertanggungan");
                         wsDek.PageSetup.PageOrientation = XLPageOrientation.Landscape;
 
-                        int totalKolom = 18; 
+                        int totalKolom = 19; 
 
                         var rangeJudul = wsDek.Range(1, 3, 1, totalKolom);
                         rangeJudul.Merge();
@@ -314,7 +314,7 @@ public partial class AS_Report_Form_ReportPengajuanAsuransi : System.Web.UI.Page
 
                         SetMergedHeader(wsDek, rowGrup, 1, rowSub, 1, "No.\nUrut", warnaHeader);
                         SetMergedHeader(wsDek, rowGrup, 2, rowSub, 2, "Cabang", warnaHeader);
-                        SetMergedHeader(wsDek, rowGrup, 3, rowSub, 3, "No Kredit", warnaHeader);
+                        SetMergedHeader(wsDek, rowGrup, 3, rowSub, 3, "No Nasabah", warnaHeader);
                         SetMergedHeader(wsDek, rowGrup, 4, rowSub, 4, "Nama Debitur/Tertanggung", warnaHeader);
                         SetMergedHeader(wsDek, rowGrup, 5, rowGrup, 5, "Jenis Kelamin", warnaHeader);
                         SetMergedHeader(wsDek, rowSub, 5, rowSub, 6, "Pria/Wanita", warnaHeader);
@@ -335,6 +335,7 @@ public partial class AS_Report_Form_ReportPengajuanAsuransi : System.Web.UI.Page
                         SetMergedHeader(wsDek, rowSub, 16, rowSub, 17, "(%)", warnaHeader);
                         SetMergedHeader(wsDek, rowGrup, 17, rowSub, 17, "Jumlah Premi", warnaHeader);
                         SetMergedHeader(wsDek, rowGrup, 18, rowSub, 18, "CABANG", warnaHeader);
+                        SetMergedHeader(wsDek, rowGrup, 19, rowSub, 19, "Sumber Dana", warnaHeader);
 
                         wsDek.Row(rowGrup).Height = 20;
                         wsDek.Row(rowSub).Height = 40;
@@ -361,7 +362,7 @@ public partial class AS_Report_Form_ReportPengajuanAsuransi : System.Web.UI.Page
                             wsDek.Cell(barisD, 6).SetValue(row["NoKtp"].ToString());
                             wsDek.Cell(barisD, 7).Value = row["TglLahir"].ToString();
                             wsDek.Cell(barisD, 8).Value = row["Usia"].ToString();
-                            wsDek.Cell(barisD, 9).Value = row["Nofaktur"].ToString();
+                            wsDek.Cell(barisD, 9).Value = row["no_spk"].ToString();
                             wsDek.Cell(barisD, 10).Value = row["Pekerjaan"].ToString(); 
 
                             decimal plafonD = 0m;
@@ -396,6 +397,7 @@ public partial class AS_Report_Form_ReportPengajuanAsuransi : System.Web.UI.Page
                             wsDek.Cell(barisD, 17).Style.NumberFormat.Format = "#,##0";
 
                             wsDek.Cell(barisD, 18).Value = row["nama_cabang"].ToString();
+                            wsDek.Cell(barisD, 19).Value = row["namasumberdana"].ToString();
 
                             totalPlafonD += plafonD;
                             totalPremiD += premiD;

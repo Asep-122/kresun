@@ -52,6 +52,13 @@
     <link href="../../plugins/datatables/responsive.bootstrap4.min.css" rel="stylesheet" type="text/css" />
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
+        <!-- Buttons JS -->
+    <script src="https://cdn.datatables.net/buttons/2.4.2/js/dataTables.buttons.min.js"></script>
+
+    <!-- Export dependencies -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/pdfmake.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/vfs_fonts.js"></script>
    
    
     <script type="text/javascript">
@@ -339,6 +346,47 @@ function sweetAlertsave(btnSimpan,errMsg) {
             });  
             $('.selectpicker').selectpicker();
 
+            $(function () {
+
+                var tables = $('#<%= GRTP.ClientID %>').DataTable({
+                    dom: 'Bfrtip',
+                  buttons: [
+                      'copy',
+                      {
+                          extend: 'pdfHtml5',
+                          orientation: 'landscape',
+                          pageSize: 'A4',
+                          exportOptions: {
+                              columns: ':visible'
+                          },
+                          customize: function (doc) {
+                              doc.pageMargins = [10, 10, 10, 10];
+                              doc.defaultStyle.fontSize = 8;
+                              doc.styles.tableHeader.fontSize = 9;
+
+                              var tableNode = doc.content.find(function (item) {
+                                  return item.table;
+                              });
+
+                              if (tableNode && tableNode.table && tableNode.table.body) {
+                                  tableNode.table.widths =
+                                      Array(tableNode.table.body[0].length).fill('*');
+                              }
+                          }
+                      },
+                      'excel'
+                  ],
+                  scrollX: true,
+                  order: [],
+                  columnDefs: [{
+                      targets: 'no-sort',
+                      orderable: false,
+                  }],
+                  retrieve: true
+              });            
+
+                            tables.buttons().container().appendTo('#<%= GRTP.ClientID %>_wrapper .col-md-6:eq(0)');
+                        });
 
             $(function () {
                 window.savePageDT = function () {
@@ -735,7 +783,7 @@ function sweetAlertsave(btnSimpan,errMsg) {
                                              <label for="inputState" class="col-2 col-form-label">Filter</label> 
                                             <div class="col-8">
                                                 <asp:DropDownList ID="ddlfilter" CssClass="selectpicker show-tick col-12" runat="server" data-style="btn-custom" OnSelectedIndexChanged="ddlfilter_SelectedIndexChanged" AutoPostBack="true">
-                                                    <asp:ListItem Text="Periode" Value="Periode"></asp:ListItem>
+                                                    <%--<asp:ListItem Text="Periode" Value="Periode"></asp:ListItem>--%>
 													<asp:ListItem Text="ALL" Value="ALL"></asp:ListItem>
                                                 </asp:DropDownList>
                                             </div>
@@ -1054,7 +1102,14 @@ function sweetAlertsave(btnSimpan,errMsg) {
 <!-- Toastr js -->
 <script src="../../plugins/jquery-toastr/jquery.toast.min.js" type="text/javascript"></script>
 
-
+        <!-- Buttons examples -->
+<script src="../../plugins/datatables/dataTables.buttons.min.js"></script>
+<script src="../../plugins/datatables/buttons.bootstrap4.min.js"></script>
+<script src="../../plugins/datatables/jszip.min.js"></script>
+<script src="../../plugins/datatables/pdfmake.min.js"></script>
+<script src="../../plugins/datatables/vfs_fonts.js"></script>
+<script src="../../plugins/datatables/buttons.html5.min.js"></script>
+<script src="../../plugins/datatables/buttons.print.min.js"></script>
 
 </html>
 

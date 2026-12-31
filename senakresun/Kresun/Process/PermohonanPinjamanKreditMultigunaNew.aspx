@@ -2015,7 +2015,7 @@
                                                                 </div>
                                                                 <div class="col-md-6">
 
-                                                                        <asp:TextBox ID="txttgllahir" Enabled="false" CssClass="form-control" TextMode="DateTime" runat="server" AutoPostBack="true" OnTextChanged="txtusia_OnChange" ></asp:TextBox>
+                                                                        <asp:TextBox ID="txttgllahir"  CssClass="form-control" TextMode="DateTime" runat="server" AutoPostBack="true" OnTextChanged="txtusia_OnChange" ></asp:TextBox>
                                                                 </div>
                                                             </div>
                                                   

@@ -871,7 +871,7 @@ public partial class CL_Process_MasukTrnSaldoSetoran : System.Web.UI.Page
         DateTime xtanggal = DateTime.Parse(ge.ListDataset.Tables[0].Rows[0]["tanggal"].ToString());
         if (xstatus == "1")
         {
-            ScriptManager.RegisterStartupScript(this, this.GetType(), "Javascript", "javascript:Alert('Date diluar fiskal Bulan ini!','Cek tanggal','top-right','success','0');", true);
+            ScriptManager.RegisterStartupScript(this, this.GetType(), "Javascript", "javascript:SweetAlert('Date diluar fiskal Bulan ini!','Cek tanggal','top-right','success','0');", true);
             txttgltrn.Text = xtanggal.ToString("dd-MM-yyyy");
        
         }

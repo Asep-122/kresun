@@ -711,6 +711,13 @@ function sweetAlertsave(btnSimpan,errMsg) {
                                             </ItemTemplate>
                                             <HeaderStyle Height="30px" CssClass="align-center"></HeaderStyle>
                                             <ItemStyle HorizontalAlign="Left"></ItemStyle>
+                                        </asp:TemplateField>                                      
+                                    <asp:TemplateField HeaderText="Koperasi" Visible="false">
+                                            <ItemTemplate>
+                                                <asp:Label ID="lblKoperasi" runat="server" Text='<%#DataBinder.Eval(Container.DataItem, "koperasi")%>'></asp:Label>
+                                            </ItemTemplate>
+                                            <HeaderStyle Height="30px" CssClass="align-center"></HeaderStyle>
+                                            <ItemStyle HorizontalAlign="Left"></ItemStyle>
                                         </asp:TemplateField> 
 
                                    
@@ -862,16 +869,22 @@ function sweetAlertsave(btnSimpan,errMsg) {
                                     <label for="inputpid" class="col-9 col-form-label">Tanggal Transaksi</label>
                                      <asp:TextBox ID="txttgltrn" enabled="true" CssClass="form-control" required="required" runat="server" MaxLength="10"  AutoPostBack="true" OnTextChanged="txtdate_TextChanged"></asp:TextBox>      
                                     </div>
-
-                                    
+                                   <div class="form-group">
+                                        <asp:label ID="Label13"  runat="server" class="col-form-label">Umur</asp:label>
+                                        <asp:TextBox CssClass="form-control" enabled="false" ID="TextBox1"   runat="server"  ></asp:TextBox>
+                                    </div>                                                                                                                                                           
+                                    <div class="form-group">
+                                            <asp:label ID="Label14"  runat="server" class="col-form-label">No Polis</asp:label>
+                                          <asp:TextBox CssClass="form-control" enabled="true" ID="txtNoPolis"   runat="server"  ></asp:TextBox>
+                                    </div>                                    
                                      <div class="form-group">
-                                    <label for="inputpid" class="col-3 col-form-label">Keterangan</label>
-                                    <asp:TextBox CssClass="form-control" enabled="true" ID="txtKeterangan" MaxLength="150"  required="required"  runat="server" TextMode="MultiLine"></asp:TextBox>
-                                     
+                                        <label for="inputpid" class="col-3 col-form-label">No Reference</label>
+                                        <asp:TextBox CssClass="form-control" enabled="true" ID="txtNoReference" MaxLength="150"   runat="server"></asp:TextBox>                                     
+                                    </div>                                     
+                                    <div class="form-group">
+                                        <label for="inputpid" class="col-3 col-form-label">Keterangan</label>
+                                        <asp:TextBox CssClass="form-control" enabled="true" ID="txtKeterangan" MaxLength="150"  required="required"  runat="server" TextMode="MultiLine"></asp:TextBox>                                     
                                     </div>
-
-
-
                                 </div>                                                    
                             </div>
                            </div>
@@ -908,6 +921,12 @@ function sweetAlertsave(btnSimpan,errMsg) {
                                     <asp:TextBox ID="txtnamaasuransilama" Enabled="false" CssClass="form-control"  runat="server" MaxLength="50"></asp:TextBox>
                                                                                               
                                 </div>
+                                    <div class="form-group">
+                                    <label for="ddlkoperasilama" class="col-3 col-form-label"> Koperasi</label>
+                                    <asp:DropDownList ID="ddlkoperasilama" CssClass="selectpicker show-tick" runat="server" data-style="btn-custom" AutoPostBack="true" Enabled="false" width ="400">
+                                        <asp:ListItem Text="SPM" Value="0"></asp:ListItem>
+                                        <asp:ListItem Text="SERAMBI DANA" Value="1"></asp:ListItem>
+                                    </asp:DropDownList>                                 </div>
                                  <div class="form-group">
                                     <label for="inputpid" class="col-3 col-form-label">Currency</label>
                                     <asp:DropDownList ID="ddlkodecrcasuransilama" CssClass="selectpicker show-tick" runat="server" data-style="btn-custom"  ></asp:DropDownList>
@@ -941,7 +960,7 @@ function sweetAlertsave(btnSimpan,errMsg) {
                              
                                
                                     
-                                        <div class="form-group">
+                                  <div class="form-group">
                                     <label for="inputCity" class="col-form-label">Kode Asuransi</label>
                                     <asp:DropDownList ID="ddlasuransibaru" CssClass="selectpicker show-tick" runat="server" data-style="btn-custom" AutoPostBack="true" width ="400" OnSelectedIndexChanged ="ddlasuransibaru_SelectedIndexChanged"></asp:DropDownList> 
                                  </div>
@@ -950,16 +969,23 @@ function sweetAlertsave(btnSimpan,errMsg) {
                                     <asp:TextBox ID="txtnamaasuransibaru" Enabled="false" CssClass="form-control"  runat="server" MaxLength="50"></asp:TextBox>
                                                                                               
                                 </div>
+                                  <div class="form-group">
+                                    <label for="ddlkoperasibaru" class="col-form-label">Nama Koperasi</label>
+                                    <asp:DropDownList ID="ddlkoperasibaru" CssClass="selectpicker show-tick" runat="server" data-style="btn-custom" AutoPostBack="true" Enabled="false" width ="400">
+                                        <asp:ListItem Text="SPM" Value="0"></asp:ListItem>
+                                        <asp:ListItem Text="SERAMBI DANA" Value="1"></asp:ListItem>
+                                    </asp:DropDownList> 
+                                 </div>
+
                                  <div class="form-group">
                                     <label for="inputpid" class="col-3 col-form-label">Currency</label>
                                     <asp:DropDownList ID="ddlcrcasuransibaru" CssClass="selectpicker show-tick" runat="server" data-style="btn-custom"  AutoPostBack="true" ></asp:DropDownList>
-                                    <asp:TextBox ID="txtkursasuransibaru" CssClass="form-control" runat="server" MaxLength="50" onkeypress="return isnumerickey(event);"></asp:TextBox>
-                                                                                              
+                                    <asp:TextBox ID="txtkursasuransibaru" CssClass="form-control" runat="server" MaxLength="50" onkeypress="return isnumerickey(event);"></asp:TextBox>                                                                                           
                                 </div>
 
                                 <div class="form-group">
                                 <asp:label ID="Label1"  runat="server" class="col-form-label">Rate Asuransi </asp:label>
-                                       <asp:TextBox ID="txtrateasuransiBaru" Enabled="false" CssClass="form-control"  runat="server" MaxLength="50"></asp:TextBox>
+                                       <asp:TextBox ID="txtrateasuransiBaru" Enabled="false" CssClass="form-control"  runat="server" MaxLength="50" OnTextChanged="txtrateasuransiBaru_TextChanged" AutoPostBack ="true"></asp:TextBox>
                                
                                 </div>
 

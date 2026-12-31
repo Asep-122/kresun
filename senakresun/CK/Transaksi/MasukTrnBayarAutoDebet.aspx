@@ -329,6 +329,18 @@ function sweetAlertsave(btnSimpan,errMsg) {
         } 
         $(document).ready(InIEvent);
         function InIEvent() {
+
+
+
+            window.savePageDT = function () {
+
+                var table = $('#GRTP').DataTable();
+
+                sessionStorage.setItem("grtp_page", table.page());
+
+                console.log(table.page());
+            };
+
             $("div").remove(".tooltip");
             $.getScript("../assets/js/jquery.core.js");
 
@@ -355,15 +367,26 @@ function sweetAlertsave(btnSimpan,errMsg) {
 
 
             $(function () {
-                window.savePageDT = function () {
 
-                    var table = $('#GRTP').DataTable();
+                var tableX = $('#GRTP').DataTable({
+                    scrollX: true,
+                    dom: 'Bfrtip',
+                    buttons: [
+                        'csv',
+                        'excel',
+                        {
+                            extend: 'pdfHtml5',
+                            orientation: 'landscape',
+                            pageSize: 'A4'
+                        },
+                        'print'
+                    ]
+                });
 
-                    sessionStorage.setItem("grtp_page", table.page());
+      
 
-                    console.log(table.page());
-                };
-                function initDT() {
+
+/*                function initDT() {
                     console.log("initDT dipanggil");
                     if ($.fn.DataTable.isDataTable('#GRTP')) {
                         tableX = $('#GRTP').DataTable(); // ambil instance yang sudah ada
@@ -388,60 +411,20 @@ function sweetAlertsave(btnSimpan,errMsg) {
                     }
 
 
-                }
+                }*/
+
+
 
                 Sys.Application.add_load(function () {
                     console.log("add_load dipanggil");
                     restorePageDT();
-                    initDT();
-
+     
                 });
 
+                function restorePageDT() {
+                    sessionStorage.removeItem("grtp_page");
+                }
 
-                var table = $('#GRData').dataTable({
-                    "order": [],
-                    "columnDefs": [{
-                        "targets": 'no-sort',
-                        "orderable": false,
-                    }],
-                    ordering: [[0, 'asc']],
-                    "scrollX": true,
-                    retrieve: true
-
-                });
-                var tableX = $('#GRRP').dataTable({
-                    "order": [],
-                    "columnDefs": [{
-                        "targets": 'no-sort',
-                        "orderable": false,
-                    }],
-                    ordering: [[0, 'asc']],
-                    "scrollX": true,
-                    retrieve: true
-
-                });
-                var tableX = $('#GRTP').dataTable({
-                    "order": [],
-                    "columnDefs": [{
-                        "targets": 'no-sort',
-                        "orderable": false,
-                    }],
-                    ordering: [[0, 'asc']],
-                    "scrollX": true,
-                    retrieve: true
-
-                });
-                        var tableX = $('#Grduangmuka').dataTable({
-                    "order": [],
-                    "columnDefs": [{
-                        "targets": 'no-sort',
-                        "orderable": false,
-                    }],
-                    ordering: [[0, 'asc']],
-                    "scrollX": true,
-                    retrieve: true
-
-                });
 
             });
 
@@ -792,6 +775,7 @@ function sweetAlertsave(btnSimpan,errMsg) {
                                                         <HeaderStyle CssClass="align-center" ForeColor="Black" />
                                                         <ItemStyle HorizontalAlign="Center" />
                                                         <ItemTemplate>
+                                                            <span style="display:none"><%# Eval("jlhdibayar", "{0:F2}") %></span>
                                                             <div class="form-group">
                                                                 <div class="form-line">                                                                                         
                                                                     <asp:TextBox enabled="true" CssClass="form-control" ID="jlhdibayar" Text='<%#DataBinder.Eval(Container.DataItem, "JlhDibayar","{0:N2}")%>' Width="120" runat="server"  onkeypress="return isnumerickey(event);" required="required" onblur="checkTextField1(this);savePageDT();"  AutoPostBack="true" onkeyup="javascript:this.value=Comma(this.value);savePageDT();" OnTextChanged ="txtjlhbayar_TextChanged" ></asp:TextBox>
@@ -1017,6 +1001,14 @@ function sweetAlertsave(btnSimpan,errMsg) {
 <!-- App js -->
 <script src="../../assets/js/jquery.app.js"></script>
 
+    <!-- Buttons examples -->
+<script src="../../plugins/datatables/dataTables.buttons.min.js"></script>
+<script src="../../plugins/datatables/buttons.bootstrap4.min.js"></script>
+<script src="../../plugins/datatables/jszip.min.js"></script>
+<script src="../../plugins/datatables/pdfmake.min.js"></script>
+<script src="../../plugins/datatables/vfs_fonts.js"></script>
+<script src="../../plugins/datatables/buttons.html5.min.js"></script>
+<script src="../../plugins/datatables/buttons.print.min.js"></script>
 
 
 <!-- Toastr js -->

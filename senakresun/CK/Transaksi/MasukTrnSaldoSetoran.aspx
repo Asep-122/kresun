@@ -521,31 +521,31 @@ prm.add_endRequest(EndRequestHandler);
 function BeginRequestHandler(sender, args) {
 //Shows the modal popup - the update progress
     //alert("1");
-var popup = $find('<%= modalPopup.ClientID %>');
+<%--var popup = $find('<%= modalPopup.ClientID %>');
 if (popup != null) {
 popup.show();
-}
+}--%>
 }
 
 
 function EndRequestHandler(sender, args) {
 //Hide the modal popup - the update progress
     //alert("2");
-var popup = $find('<%= modalPopup.ClientID %>');
+<%--var popup = $find('<%= modalPopup.ClientID %>');
 if (popup != null) {
 popup.hide();
-}
+}--%>
 }
 </script>
         <asp:UpdateProgress ID="UpdateProgress" runat="server">
-<ProgressTemplate>
+<%--<ProgressTemplate>
 <div class="xcenter">
 <asp:Image ID="Image1" ImageUrl="/assets/images/L6.gif" AlternateText="Processing" runat="server" Width="136px"/>
 </div>
-</ProgressTemplate>
+</ProgressTemplate>--%>
 </asp:UpdateProgress>
-<ajaxToolkit:ModalPopupExtender ID="modalPopup" runat="server" TargetControlID="UpdateProgress"
-PopupControlID="UpdateProgress" BackgroundCssClass="modalPopup" />
+<%--<ajaxToolkit:ModalPopupExtender ID="modalPopup" runat="server" TargetControlID="UpdateProgress"
+PopupControlID="UpdateProgress" BackgroundCssClass="modalPopup" />--%>
         <asp:UpdatePanel ID="UpdatePanel1" runat="server" UpdateMode="Conditional">
         <ContentTemplate>
             <asp:LinkButton ID="LinkButton1" runat="server" OnClick="LinkButton1_Click"></asp:LinkButton>   <!-- delete  -->

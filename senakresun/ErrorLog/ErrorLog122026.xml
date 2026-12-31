@@ -1,0 +1,630 @@
+<?xml version="1.0" standalone="yes"?>
+<DocumentElement>
+  <ErrorLog>
+    <ID>1</ID>
+    <ErrorText>DataBinding: 'System.Data.DataRowView' does not contain a property with the name 'KodeSumberDana'.</ErrorText>
+    <FileError>ListTagihanKantorBayar.aspx</FileError>
+    <FromUser>SUPERADMIN</FromUser>
+    <TglError>2026-12-01 10.05.08</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>2</ID>
+    <ErrorText>Object reference not set to an instance of an object.</ErrorText>
+    <FileError>ListTagihanKantorBayar.aspx</FileError>
+    <FromUser>SUPERADMIN</FromUser>
+    <TglError>2026-12-01 10.05.13</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>3</ID>
+    <ErrorText>Column 'NilaiTabungan' does not belong to table Table.</ErrorText>
+    <FileError>PermohonanPinjamanKreditApprovalSena1.aspx</FileError>
+    <FromUser>ITDEV</FromUser>
+    <TglError>2026-12-02 13.48.54</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>4</ID>
+    <ErrorText>Object reference not set to an instance of an object.</ErrorText>
+    <FileError>UploadDokumentPencairanKreditNasabah.aspx</FileError>
+    <FromUser>ITDEV</FromUser>
+    <TglError>2026-12-03 11.44.01</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>5</ID>
+    <ErrorText>Object reference not set to an instance of an object.</ErrorText>
+    <FileError>UploadDokumentPencairanKreditNasabah.aspx</FileError>
+    <FromUser>ITDEV</FromUser>
+    <TglError>2026-12-03 12.04.51</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>6</ID>
+    <ErrorText>Input string was not in a correct format.</ErrorText>
+    <FileError>ListTagihanKantorBayar.aspx</FileError>
+    <FromUser>ITDEV</FromUser>
+    <TglError>2026-12-03 15.18.43</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>7</ID>
+    <ErrorText>Input string was not in a correct format.</ErrorText>
+    <FileError>ListTagihanKantorBayar.aspx</FileError>
+    <FromUser>ITDEV</FromUser>
+    <TglError>2026-12-03 15.25.52</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>8</ID>
+    <ErrorText>Input string was not in a correct format.</ErrorText>
+    <FileError>ListTagihanKantorBayar.aspx</FileError>
+    <FromUser>ITDEV</FromUser>
+    <TglError>2026-12-03 15.34.03</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>9</ID>
+    <ErrorText>Execution Timeout Expired.  The timeout period elapsed prior to completion of the operation or the server is not responding.</ErrorText>
+    <FileError>PermohonanPinjamanKreditAsuransi.aspx</FileError>
+    <FromUser>SUPERADMIN</FromUser>
+    <TglError>2026-12-03 16.54.06</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>10</ID>
+    <ErrorText>'ddlprovisi' has a SelectedValue which is invalid because it does not exist in the list of items.
+Parameter name: value</ErrorText>
+    <FileError>PermohonanPinjamanKreditMultigunaNew.aspx</FileError>
+    <FromUser>SUPERADMIN</FromUser>
+    <TglError>2026-12-04 08.18.55</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>11</ID>
+    <ErrorText>'ddlprovisi' has a SelectedValue which is invalid because it does not exist in the list of items.
+Parameter name: value</ErrorText>
+    <FileError>PermohonanPinjamanKreditMultigunaNew.aspx</FileError>
+    <FromUser>SUPERADMIN</FromUser>
+    <TglError>2026-12-04 08.22.17</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>12</ID>
+    <ErrorText>'ddlprovisi' has a SelectedValue which is invalid because it does not exist in the list of items.
+Parameter name: value</ErrorText>
+    <FileError>PermohonanPinjamanKreditMultigunaNew.aspx</FileError>
+    <FromUser>SUPERADMIN</FromUser>
+    <TglError>2026-12-04 08.22.18</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>13</ID>
+    <ErrorText>999201A</ErrorText>
+    <FileError>PencairanKreditSumberDana.aspx</FileError>
+    <FromUser>SUPERADMIN</FromUser>
+    <TglError>2026-12-04 08.39.37</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>14</ID>
+    <ErrorText>Input string was not in a correct format.</ErrorText>
+    <FileError>TerimaFeeChaneling.aspx</FileError>
+    <FromUser>SUPERADMIN</FromUser>
+    <TglError>2026-12-06 00.57.41</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>15</ID>
+    <ErrorText>Input string was not in a correct format.</ErrorText>
+    <FileError>TerimaFeeChaneling.aspx</FileError>
+    <FromUser>SUPERADMIN</FromUser>
+    <TglError>2026-12-06 01.00.00</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>16</ID>
+    <ErrorText>Input string was not in a correct format.</ErrorText>
+    <FileError>TerimaFeeChaneling.aspx</FileError>
+    <FromUser>SUPERADMIN</FromUser>
+    <TglError>2026-12-06 01.02.44</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>17</ID>
+    <ErrorText>Execution Timeout Expired.  The timeout period elapsed prior to completion of the operation or the server is not responding.</ErrorText>
+    <FileError>TerimaFeeChaneling.aspx</FileError>
+    <FromUser>SUPERADMIN</FromUser>
+    <TglError>2026-12-06 02.48.17</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>18</ID>
+    <ErrorText>Execution Timeout Expired.  The timeout period elapsed prior to completion of the operation or the server is not responding.</ErrorText>
+    <FileError>TerimaFeeChaneling.aspx</FileError>
+    <FromUser>SUPERADMIN</FromUser>
+    <TglError>2026-12-06 03.08.14</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>19</ID>
+    <ErrorText>DataBinding: 'System.Data.DataRowView' does not contain a property with the name 'feechanneling'.</ErrorText>
+    <FileError>TerimaFeeChaneling.aspx</FileError>
+    <FromUser>SUPERADMIN</FromUser>
+    <TglError>2026-12-06 03.15.56</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>20</ID>
+    <ErrorText>DataBinding: 'System.Data.DataRowView' does not contain a property with the name 'feechanneling'.</ErrorText>
+    <FileError>TerimaFeeChaneling.aspx</FileError>
+    <FromUser>SUPERADMIN</FromUser>
+    <TglError>2026-12-06 03.16.14</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>21</ID>
+    <ErrorText>'ddlkdsup' has a SelectedValue which is invalid because it does not exist in the list of items.
+Parameter name: value</ErrorText>
+    <FileError>TerimaFeeChaneling.aspx</FileError>
+    <FromUser>SUPERADMIN</FromUser>
+    <TglError>2026-12-06 03.28.01</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>22</ID>
+    <ErrorText>Could not find stored procedure 'gettglsekarangX'.</ErrorText>
+    <FileError>AutoDebetSumberDana.aspx</FileError>
+    <FromUser>SUPERADMIN</FromUser>
+    <TglError>2026-12-07 10.03.55</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>23</ID>
+    <ErrorText>Could not find stored procedure 'gettglsekarangX'.</ErrorText>
+    <FileError>AutoDebetSumberDana.aspx</FileError>
+    <FromUser>SUPERADMIN</FromUser>
+    <TglError>2026-12-07 10.04.39</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>24</ID>
+    <ErrorText>Object reference not set to an instance of an object.</ErrorText>
+    <FileError>AutoDebetNasabah.aspx</FileError>
+    <FromUser>SUPERADMIN</FromUser>
+    <TglError>2026-12-07 19.04.37</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>25</ID>
+    <ErrorText>Index was outside the bounds of the array.</ErrorText>
+    <FileError>AutoDebetNasabah.aspx</FileError>
+    <FromUser>SUPERADMIN</FromUser>
+    <TglError>2026-12-07 19.18.44</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>26</ID>
+    <ErrorText>@KdSumberDana is not a parameter for procedure CL_Trn_AUTODEBET_Save.</ErrorText>
+    <FileError>AutoDebetNasabah.aspx</FileError>
+    <FromUser>SUPERADMIN</FromUser>
+    <TglError>2026-12-07 19.19.29</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>27</ID>
+    <ErrorText>@KdSumberDana is not a parameter for procedure CL_Trn_AUTODEBET_Save.</ErrorText>
+    <FileError>AutoDebetNasabah.aspx</FileError>
+    <FromUser>SUPERADMIN</FromUser>
+    <TglError>2026-12-07 19.20.21</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>28</ID>
+    <ErrorText>@KdSumberDana is not a parameter for procedure CL_Trn_AUTODEBET_Save.</ErrorText>
+    <FileError>AutoDebetNasabah.aspx</FileError>
+    <FromUser>SUPERADMIN</FromUser>
+    <TglError>2026-12-07 19.21.05</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>29</ID>
+    <ErrorText>@KdSumberDana is not a parameter for procedure CL_Trn_AUTODEBET_Save.</ErrorText>
+    <FileError>AutoDebetNasabah.aspx</FileError>
+    <FromUser>SUPERADMIN</FromUser>
+    <TglError>2026-12-07 19.23.16</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>30</ID>
+    <ErrorText>Object reference not set to an instance of an object.</ErrorText>
+    <FileError>AutoDebetNasabah.aspx</FileError>
+    <FromUser>SUPERADMIN</FromUser>
+    <TglError>2026-12-07 19.31.53</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>31</ID>
+    <ErrorText>Object reference not set to an instance of an object.</ErrorText>
+    <FileError>AutoDebetNasabah.aspx</FileError>
+    <FromUser>SUPERADMIN</FromUser>
+    <TglError>2026-12-07 19.32.03</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>32</ID>
+    <ErrorText>Object reference not set to an instance of an object.</ErrorText>
+    <FileError>AutoDebetNasabah.aspx</FileError>
+    <FromUser>SUPERADMIN</FromUser>
+    <TglError>2026-12-07 19.33.21</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>33</ID>
+    <ErrorText>Object reference not set to an instance of an object.</ErrorText>
+    <FileError>AutoDebetNasabah.aspx</FileError>
+    <FromUser>SUPERADMIN</FromUser>
+    <TglError>2026-12-07 19.35.11</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>34</ID>
+    <ErrorText>Object reference not set to an instance of an object.</ErrorText>
+    <FileError>AutoDebetNasabah.aspx</FileError>
+    <FromUser>SUPERADMIN</FromUser>
+    <TglError>2026-12-07 19.36.14</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>35</ID>
+    <ErrorText>Object reference not set to an instance of an object.</ErrorText>
+    <FileError>AutoDebetNasabah.aspx</FileError>
+    <FromUser>SUPERADMIN</FromUser>
+    <TglError>2026-12-07 19.36.31</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>36</ID>
+    <ErrorText>Object reference not set to an instance of an object.</ErrorText>
+    <FileError>AutoDebetNasabah.aspx</FileError>
+    <FromUser>SUPERADMIN</FromUser>
+    <TglError>2026-12-07 19.38.42</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>37</ID>
+    <ErrorText>Object reference not set to an instance of an object.</ErrorText>
+    <FileError>AutoDebetNasabah.aspx</FileError>
+    <FromUser>SUPERADMIN</FromUser>
+    <TglError>2026-12-07 19.39.20</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>38</ID>
+    <ErrorText>DataBinding: 'System.Data.DataRowView' does not contain a property with the name 'NamaSumberDana'.</ErrorText>
+    <FileError>AutoDebetNasabah.aspx</FileError>
+    <FromUser>SUPERADMIN</FromUser>
+    <TglError>2026-12-07 19.40.20</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>39</ID>
+    <ErrorText>DataBinding: 'System.Data.DataRowView' does not contain a property with the name 'NamaSumberDana'.</ErrorText>
+    <FileError>AutoDebetNasabah.aspx</FileError>
+    <FromUser>SUPERADMIN</FromUser>
+    <TglError>2026-12-07 19.40.57</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>40</ID>
+    <ErrorText>DataBinding: 'System.Data.DataRowView' does not contain a property with the name 'NamaSumberDana'.</ErrorText>
+    <FileError>AutoDebetNasabah.aspx</FileError>
+    <FromUser>SUPERADMIN</FromUser>
+    <TglError>2026-12-07 19.42.35</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>41</ID>
+    <ErrorText>Object reference not set to an instance of an object.</ErrorText>
+    <FileError>AutoDebetNasabah.aspx</FileError>
+    <FromUser>SUPERADMIN</FromUser>
+    <TglError>2026-12-08 09.01.52</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>42</ID>
+    <ErrorText>Execution Timeout Expired.  The timeout period elapsed prior to completion of the operation or the server is not responding.</ErrorText>
+    <FileError>TrnTransferFeeChannelling.aspx</FileError>
+    <FromUser>SUPERADMIN</FromUser>
+    <TglError>2026-12-08 09.39.12</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>43</ID>
+    <ErrorText>Execution Timeout Expired.  The timeout period elapsed prior to completion of the operation or the server is not responding.</ErrorText>
+    <FileError>TrnTransferFeeChannelling.aspx</FileError>
+    <FromUser>SUPERADMIN</FromUser>
+    <TglError>2026-12-08 09.40.55</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>44</ID>
+    <ErrorText>Execution Timeout Expired.  The timeout period elapsed prior to completion of the operation or the server is not responding.</ErrorText>
+    <FileError>TrnTransferFeeChannelling.aspx</FileError>
+    <FromUser>SUPERADMIN</FromUser>
+    <TglError>2026-12-08 09.42.49</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>45</ID>
+    <ErrorText>Execution Timeout Expired.  The timeout period elapsed prior to completion of the operation or the server is not responding.</ErrorText>
+    <FileError>TrnTransferFeeChannelling.aspx</FileError>
+    <FromUser>SUPERADMIN</FromUser>
+    <TglError>2026-12-08 09.47.22</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>46</ID>
+    <ErrorText>DataBinding: 'System.Data.DataRowView' does not contain a property with the name 'NamaSumberDana'.</ErrorText>
+    <FileError>AutoDebetNasabah.aspx</FileError>
+    <FromUser>SUPERADMIN</FromUser>
+    <TglError>2026-12-08 14.52.51</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>47</ID>
+    <ErrorText>DataBinding: 'System.Data.DataRowView' does not contain a property with the name 'NamaSumberDana'.</ErrorText>
+    <FileError>AutoDebetNasabah.aspx</FileError>
+    <FromUser>SUPERADMIN</FromUser>
+    <TglError>2026-12-08 14.53.03</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>48</ID>
+    <ErrorText>Failed to convert parameter value from a String to a Decimal.</ErrorText>
+    <FileError>PermohonanPinjamanKreditApprovalSena1.aspx</FileError>
+    <FromUser>SUPERADMIN</FromUser>
+    <TglError>2026-12-09 10.34.54</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>49</ID>
+    <ErrorText>Failed to convert parameter value from a String to a Decimal.</ErrorText>
+    <FileError>PermohonanPinjamanKreditApprovalSena1.aspx</FileError>
+    <FromUser>SUPERADMIN</FromUser>
+    <TglError>2026-12-09 10.38.37</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>50</ID>
+    <ErrorText>'ddlkodeasuransi' has a SelectedValue which is invalid because it does not exist in the list of items.
+Parameter name: value</ErrorText>
+    <FileError>PermohonanPinjamanKreditApprovalSena1.aspx</FileError>
+    <FromUser>SUPERADMIN</FromUser>
+    <TglError>2026-12-09 11.54.54</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>51</ID>
+    <ErrorText>'ddlkodeasuransi' has a SelectedValue which is invalid because it does not exist in the list of items.
+Parameter name: value</ErrorText>
+    <FileError>PermohonanPinjamanKreditApprovalSena1.aspx</FileError>
+    <FromUser>SUPERADMIN</FromUser>
+    <TglError>2026-12-09 11.54.55</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>52</ID>
+    <ErrorText>Divide by zero error encountered.</ErrorText>
+    <FileError>PermohonanPinjamanKreditApprovalSena1.aspx</FileError>
+    <FromUser>SUPERADMIN</FromUser>
+    <TglError>2026-12-09 11.57.05</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>53</ID>
+    <ErrorText>Divide by zero error encountered.</ErrorText>
+    <FileError>PermohonanPinjamanKreditApprovalSena1.aspx</FileError>
+    <FromUser>SUPERADMIN</FromUser>
+    <TglError>2026-12-09 11.57.17</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>54</ID>
+    <ErrorText>Divide by zero error encountered.</ErrorText>
+    <FileError>PermohonanPinjamanKreditApprovalSena1.aspx</FileError>
+    <FromUser>SUPERADMIN</FromUser>
+    <TglError>2026-12-09 12.06.11</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>55</ID>
+    <ErrorText>'ddlkodeasuransi' has a SelectedValue which is invalid because it does not exist in the list of items.
+Parameter name: value</ErrorText>
+    <FileError>PermohonanPinjamanKreditApprovalSena1.aspx</FileError>
+    <FromUser>SUPERADMIN</FromUser>
+    <TglError>2026-12-09 12.08.31</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>56</ID>
+    <ErrorText>'ddlkodeasuransi' has a SelectedValue which is invalid because it does not exist in the list of items.
+Parameter name: value</ErrorText>
+    <FileError>PermohonanPinjamanKreditApprovalSena1.aspx</FileError>
+    <FromUser>SUPERADMIN</FromUser>
+    <TglError>2026-12-09 12.10.35</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>57</ID>
+    <ErrorText>'ddlkodeasuransi' has a SelectedValue which is invalid because it does not exist in the list of items.
+Parameter name: value</ErrorText>
+    <FileError>PermohonanPinjamanKreditApprovalSena1.aspx</FileError>
+    <FromUser>SUPERADMIN</FromUser>
+    <TglError>2026-12-09 12.16.41</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>58</ID>
+    <ErrorText>'ddlkodeasuransi' has a SelectedValue which is invalid because it does not exist in the list of items.
+Parameter name: value</ErrorText>
+    <FileError>PermohonanPinjamanKreditApprovalSena1.aspx</FileError>
+    <FromUser>SUPERADMIN</FromUser>
+    <TglError>2026-12-09 12.16.43</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>59</ID>
+    <ErrorText>'ddlkodeasuransi' has a SelectedValue which is invalid because it does not exist in the list of items.
+Parameter name: value</ErrorText>
+    <FileError>PermohonanPinjamanKreditApprovalSena1.aspx</FileError>
+    <FromUser>SUPERADMIN</FromUser>
+    <TglError>2026-12-09 12.19.52</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>60</ID>
+    <ErrorText>Failed to convert parameter value from a String to a DateTime.</ErrorText>
+    <FileError>PermohonanPinjamanKreditApprovalBank.aspx</FileError>
+    <FromUser>SUPERADMIN</FromUser>
+    <TglError>2026-12-09 14.02.46</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>61</ID>
+    <ErrorText>Failed to convert parameter value from a String to a DateTime.</ErrorText>
+    <FileError>PermohonanPinjamanKreditApprovalBank.aspx</FileError>
+    <FromUser>SUPERADMIN</FromUser>
+    <TglError>2026-12-09 14.04.48</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>62</ID>
+    <ErrorText>Execution Timeout Expired.  The timeout period elapsed prior to completion of the operation or the server is not responding.</ErrorText>
+    <FileError>CreateSimulasi.aspx</FileError>
+    <FromUser>SUPERADMIN</FromUser>
+    <TglError>2026-12-15 12.07.47</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>63</ID>
+    <ErrorText>Jangka Waktu Tidak Boleh Lebih Dari Jangka Waktu Max</ErrorText>
+    <FileError>CreateSimulasi.aspx</FileError>
+    <FromUser>SUPERADMIN</FromUser>
+    <TglError>2026-12-16 12.14.26</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>64</ID>
+    <ErrorText>Thread was being aborted.</ErrorText>
+    <FileError>ReportPencairanPerjanjianKredit.aspx</FileError>
+    <FromUser>SUPERADMIN</FromUser>
+    <TglError>2026-12-17 09.48.30</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>65</ID>
+    <ErrorText>Thread was being aborted.</ErrorText>
+    <FileError>ReportSuratRekapDropping.aspx</FileError>
+    <FromUser>SUPERADMIN</FromUser>
+    <TglError>2026-12-22 11.05.23</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>66</ID>
+    <ErrorText>Thread was being aborted.</ErrorText>
+    <FileError>ReportSuratRekapDropping.aspx</FileError>
+    <FromUser>SUPERADMIN</FromUser>
+    <TglError>2026-12-22 17.02.25</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>67</ID>
+    <ErrorText>Column 'Mutasi' does not belong to table Table.</ErrorText>
+    <FileError>ReportSuratRekapDropping.aspx</FileError>
+    <FromUser>SUPERADMIN</FromUser>
+    <TglError>2026-12-23 10.31.09</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>68</ID>
+    <ErrorText>Thread was being aborted.</ErrorText>
+    <FileError>ReportSuratRekapDropping.aspx</FileError>
+    <FromUser>SUPERADMIN</FromUser>
+    <TglError>2026-12-23 10.31.18</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>69</ID>
+    <ErrorText>Column 'Mutasi' does not belong to table Table.</ErrorText>
+    <FileError>ReportSuratRekapDropping.aspx</FileError>
+    <FromUser>SUPERADMIN</FromUser>
+    <TglError>2026-12-23 10.50.09</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>70</ID>
+    <ErrorText>Thread was being aborted.</ErrorText>
+    <FileError>ReportSuratRekapDropping.aspx</FileError>
+    <FromUser>SUPERADMIN</FromUser>
+    <TglError>2026-12-23 10.50.11</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>71</ID>
+    <ErrorText>Column 'MutasiKantorBayar' does not belong to table Table.</ErrorText>
+    <FileError>ReportSuratRekapDropping.aspx</FileError>
+    <FromUser>SUPERADMIN</FromUser>
+    <TglError>2026-12-23 10.50.59</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>72</ID>
+    <ErrorText>Thread was being aborted.</ErrorText>
+    <FileError>ReportSuratRekapDropping.aspx</FileError>
+    <FromUser>SUPERADMIN</FromUser>
+    <TglError>2026-12-23 10.51.00</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>73</ID>
+    <ErrorText>Column 'MutasiKantorBayar' does not belong to table Table.</ErrorText>
+    <FileError>ReportSuratRekapDropping.aspx</FileError>
+    <FromUser>SUPERADMIN</FromUser>
+    <TglError>2026-12-23 10.53.10</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>74</ID>
+    <ErrorText>Thread was being aborted.</ErrorText>
+    <FileError>ReportSuratRekapDropping.aspx</FileError>
+    <FromUser>SUPERADMIN</FromUser>
+    <TglError>2026-12-23 10.53.12</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>75</ID>
+    <ErrorText>Thread was being aborted.</ErrorText>
+    <FileError>ReportSuratRekapDropping.aspx</FileError>
+    <FromUser>SUPERADMIN</FromUser>
+    <TglError>2026-12-23 10.57.14</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>76</ID>
+    <ErrorText>Thread was being aborted.</ErrorText>
+    <FileError>ReportSuratRekapDropping.aspx</FileError>
+    <FromUser>SUPERADMIN</FromUser>
+    <TglError>2026-12-23 11.01.17</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>77</ID>
+    <ErrorText>Thread was being aborted.</ErrorText>
+    <FileError>ReportSuratRekapDropping.aspx</FileError>
+    <FromUser>SUPERADMIN</FromUser>
+    <TglError>2026-12-23 11.17.18</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>78</ID>
+    <ErrorText>Thread was being aborted.</ErrorText>
+    <FileError>ReportSuratRekapDropping.aspx</FileError>
+    <FromUser>SUPERADMIN</FromUser>
+    <TglError>2026-12-23 11.20.20</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>79</ID>
+    <ErrorText>Thread was being aborted.</ErrorText>
+    <FileError>ReportSuratRekapDropping.aspx</FileError>
+    <FromUser>SUPERADMIN</FromUser>
+    <TglError>2026-12-23 11.22.30</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>80</ID>
+    <ErrorText>Thread was being aborted.</ErrorText>
+    <FileError>ReportSuratRekapDropping.aspx</FileError>
+    <FromUser>SUPERADMIN</FromUser>
+    <TglError>2026-12-23 13.23.13</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>81</ID>
+    <ErrorText>Thread was being aborted.</ErrorText>
+    <FileError>ReportSuratRekapDropping.aspx</FileError>
+    <FromUser>SUPERADMIN</FromUser>
+    <TglError>2026-12-23 13.25.17</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>82</ID>
+    <ErrorText>Thread was being aborted.</ErrorText>
+    <FileError>ReportSuratRekapDropping.aspx</FileError>
+    <FromUser>SUPERADMIN</FromUser>
+    <TglError>2026-12-23 13.30.27</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>83</ID>
+    <ErrorText>Thread was being aborted.</ErrorText>
+    <FileError>ReportSuratRekapDropping.aspx</FileError>
+    <FromUser>SUPERADMIN</FromUser>
+    <TglError>2026-12-23 13.39.18</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>84</ID>
+    <ErrorText>Thread was being aborted.</ErrorText>
+    <FileError>ReportSuratRekapDropping.aspx</FileError>
+    <FromUser>SUPERADMIN</FromUser>
+    <TglError>2026-12-23 13.45.58</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>85</ID>
+    <ErrorText>Thread was being aborted.</ErrorText>
+    <FileError>ReportSuratRekapDropping.aspx</FileError>
+    <FromUser>SUPERADMIN</FromUser>
+    <TglError>2026-12-23 13.54.21</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>86</ID>
+    <ErrorText>Thread was being aborted.</ErrorText>
+    <FileError>ReportSuratRekapDropping.aspx</FileError>
+    <FromUser>SUPERADMIN</FromUser>
+    <TglError>2026-12-23 14.02.04</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>87</ID>
+    <ErrorText>Thread was being aborted.</ErrorText>
+    <FileError>ReportSuratRekapDropping.aspx</FileError>
+    <FromUser>SUPERADMIN</FromUser>
+    <TglError>2026-12-23 14.44.44</TglError>
+  </ErrorLog>
+  <ErrorLog>
+    <ID>88</ID>
+    <ErrorText>Failed to convert parameter value from a String to a DateTime.</ErrorText>
+    <FileError>StatusMeninggalpdate.aspx</FileError>
+    <FromUser>SUPERADMIN</FromUser>
+    <TglError>2026-12-24 10.16.53</TglError>
+  </ErrorLog>
+</DocumentElement>

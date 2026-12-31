@@ -117,7 +117,9 @@ public partial class AR_Process_PermohonanPinjamanKreditApprovalSena1: System.We
             //DefaultClass.Global.SqlHelper[] varT = new DefaultClass.Global.SqlHelper[0];
             //ge.ListDataset = gb.GetDataJustOutPut("gettglsekarangXYZ", varT, "constrmf");
             DateTime xtanggal = DateTime.Parse(ge.ListDataset.Tables[0].Rows[0]["tanggal"].ToString());
+            DateTime xtanggalpk = DateTime.Now;
             txttglrealisasi.Text = xtanggal.ToString("dd-MM-yyyy");
+            txttglrealisasipk.Text = xtanggalpk.ToString("dd-MM-yyyy");
             txtmtpensiun.Text = xtanggal.ToString("dd-MM-yyyy");
             txtglskpensiun.Text = xtanggal.ToString("dd-MM-yyyy");
           
@@ -185,7 +187,7 @@ public partial class AR_Process_PermohonanPinjamanKreditApprovalSena1: System.We
 
 
 
-            DefaultClass.Global.SqlHelper[] var88 = new DefaultClass.Global.SqlHelper[18];
+            DefaultClass.Global.SqlHelper[] var88 = new DefaultClass.Global.SqlHelper[20];
             var88[0] = gb.CreateSPParameter("@userlogin", ParameterDirection.Input, SqlDbType.VarChar, 30, SessLoginID, typeof(string));
             var88[1] = gb.CreateSPParameter("@Kdpersh", ParameterDirection.Input, SqlDbType.VarChar, 10, SessKdpersh, typeof(string));
             var88[2] = gb.CreateSPParameter("@KodeCabang", ParameterDirection.Input, SqlDbType.VarChar, 10, Hdnkodecabang.Value, typeof(string));
@@ -216,6 +218,8 @@ public partial class AR_Process_PermohonanPinjamanKreditApprovalSena1: System.We
             var88[15] = gb.CreateSPParameter("@adminbankxpersen", ParameterDirection.Input, SqlDbType.Decimal, 0, txtadminbanktfpsn.Text, typeof(string));
             var88[16] = gb.CreateSPParameter("@terimabersihsumberdana", ParameterDirection.Input, SqlDbType.Decimal, 0, txtterimabersihtf.Text, typeof(string));
             var88[17] = gb.CreateSPParameter("@graceperiode", ParameterDirection.Input, SqlDbType.Decimal, 0, txtgraceperiode.Text, typeof(decimal));
+            var88[18] = gb.CreateSPParameter("@tabungan", ParameterDirection.Input, SqlDbType.Decimal, 0, txtTabungan.Text, typeof(decimal));
+            var88[19] = gb.CreateSPParameter("@tglrealisasipk", ParameterDirection.Input, SqlDbType.SmallDateTime, 0, txttglrealisasipk.Text, typeof(DateTime));
             
             ge.ListDataset = gb.GetDataJustOutPut(SP, var88, "constrmf");
 
@@ -3299,7 +3303,7 @@ public partial class AR_Process_PermohonanPinjamanKreditApprovalSena1: System.We
                         ScriptManager.RegisterStartupScript(this, this.GetType(), "Javascript", "javascript:jv_openModal_root();", true);
 
 
-
+                            
 
                     }
                 }
@@ -5501,7 +5505,7 @@ public partial class AR_Process_PermohonanPinjamanKreditApprovalSena1: System.We
     {
         try
         {
-            decimal  xprovisi=0, xadminbank=0, xterimabersih = 0,xasuransi = 0,xangsuranblokir = 0, xangsurandimukaasuransirp = 0;
+            decimal xprovisi = 0, xadminbank = 0, xadminbanknasabah = 0, xterimabersih = 0, xasuransi = 0, xangsuranblokir = 0, xterimabersihnasabah = 0, xtakeover = 0, xangsurandimukaasuransirp = 0, tabungan = 0, xasuransibank = 0, xgraceperiode = 0;
 
 
             DefaultClass.Global.SqlHelper[] var1xx = new DefaultClass.Global.SqlHelper[4];
@@ -5516,29 +5520,58 @@ public partial class AR_Process_PermohonanPinjamanKreditApprovalSena1: System.We
                 txtprovisitfpsn.Text = gex.ListDataset.Tables[0].Rows[0]["psnprovisi"].ToString();
                 txtadminbanktfpsn.Text = gex.ListDataset.Tables[0].Rows[0]["psnadmin"].ToString();
 
+
                 xprovisi = decimal.Parse(txtplafon.Text) * (decimal.Parse(txtprovisitfpsn.Text) / 100);
                 xadminbank = decimal.Parse(txtplafon.Text) * (decimal.Parse(txtadminbanktfpsn.Text) / 100);
                 xasuransi = decimal.Parse(txtasuransi.Text);
                 xangsuranblokir = decimal.Parse(txtangsuranblokir.Text);
                 xangsurandimukaasuransirp = decimal.Parse(txtangsurandimuka.Text);
+                xgraceperiode = decimal.Parse(txtgraceperiode.Text);
+                xasuransibank = decimal.Parse(txtpremiasuransi.Text);
+                tabungan = decimal.Parse(gex.ListDataset.Tables[0].Rows[0]["NilaiTabungan"].ToString());
+                xterimabersihnasabah = decimal.Parse(txtterimabersihrp.Text);
+                xtakeover = decimal.Parse(txtpelunasan.Text);
+                xadminbanknasabah = decimal.Parse(txtadminbank.Text);
+
                 if (ddlsumberdana.SelectedValue == "A009")
                 {
-                    xterimabersih = decimal.Parse(txtplafon.Text) - (xadminbank + xasuransi + xangsuranblokir + xangsurandimukaasuransirp);
+                    xterimabersih = decimal.Parse(txtplafon.Text) - (xadminbanknasabah + xasuransi + xangsuranblokir + xangsurandimukaasuransirp + tabungan + xgraceperiode);
+                //    lblInfo.Text = "Plafon - (Admin Bank + Asuransi Nasabah + Angsuran Blokir + Angsuran Dimuka + Tabungan)";
+
 
                 }
-                else if(ddlKantorBayar.SelectedValue == "A063")
+                else if (ddlsumberdana.SelectedValue == "A071")
+                {
+                    xterimabersih = decimal.Parse(txtplafon.Text) - (xadminbank + xasuransi + xangsuranblokir + xangsurandimukaasuransirp + tabungan + xgraceperiode);
+                //    lblInfo.Text = "Plafon - (Admin Bank + Asuransi Nasabah + Angsuran Blokir + Angsuran Dimuka + Tabungan)";
+
+
+                }
+
+                else if (ddlsumberdana.SelectedValue == "A070")
                 {
 
-                    xterimabersih = decimal.Parse(txtplafon.Text) - (xprovisi + xadminbank);
+                    xterimabersih = decimal.Parse(txtplafon.Text) - (xprovisi + xadminbank + tabungan + xangsurandimukaasuransirp + xasuransibank + xangsuranblokir + xterimabersihnasabah);
+                //    lblInfo.Attributes["data-bs-title"] = "Plafon - (Provisi Bank + Admin Bank + Tabungan + Premi Asuransi)";
+
+                }
+                else if (ddlKantorBayar.SelectedValue == "A063")
+                {
+
+                    xterimabersih = decimal.Parse(txtplafon.Text) - (xprovisi + xadminbank + tabungan);
+                //    lblInfo.Attributes["data-bs-title"] = "Plafon - (Provisi Bank + Admin Bank  + Tabungan + Premi Asuransi)";
+
                 }
                 else
                 {
-                    xterimabersih = decimal.Parse(txtplafon.Text) - (xprovisi + xadminbank);
+                    xterimabersih = decimal.Parse(txtplafon.Text) - (xprovisi + xadminbank + tabungan);
+                 //   lblInfo.Attributes["data-bs-title"] = "Plafon - (Provisi Bank + Admin Bank  + Tabungan + Premi Asuransi)";
+
                 }
                 txtprovisitf.Text = string.Format("{0:N0}", xprovisi);
                 txtadminbanktf.Text = string.Format("{0:N0}", xadminbank);
+                txtTabungan.Text = string.Format("{0:N0}", tabungan);
                 txtterimabersihtf.Text = string.Format("{0:N0}", xterimabersih);
-
             }
         }
         catch (Exception ex)

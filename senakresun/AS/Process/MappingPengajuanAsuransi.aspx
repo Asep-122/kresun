@@ -74,7 +74,8 @@
             return true;
         }
     }
-         function checkTextField1(field) {
+
+        function checkTextField1(field) {
 
             var region = '<%=CultureName%>';
             var splitnya;
@@ -107,6 +108,8 @@
             }
             field.value = output;
         }
+
+
 
         function Simpan() {
 
@@ -247,7 +250,7 @@
         } // "
 
         function isnumerickey(e) {
-              var region = '<%=CultureName%>';
+            var region = '<%=CultureName%>';
 
 
             if (window.event)
@@ -654,7 +657,7 @@
                                       <HeaderStyle Height="30px" CssClass="text-center"></HeaderStyle>
                                       <ItemStyle HorizontalAlign="Right"></ItemStyle>
                                   </asp:TemplateField>                                   
-                                  <asp:TemplateField HeaderText="Plafon">
+                                  <asp:TemplateField HeaderText="Terima Bersih">
                                       <ItemTemplate>
                                           <asp:Label ID="lblterimabersih" runat="server" Text='<%#DataBinder.Eval(Container.DataItem, "terimabersihrp", "{0:N0}")%>'></asp:Label>
                                       </ItemTemplate>
@@ -827,7 +830,8 @@
                                                           </div>
                                                           <div class="col-md-6">
 
-                                                                <asp:TextBox ID="txtrateasuransipanggil" CssClass="form-control"  runat="server" text="0,00" Enabled="false"  onkeyup="javascript:this.value=Comma(this.value);" onblur="checkTextField1(this);" onkeypress="return isnumerickey(event);"  ></asp:TextBox> 
+                                                             <asp:TextBox ID="txtrateasuransipanggil" CssClass="form-control"  runat="server" text="0,00"  onkeyup="javascript:this.value=Comma(this.value);" onblur="checkTextField1(this);" onkeypress="return isnumerickey(event);" AutoPostBack ="true" OnTextChanged="txtrateasuransiBaru_TextChanged" ></asp:TextBox> 
+                                                              
                                                           </div>
                                                       </div>
 
@@ -838,7 +842,7 @@
                                                           </div>
                                                           <div class="col-md-6">
 
-                                                                <asp:TextBox ID="txtpremiasuransi" CssClass="form-control"  runat="server" text="0,00" Enabled="false" onkeyup="javascript:this.value=Comma(this.value);" onblur="checkTextField1(this);" onkeypress="return isnumerickey(event);"  ></asp:TextBox> 
+                                                                <asp:TextBox ID="txtpremiasuransi" Enabled="false"  CssClass="form-control"  runat="server" text="0,00"  onkeyup="javascript:this.value=Comma(this.value);" onblur="checkTextField1(this);" onkeypress="return isnumerickey(event);"  ></asp:TextBox> 
                                                           </div>
                                                       </div>
 

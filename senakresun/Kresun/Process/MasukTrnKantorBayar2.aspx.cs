@@ -111,8 +111,8 @@ public partial class CL_Process_MasukTrnKantorBayar2 : System.Web.UI.Page
 
                 StartDate.Text = DateTime.Now.ToString("yyyy-MM-dd");
                 EndDate.Text = DateTime.Now.ToString("yyyy-MM-dd");
+                DivPeriode.Visible = false;
 
-                
 
 
                 //KODEBANK
@@ -1206,7 +1206,7 @@ public partial class CL_Process_MasukTrnKantorBayar2 : System.Web.UI.Page
 
             ge.ListDataTable = gb.GetDataJustOutPut("dbo.KP_Trn_KANTOR_BAYAR", var1, "constrmf").Tables[0];
 
-            if (ge.ListDataTable.Rows.Count > 0)
+           if (ge.ListDataTable.Rows.Count > 0)
             {
                 SetDetailBayar();
                 ViewState["ListDetailBayar"] = ge.ListDataTable;

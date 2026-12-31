@@ -36,7 +36,12 @@ public partial class AR_Process_PencairanKreditSumberDana: System.Web.UI.Page
 
     Global gbx = new DefaultClass.Global();
     GlobalEntities gex = new GlobalEntities();
-
+    int blnadd = 0;
+    string statusclosing, statusposting;
+    string form = "R5";
+    string kodesumber = "CL";
+    string KodeKonter = "CL01";
+    public string nobuktidb;
     DateTime tgl_libur, tgl_realisasi, tgldrop;
     double angsuranperbulan = 0;
     string nonasabah = "", agama = "", usia = "", namafileJaminan = "", fotopathJaminan = "";
@@ -96,12 +101,16 @@ public partial class AR_Process_PencairanKreditSumberDana: System.Web.UI.Page
 
     protected void Page_Load(object sender, EventArgs e)
     {
+        try
+        {
+
+       
         if (!Page.IsPostBack)
         {
 
             InsertCombo();
            
-            ddlstatus_SelectedIndexChanged(sender, e);
+            
             //BindGridEntity();
           
             CultureName = CultureInfo.CurrentCulture.TextInfo.CultureName;
@@ -111,21 +120,71 @@ public partial class AR_Process_PencairanKreditSumberDana: System.Web.UI.Page
             //get tanggal server
 
             DefaultClass.Global.SqlHelper[] varT = new DefaultClass.Global.SqlHelper[1];
-            varT[0] = gb.CreateSPParameter("@kodeCabang", ParameterDirection.Input, SqlDbType.VarChar, 10, SessBranchID, typeof(string));
-            ge.ListDataset = gb.GetDataJustOutPut("gettglsekarangXYZ", varT, "constrmf");
-
-            //DefaultClass.Global.SqlHelper[] varT = new DefaultClass.Global.SqlHelper[0];
-            //ge.ListDataset = gb.GetDataJustOutPut("gettglsekarangXYZ", varT, "constrmf");
+            varT[0] = gb.CreateSPParameter("@kodecabang", ParameterDirection.Input, SqlDbType.VarChar, 10, SessBranchID, typeof(string));
+            ge.ListDataset = gb.GetDataJustOutPut("gettglsekarangX", varT, "constrmf");
             DateTime xtanggal = DateTime.Parse(ge.ListDataset.Tables[0].Rows[0]["tanggal"].ToString());
+            txttgltrn.Text = xtanggal.ToString("dd-MM-yyyy");
+
             txttglrealisasi.Text = xtanggal.ToString("dd-MM-yyyy");
             txtmtpensiun.Text = xtanggal.ToString("dd-MM-yyyy");
             txtglskpensiun.Text = xtanggal.ToString("dd-MM-yyyy");
             txttgltransfer.Text = xtanggal.ToString("dd-MM-yyyy");
 
+            DefaultClass.Global.SqlHelper[] var1 = new DefaultClass.Global.SqlHelper[4];
+            var1[0] = gb.CreateSPParameter("@kdPersh", ParameterDirection.Input, SqlDbType.VarChar, 50, SessKdpersh, typeof(string));
+            var1[1] = gb.CreateSPParameter("@kodecabang", ParameterDirection.Input, SqlDbType.VarChar, 50, SessBranchID, typeof(string));
+            var1[2] = gb.CreateSPParameter("@STATE", ParameterDirection.Input, SqlDbType.VarChar, 50, "SELECTSUMDAN", typeof(string));
+            var1[3] = gb.CreateSPParameter("@ErrMsg", ParameterDirection.Output, SqlDbType.VarChar, 8000, ParameterDirection.Output, typeof(string));
+            ge.ListDataset = gb.GetDataJustOutPut("CL_Trn_AR_Saldo_Transfer", var1, "constrmf");
+
+            ge.ListDataset.Tables[0].DefaultView.Sort = "KodeBank asc";
+
+
+            ddlsumdanfilter.DataSource = ge.ListDataset.Tables[0].DefaultView.ToTable();
+            ddlsumdanfilter.DataTextField = "namabank";
+            ddlsumdanfilter.DataValueField = "KodeBank";
+            ddlsumdanfilter.DataBind();
+            ddlsumdanfilter.Items.Insert(0, new ListItem("Pilih Data", "ALL"));
+
+                BindGridEntityx();
+
+
+
         }
         Page.Form.Attributes.Add("enctype", "multipart/form-data");
 
-      
+        }
+
+        catch (Exception X)
+        {
+            ScriptManager.RegisterStartupScript(this, this.GetType(), "Javascript", "javascript:SweetAlert('" + X.Message.ToString() + "');", true);
+            gb.SaveErroLog(X.Message.ToString(), Path.GetFileName(Request.Path), SessLoginID, Server.MapPath("~/ErrorLog/" + "ErrorLog" + DateTime.Now.ToString("MM") + DateTime.Now.ToString("yyyy") + ".xml"));
+
+        }
+
+    }
+    public void BindGridEntityx()
+    {
+        DefaultClass.Global.SqlHelper[] var = new DefaultClass.Global.SqlHelper[6];
+        var[0] = gb.CreateSPParameter("@form", ParameterDirection.Input, SqlDbType.VarChar, 8, form, typeof(string));
+        var[1] = gb.CreateSPParameter("@STATE", ParameterDirection.Input, SqlDbType.VarChar, 50, "SELECT", typeof(string));
+        var[2] = gb.CreateSPParameter("@ErrMsg", ParameterDirection.Output, SqlDbType.VarChar, 8000, ParameterDirection.Output, typeof(string));
+        var[3] = gb.CreateSPParameter("@kodecabang", ParameterDirection.Input, SqlDbType.VarChar, 50, SessBranchID, typeof(string));
+        var[4] = gb.CreateSPParameter("@kdPersh", ParameterDirection.Input, SqlDbType.VarChar, 50, SessKdpersh, typeof(string));
+        var[5] = gb.CreateSPParameter("@kodelgn", ParameterDirection.Input, SqlDbType.VarChar, 50, ddlsumdanfilter.SelectedValue, typeof(string));
+
+        ge.ListDataset = gb.GetDataJustOutPut("CL_Trn_SD_CAIR_SD", var, "constrmf");
+
+        ge.ListDataset.Tables[0].DefaultView.Sort = "TglTrn desc";
+
+
+        GRDatax.DataSource = ge.ListDataset.Tables[0].DefaultView.ToTable();
+        GRDatax.DataBind();
+
+        GRDatax.UseAccessibleHeader = true;
+
+        GRDatax.HeaderRow.TableSection = TableRowSection.TableHeader;
+
 
     }
 
@@ -155,59 +214,900 @@ public partial class AR_Process_PencairanKreditSumberDana: System.Web.UI.Page
     //    }
 
     //}
+    decimal xtotalplafon = 0;
+    protected void GRDatax_RowDataBound(object sender, GridViewRowEventArgs e)
+    {
+        try
+        {
+            if (e.Row.RowType == DataControlRowType.DataRow)
+            {
 
+                xtotalplafon += Convert.ToDecimal(DataBinder.Eval(e.Row.DataItem, "JumlahTrn"));
+
+
+            }
+            if (e.Row.RowType == DataControlRowType.Footer)
+            {
+
+                Label lblsumcair = (Label)e.Row.FindControl("lblsumcair");
+                lblsumcair.Text = string.Format("{0:N0}", xtotalplafon);
+
+
+            }
+        }
+        catch (Exception X)
+        {
+            ScriptManager.RegisterStartupScript(this, this.GetType(), "Javascript", "javascript:SweetAlert('" + X.Message.ToString() + "');", true);
+        }
+    }
+
+    protected void GRDatax_RowCommand(object sender, GridViewCommandEventArgs e)
+    {
+        ReportDocument rprt = new ReportDocument();
+        switch (e.CommandName)
+        {
+            case "SET":
+                try
+
+        {
+
+            ClearData();
+            blockdata();
+
+
+            string DATAKODEAOADA = "";
+            string kodematerai = "";
+            string AngsuranDimukaAsuransi = "";
+            string kodecabangx = "";
+            string TerimaBersihObs = "";
+            //string register
+            HDNoNasabah.Value = ((Label)GRDatax.Rows[Convert.ToInt32(e.CommandArgument)].FindControl("lblnonasabah")).Text;
+                    txtnobukti.Text = ((Label)GRDatax.Rows[Convert.ToInt32(e.CommandArgument)].FindControl("lblnobukti")).Text;
+
+                    HDRegister.Value = ((Label)GRDatax.Rows[Convert.ToInt32(e.CommandArgument)].FindControl("lblRegister")).Text;
+            kodecabangx = ((Label)GRDatax.Rows[Convert.ToInt32(e.CommandArgument)].FindControl("lblkodecabang")).Text;
+            Hdnkodecabang.Value = ((Label)GRDatax.Rows[Convert.ToInt32(e.CommandArgument)].FindControl("lblkodecabang")).Text;
+            Hdnrekeningkredit.Value = ((Label)GRDatax.Rows[Convert.ToInt32(e.CommandArgument)].FindControl("lblnorekening")).Text;
+            Hdnrekeningnasabah.Value = ((Label)GRDatax.Rows[Convert.ToInt32(e.CommandArgument)].FindControl("lblnorekeningnasabah")).Text;
+            // Combo MO dan REF Non MO
+            DefaultClass.Global.SqlHelper[] var1 = new DefaultClass.Global.SqlHelper[3];
+            var1[0] = gb.CreateSPParameter("@KodeCabang", ParameterDirection.Input, SqlDbType.VarChar, 50, Hdnkodecabang.Value, typeof(string));
+            var1[1] = gb.CreateSPParameter("@STATE", ParameterDirection.Input, SqlDbType.VarChar, 50, "SELECTBYID", typeof(string));
+            var1[2] = gb.CreateSPParameter("@ErrMsg", ParameterDirection.Output, SqlDbType.VarChar, 8000, ParameterDirection.Output, typeof(string));
+
+            ge.ListDataset = gb.GetDataJustOutPut("AR_MASTER_MO", var1, "constrmf");
+
+            ge.ListDataset.Tables[0].DefaultView.Sort = "NIK asc";
+
+            ddlAO.DataSource = ge.ListDataset.Tables[0].DefaultView.ToTable();
+            ddlAO.DataTextField = "namaAO";
+            ddlAO.DataValueField = "NIK";
+            ddlAO.DataBind();
+
+            txtidpermohonan.Text = HDRegister.Value;
+
+            pnladd.Visible = true;
+            pnlIdentitas.Visible = false;
+            PnlFront.Visible = false;
+
+            //pnlJaminan.Visible = true;
+            //pnlPengajuan.Visible = true;
+
+            pnlpinjaman.Visible = false;
+            Pnlpenerima.Visible = false;
+            Pnlsimulasi.Visible = false;
+            PnlSKPensiun.Visible = false;
+            pnlpinjaman.Visible = true;
+            pnlUpdAsuransi.Visible = false;
+            pnlAlasanTolak.Visible = true;
+            PNLKELUARGA.Visible = false;
+            //PnlFooter.Visible = true;
+            btnCancel.Visible = true;
+            // PNLKARTU.Visible = true;
+            Button2.Visible = false;
+            Pnldata1.Visible = true;
+            Pnlfooter4.Visible = true;
+            btnSimpan.Visible = true;
+            btnCancel.Visible = true;
+            btndelete.Visible = false;
+            Btncancel1.Visible = false;
+
+
+            //ddldatasimulasi.SelectedValue = "B";
+            //ddllistsimulasi.SelectedValue = "-";
+            //ddldatasimulasi_SelectedIndexChanged(sender, e);
+            //ddlmajuhari_SelectedIndexChanged(sender, e);
+
+            DefaultClass.Global.SqlHelper[] var = new DefaultClass.Global.SqlHelper[6];
+            var[0] = gb.CreateSPParameter("@no_nasabah", ParameterDirection.Input, SqlDbType.VarChar, 50, HDNoNasabah.Value, typeof(string));
+            var[1] = gb.CreateSPParameter("@STATE", ParameterDirection.Input, SqlDbType.VarChar, 50, "CAIRSD", typeof(string));
+            var[2] = gb.CreateSPParameter("@ErrMsg", ParameterDirection.Output, SqlDbType.VarChar, 8000, ParameterDirection.Output, typeof(string));
+            var[3] = gb.CreateSPParameter("@KodeCabang", ParameterDirection.Input, SqlDbType.VarChar, 10, kodecabangx, typeof(string));
+            var[4] = gb.CreateSPParameter("@kdpersh", ParameterDirection.Input, SqlDbType.VarChar, 10, SessKdpersh, typeof(string));
+            var[5] = gb.CreateSPParameter("@bukti", ParameterDirection.Input, SqlDbType.VarChar, 30, HDRegister.Value, typeof(string));
+
+            ge.ListDataset = gb.GetDataJustOutPut("KP_MASTER_PERMOHONAN_NEW", var, "constrmf");
+            if (ge.ListDataset.Tables[0].DefaultView.Count == 0)
+            {
+                ScriptManager.RegisterStartupScript(this, this.GetType(), "Javascript", "javascript:SweetAlert('Data tidak di temukan');", true);
+
+            }
+            else
+            {
+                btnSimpan.Visible = true;
+                txtanggotacbs.Text = ge.ListDataset.Tables[0].Rows[0]["no_nasabah_cbs"].ToString();
+                txtnoanggota.Text = ge.ListDataset.Tables[0].Rows[0]["no_anggota"].ToString();
+                txtnorektabungan.Text = ge.ListDataset.Tables[0].Rows[0]["no_rek_tabungan"].ToString();
+                txtnamanasabah.Text = ge.ListDataset.Tables[0].Rows[0]["nama_nasabah"].ToString();
+                txtalamatktp.Text = ge.ListDataset.Tables[0].Rows[0]["alamat_rumah_ktp1"].ToString();
+                txtkelurahanktp.Text = ge.ListDataset.Tables[0].Rows[0]["kelurahan_ktp"].ToString();
+                txtkodeposktp.Text = ge.ListDataset.Tables[0].Rows[0]["kodepos_ktp"].ToString();
+                ddlpropinsiktp.SelectedValue = ge.ListDataset.Tables[0].Rows[0]["provinsi_ktp"].ToString();
+                txtkecamatanktp.Text = ge.ListDataset.Tables[0].Rows[0]["kecamatan_ktp"].ToString();
+                txtkotaktp.Text = ge.ListDataset.Tables[0].Rows[0]["kabupaten"].ToString();
+                txttempatlahirktp.Text = ge.ListDataset.Tables[0].Rows[0]["tempat_lahir"].ToString();
+                txttgllahirktp.Text = string.Format("{0:dd/MM/yyyy}", DateTime.Parse(ge.ListDataset.Tables[0].Rows[0]["tanggal_lahir"].ToString())); //ge.ListDataset.Tables[0].Rows[0]["tanggal_lahir"].ToString();
+                txtnoidentitasktp.Text = ge.ListDataset.Tables[0].Rows[0]["no_identitas"].ToString();
+                txtmasaberakhirKTP.Text = string.Format("{0:dd/MM/yyyy}", DateTime.Parse(ge.ListDataset.Tables[0].Rows[0]["berlaku_sampai_dengan"].ToString()));// ge.ListDataset.Tables[0].Rows[0]["berlaku_sampai_dengan"].ToString();                           
+                ddlAgamaktp.SelectedValue = ge.ListDataset.Tables[0].Rows[0]["agama"].ToString();
+                txthpktp.Text = ge.ListDataset.Tables[0].Rows[0]["no_hp"].ToString();
+                txtemailsktp.Text = ge.ListDataset.Tables[0].Rows[0]["email"].ToString();
+                ddlpekerjaanktp.SelectedValue = ge.ListDataset.Tables[0].Rows[0]["pekerjaan"].ToString();
+                ddlSektorUsahaKtp.SelectedValue = ge.ListDataset.Tables[0].Rows[0]["sektorusaha"].ToString();
+                txtjenisusahaKtp.Text = ge.ListDataset.Tables[0].Rows[0]["jenisusaha"].ToString();
+
+                txtusiajthtempo.Text = ge.ListDataset.Tables[0].Rows[0]["usiajatuhtempo"].ToString();
+
+
+                //ddlPekerjaan.SelectedValue = ge.ListDataset.Tables[0].Rows[0]["pekerjaan_penjamin"].ToString();
+                //ddlsektorusahapenjamin.SelectedValue = ge.ListDataset.Tables[0].Rows[0]["sektorusaha_penjamin"].ToString();
+                //txtjenisusahapenjamin.Text = ge.ListDataset.Tables[0].Rows[0]["jenisusaha_penjamin"].ToString();
+
+                ddlstatusnikahktp.SelectedValue = ge.ListDataset.Tables[0].Rows[0]["status_pernikahan"].ToString();
+                txtrtktp.Text = ge.ListDataset.Tables[0].Rows[0]["RT_ktp"].ToString();
+                txtrwktp.Text = ge.ListDataset.Tables[0].Rows[0]["RW_ktp"].ToString();
+                //txtsimpok.Text = string.Format("{0:N2}", decimal.Parse(ge.ListDataset.Tables[0].Rows[0]["saldo_awal_pokok"].ToString()));
+                //txtsimwa.Text = string.Format("{0:N2}", decimal.Parse(ge.ListDataset.Tables[0].Rows[0]["saldo_awal_wajib"].ToString()));
+
+                txtnorektabungan.Text = ge.ListDataset.Tables[0].Rows[0]["no_rek_tabungan"].ToString();
+                txttglbergabung.Text = string.Format("{0:dd/MM/yyyy}", DateTime.Parse(ge.ListDataset.Tables[0].Rows[0]["register_date"].ToString()));
+                ddlkewarganegaraanktp.SelectedValue = ge.ListDataset.Tables[0].Rows[0]["kewarganegaraan"].ToString();
+
+                ddlpendidikanktp.SelectedValue = ge.ListDataset.Tables[0].Rows[0]["pendidikan"].ToString();
+                //data ktp
+
+                //data tempat tinggal
+                txtalamatrumahtinggal1.Text = ge.ListDataset.Tables[0].Rows[0]["alamat_rumah_tinggal1"].ToString();
+                txtrttp.Text = ge.ListDataset.Tables[0].Rows[0]["RT"].ToString();
+                txtrwtpt.Text = ge.ListDataset.Tables[0].Rows[0]["RW"].ToString();
+                ddlstatusrumah.SelectedValue = ge.ListDataset.Tables[0].Rows[0]["Status_rumah"].ToString();
+                txtkelurahantpt.Text = ge.ListDataset.Tables[0].Rows[0]["kelurahan"].ToString();
+                txtkecamatantpt.Text = ge.ListDataset.Tables[0].Rows[0]["kecamatan"].ToString();
+                txtkodepostpt.Text = ge.ListDataset.Tables[0].Rows[0]["kodepos"].ToString();
+                ddlprovinsitpt.SelectedValue = ge.ListDataset.Tables[0].Rows[0]["provinsi"].ToString();
+                if (DATAKODEAOADA == "1")
+                {
+                    ddlAO.SelectedValue = ge.ListDataset.Tables[0].Rows[0]["kode_AO"].ToString();
+                }
+
+                HDKodePos.Value = txtkodeposktp.Text;
+                //HDKodeArea.Value = ge.ListDataset.Tables[0].Rows[0]["kode_area"].ToString();
+                HDGender.Value = ge.ListDataset.Tables[0].Rows[0]["jenis_kelamin"].ToString();
+                ddljenkelktp.SelectedValue = HDGender.Value;
+
+                if (ddlstatusrumah.SelectedValue == "8")
+                {
+
+
+
+
+                    txtalamatrumahtinggal1.Enabled = false;
+                    txtrttp.Enabled = false;
+                    txtrwtpt.Enabled = false;
+                    txtkelurahantpt.Enabled = false;
+                    txtkecamatantpt.Enabled = false;
+                    ddlprovinsitpt.Enabled = false;
+                    txtkodepostpt.Enabled = false;
+
+
+                }
+                else
+                {
+
+                    txtalamatrumahtinggal1.Enabled = true;
+                    txtrttp.Enabled = true;
+                    txtrwtpt.Enabled = true;
+                    txtkelurahantpt.Enabled = true;
+                    txtkecamatantpt.Enabled = true;
+                    ddlprovinsitpt.Enabled = true;
+                    txtkodepostpt.Enabled = true;
+                }
+
+
+                //data upload
+                ddlstatuskawinupload.SelectedValue = ge.ListDataset.Tables[0].Rows[0]["status_dalam_keluarga"].ToString();
+                if (ddlstatuskawinupload.SelectedIndex == 0)
+                {
+                    txtidpasangan.Enabled = false;
+                    txtidpasangan.Text = "-";
+                    txtnamapasangan.Enabled = false;
+                    txtnamapasangan.Text = "-";
+                    txttempatlahirpasangan.Enabled = false;
+                    txttempatlahirpasangan.Text = "-";
+                    txttgllahirpasangan.Enabled = false;
+                    txttgllahirpasangan.Text = "1900-01-01 00:00:00";
+
+
+                }
+                else
+                {
+
+                    txtidpasangan.Text = ge.ListDataset.Tables[0].Rows[0]["no_ktp_pasangan"].ToString();
+                    txtnamapasangan.Text = ge.ListDataset.Tables[0].Rows[0]["nama_pasangan"].ToString();
+                    txttempatlahirpasangan.Text = ge.ListDataset.Tables[0].Rows[0]["tempat_lahir_pasangan"].ToString();
+                    var row = ge.ListDataset.Tables[0].Rows[0];
+                    string tgllahirpasangan = null;
+
+                    if (row["tanggal_lahir_pasangan"] != DBNull.Value)
+                    {
+                        DateTime tgl;
+                        if (DateTime.TryParse(row["tanggal_lahir_pasangan"].ToString(), out tgl))
+                        {
+                            tgllahirpasangan = tgl.ToString("dd/MM/yyyy");
+                        }
+                    }
+
+                    txttgllahirpasangan.Text = tgllahirpasangan ?? string.Empty;
+                }
+
+                imgktp.ImageUrl = ge.ListDataset.Tables[0].Rows[0]["file_pathktp"].ToString();// + "?r=" + DateTime.Now.Ticks.ToString();
+                                                                                              //txtppathktppasangan.Text = ge.ListDataset.Tables[0].Rows[0]["file_pathktppasangan"].ToString();
+                ddldatasimulasi.SelectedValue = ge.ListDataset.Tables[0].Rows[0]["simulasi"].ToString();
+                ddllistsimulasi.Items.Insert(0, new ListItem(ge.ListDataset.Tables[0].Rows[0]["nosimulasi"].ToString(), ge.ListDataset.Tables[0].Rows[0]["nosimulasi"].ToString()));
+                ddllistsimulasi.SelectedValue = ge.ListDataset.Tables[0].Rows[0]["nosimulasi"].ToString();
+
+
+
+                txtnamaaw.Text = ge.ListDataset.Tables[0].Rows[0]["namaahliwaris"].ToString();
+                txtnamaibukandungaw.Text = ge.ListDataset.Tables[0].Rows[0]["namaibukandung"].ToString();
+                txthubunganaw.Text = ge.ListDataset.Tables[0].Rows[0]["hubunganahliwaris"].ToString();
+                ddljeniskelaminaw.SelectedValue = ge.ListDataset.Tables[0].Rows[0]["jenis_kelaminaw"].ToString();
+                txttempatlahiraw.Text = ge.ListDataset.Tables[0].Rows[0]["tempatlahir"].ToString();
+                txttgllahiraw.Text = (!string.IsNullOrEmpty(ge.ListDataset.Tables[0].Rows[0]["tgllahiraw"].ToString()) ? Convert.ToDateTime(ge.ListDataset.Tables[0].Rows[0]["tgllahiraw"].ToString()).ToString("dd-MMMM-yyyy") : string.Empty);//Convert.ToDateTime(ge.ListDataset.Tables[0].Rows[0]["tgllahiraw"].ToString()).ToString("dd-MMMM-yyyy");
+                txtnohpaw.Text = ge.ListDataset.Tables[0].Rows[0]["nohp"].ToString();
+                txtemailaw.Text = ge.ListDataset.Tables[0].Rows[0]["emailaw"].ToString();
+                txtalamataw.Text = ge.ListDataset.Tables[0].Rows[0]["alamat"].ToString();
+                txtrtaw.Text = ge.ListDataset.Tables[0].Rows[0]["rtaw"].ToString();
+                txtrwaw.Text = ge.ListDataset.Tables[0].Rows[0]["rwaw"].ToString();
+                txtkabupatenaw.Text = ge.ListDataset.Tables[0].Rows[0]["kabupatenaw"].ToString();
+                txtkelurahanaw.Text = ge.ListDataset.Tables[0].Rows[0]["kelurahanaw"].ToString();
+                txtkecamatanaw.Text = ge.ListDataset.Tables[0].Rows[0]["kecamatanaw"].ToString();
+                ddlprovinsiaw.SelectedValue = ge.ListDataset.Tables[0].Rows[0]["provinsiaw"].ToString();
+                txtkodeposaw.Text = ge.ListDataset.Tables[0].Rows[0]["kodeposaw"].ToString();
+
+                ddlpenerimapensiun.SelectedValue = ge.ListDataset.Tables[0].Rows[0]["penerima_pensiun"].ToString();
+                txtidktppp.Text = ge.ListDataset.Tables[0].Rows[0]["id_KTP"].ToString();
+                txtnamapp.Text = ge.ListDataset.Tables[0].Rows[0]["nama"].ToString();
+                ddljeniskelaminpp.SelectedValue = ge.ListDataset.Tables[0].Rows[0]["jenis_kelaminpp"].ToString();
+                txttempatlahirpp.Text = ge.ListDataset.Tables[0].Rows[0]["tempatlahirpp"].ToString();
+                txttgllahirpp.Text = (!string.IsNullOrEmpty(ge.ListDataset.Tables[0].Rows[0]["tgllahirpp"].ToString()) ? Convert.ToDateTime(ge.ListDataset.Tables[0].Rows[0]["tgllahirpp"].ToString()).ToString("dd-MMMM-yyyy") : string.Empty); //Convert.ToDateTime(ge.ListDataset.Tables[0].Rows[0]["tgllahirpp"].ToString()).ToString("dd-MMMM-yyyy");
+                ddlagamapp.SelectedValue = ge.ListDataset.Tables[0].Rows[0]["agamapp"].ToString();
+                txtnohppp.Text = ge.ListDataset.Tables[0].Rows[0]["nohppp"].ToString();
+                txtemailpp.Text = ge.ListDataset.Tables[0].Rows[0]["emailpp"].ToString();
+                txtalamatpp.Text = ge.ListDataset.Tables[0].Rows[0]["alamatpp"].ToString();
+                txtrtpp.Text = ge.ListDataset.Tables[0].Rows[0]["RTpp"].ToString();
+                txtrwpp.Text = ge.ListDataset.Tables[0].Rows[0]["rwpp"].ToString();
+                txtkabupatenpp.Text = ge.ListDataset.Tables[0].Rows[0]["kabupatenpp"].ToString();
+                txtkelurahanpp.Text = ge.ListDataset.Tables[0].Rows[0]["kelurahanpp"].ToString();
+                txtkecamatanpp.Text = ge.ListDataset.Tables[0].Rows[0]["kecamatanpp"].ToString();
+                ddlprovinsipp.SelectedValue = ge.ListDataset.Tables[0].Rows[0]["provinsipp"].ToString();
+                txtkodepospp.Text = ge.ListDataset.Tables[0].Rows[0]["kodepospp"].ToString();
+
+                ddlinstansi.SelectedValue = ge.ListDataset.Tables[0].Rows[0]["Instansi"].ToString();
+                txtnip.Text = ge.ListDataset.Tables[0].Rows[0]["nip"].ToString();
+                txtnopen.Text = ge.ListDataset.Tables[0].Rows[0]["nopensiun"].ToString();
+                ddlproduk.SelectedValue = ge.ListDataset.Tables[0].Rows[0]["kode_Produk"].ToString();
+                txtnamasesuaisk.Text = ge.ListDataset.Tables[0].Rows[0]["namask"].ToString();
+                txtnodapem.Text = ge.ListDataset.Tables[0].Rows[0]["nodapem"].ToString();
+                ddljeniskelaminpensiun.SelectedValue = ge.ListDataset.Tables[0].Rows[0]["jeniskelaminpensiun"].ToString();
+                txtnosk.Text = ge.ListDataset.Tables[0].Rows[0]["nosk"].ToString();
+                txtglskpensiun.Text = Convert.ToDateTime(ge.ListDataset.Tables[0].Rows[0]["tglskpensiun"].ToString()).ToString("dd-MMMM-yyyy");
+                ddlstatusnikah.SelectedValue = ge.ListDataset.Tables[0].Rows[0]["StatusNikah"].ToString();
+                ddlpensiun.SelectedValue = ge.ListDataset.Tables[0].Rows[0]["jenispensiun"].ToString();
+                ddlkodejiwa.SelectedValue = ge.ListDataset.Tables[0].Rows[0]["KodeJiwa"].ToString();
+                txtmtpensiun.Text = Convert.ToDateTime(ge.ListDataset.Tables[0].Rows[0]["tmtpensiun"].ToString()).ToString("dd-MMMM-yyyy");
+                txtnonpwp.Text = ge.ListDataset.Tables[0].Rows[0]["nonpwp"].ToString();
+                txttgllahir.Text = Convert.ToDateTime(ge.ListDataset.Tables[0].Rows[0]["TglLahir"].ToString()).ToString("dd-MMMM-yyyy");
+                txttgllahiranak1.Text = (!string.IsNullOrEmpty(ge.ListDataset.Tables[0].Rows[0]["TglLahirAnak1"].ToString()) ? Convert.ToDateTime(ge.ListDataset.Tables[0].Rows[0]["TglLahirAnak1"].ToString()).ToString("dd-MMMM-yyyy") : string.Empty);
+                txttgllahiranak2.Text = (!string.IsNullOrEmpty(ge.ListDataset.Tables[0].Rows[0]["TglLahirAnak2"].ToString()) ? Convert.ToDateTime(ge.ListDataset.Tables[0].Rows[0]["TglLahirAnak2"].ToString()).ToString("dd-MMMM-yyyy") : string.Empty);
+                txttgllahiranak3.Text = (!string.IsNullOrEmpty(ge.ListDataset.Tables[0].Rows[0]["TglLahirAnak3"].ToString()) ? Convert.ToDateTime(ge.ListDataset.Tables[0].Rows[0]["TglLahirAnak3"].ToString()).ToString("dd-MMMM-yyyy") : string.Empty);
+                txtgajidisplay.Text = string.Format("{0:N2}", decimal.Parse(ge.ListDataset.Tables[0].Rows[0]["gajidisplay"].ToString()));
+                txtgapok.Text = string.Format("{0:N2}", decimal.Parse(ge.ListDataset.Tables[0].Rows[0]["gajipokok"].ToString()));
+                txttunjistri.Text = string.Format("{0:N2}", decimal.Parse(ge.ListDataset.Tables[0].Rows[0]["tunjanganistri"].ToString()));
+                txttunjangananak.Text = string.Format("{0:N2}", decimal.Parse(ge.ListDataset.Tables[0].Rows[0]["tunjangananak"].ToString()));
+                txttunjanganberas.Text = string.Format("{0:N2}", decimal.Parse(ge.ListDataset.Tables[0].Rows[0]["tunjanganberas"].ToString()));
+                txttunjanganlain.Text = string.Format("{0:N2}", decimal.Parse(ge.ListDataset.Tables[0].Rows[0]["tunjanganlainlain"].ToString()));
+                txtnetgaji.Text = string.Format("{0:N2}", decimal.Parse(ge.ListDataset.Tables[0].Rows[0]["gajikotor"].ToString()));
+                txtpotonganpajak.Text = string.Format("{0:N2}", decimal.Parse(ge.ListDataset.Tables[0].Rows[0]["potonganpajak"].ToString()));
+                txtpotonganaskes.Text = string.Format("{0:N2}", decimal.Parse(ge.ListDataset.Tables[0].Rows[0]["potonganaskes"].ToString()));
+                txtpotonganlain.Text = string.Format("{0:N2}", decimal.Parse(ge.ListDataset.Tables[0].Rows[0]["potonganlainlain"].ToString()));
+                txttotalpotongan.Text = string.Format("{0:N2}", decimal.Parse(ge.ListDataset.Tables[0].Rows[0]["totalpotongan"].ToString()));
+                txtgajibersih.Text = string.Format("{0:N2}", decimal.Parse(ge.ListDataset.Tables[0].Rows[0]["gajibersih"].ToString()));
+
+
+                TerimaBersihObs = string.Format("{0:N2}", decimal.Parse(ge.ListDataset.Tables[0].Rows[0]["terimabersihsumberdana"].ToString()));
+
+
+
+
+
+                txttglrealisasi.Text = Convert.ToDateTime(ge.ListDataset.Tables[0].Rows[0]["tanggal_pengajuan"].ToString()).ToString("dd-MMMM-yyyy");
+
+                txtkodesimulasi.Text = ge.ListDataset.Tables[0].Rows[0]["KodeSimulasi"].ToString();
+                ddlKantorBayar.SelectedValue = ge.ListDataset.Tables[0].Rows[0]["KantorBayar"].ToString();
+                ddlsumberdana.SelectedValue = ge.ListDataset.Tables[0].Rows[0]["SumberDana"].ToString();
+                ddlprogrampinjaman.SelectedValue = ge.ListDataset.Tables[0].Rows[0]["ProgramPinjaman"].ToString();
+                ddlkategori.SelectedValue = ge.ListDataset.Tables[0].Rows[0]["kode_kategori"].ToString();
+                ddlproduk.SelectedValue = ge.ListDataset.Tables[0].Rows[0]["kode_produk"].ToString();
+
+                txtplafon.Text = string.Format("{0:N2}", decimal.Parse(ge.ListDataset.Tables[0].Rows[0]["permohonan_plafon"].ToString()));//Convert.ToInt32((ge.ListDataset.Tables[0].Rows[0]["permohonan_plafon"].ToString()).ToString().Replace(".00", "").Replace(",0000", "").Replace(",00", "")));
+                txtpelunasan.Text = string.Format("{0:N2}", decimal.Parse(ge.ListDataset.Tables[0].Rows[0]["permohonan_pelunasan"].ToString()));//Convert.ToInt32((ge.ListDataset.Tables[0].Rows[0]["permohonan_pelunasan"].ToString()).ToString().Replace(".00", "").Replace(",0000", "").Replace(",00", "")));
+                txtgraceperiode.Text = string.Format("{0:N2}", decimal.Parse(ge.ListDataset.Tables[0].Rows[0]["graceperiode"].ToString()));//Convert.ToInt32((ge.ListDataset.Tables[0].Rows[0]["permohonan_pelunasan"].ToString()).ToString().Replace(".00", "").Replace(",0000", "").Replace(",00", "")));
+                txtjangkatahun.Text = ge.ListDataset.Tables[0].Rows[0]["permohonan_jangka_tahun"].ToString();
+                //                    txttunjangananak.Text = ge.ListDataset.Tables[0].Rows[0]["TunjAnak"].ToString() == "" ? "0,00" : string.Format("{0:N2}", Convert.ToInt32((ge.ListDataset.Tables[0].Rows[0]["TunjAnak"].ToString()).ToString().Replace(",0000", "").Replace(",00", "")));
+                var rtjangkawaktu = "0";
+                rtjangkawaktu = ge.ListDataset.Tables[0].Rows[0]["permohonan_jangka_bulan"].ToString();
+                kodematerai = ge.ListDataset.Tables[0].Rows[0]["materai"].ToString();
+                AngsuranDimukaAsuransi = ge.ListDataset.Tables[0].Rows[0]["angsuranmukaasuransi"].ToString();
+                if (ge.ListDataset.Tables[0].Rows[0]["MutasiKantorBayar"].ToString() == "" || ge.ListDataset.Tables[0].Rows[0]["MutasiKantorBayar"].ToString() == "Tidak")
+                {
+                    ddlmutasikantorbayar.SelectedValue = "0";
+
+                }
+                else
+                {
+
+                    ddlmutasikantorbayar.SelectedValue = "1";
+                }
+                ddlAO.SelectedValue = ge.ListDataset.Tables[0].Rows[0]["kodeao"].ToString();
+                ddlnonao.SelectedValue = ge.ListDataset.Tables[0].Rows[0]["kodenonao"].ToString();
+                //InsertCombo();
+                //output
+                txtnama.Text = ge.ListDataset.Tables[0].Rows[0]["namaoutput"].ToString();
+                txtstatuspinjaman.Text = ge.ListDataset.Tables[0].Rows[0]["statuspinjamanoutput"].ToString();
+                txtusiapinjaman.Text = ge.ListDataset.Tables[0].Rows[0]["usiapeminjam"].ToString();
+                txtusiaasuransi.Text = ge.ListDataset.Tables[0].Rows[0]["usiaasuransi"].ToString();
+                txtusiaanak1.Text = ge.ListDataset.Tables[0].Rows[0]["usiaanak1"].ToString();
+                txtusiaanak2.Text = ge.ListDataset.Tables[0].Rows[0]["usiaanak2"].ToString();
+                txtusia3.Text = ge.ListDataset.Tables[0].Rows[0]["usiaanak3"].ToString();
+                ddljeniskelaminanak1.SelectedValue = ge.ListDataset.Tables[0].Rows[0]["jeniskelaminanak1"].ToString();
+                ddljeniskelaminanak2.SelectedValue = ge.ListDataset.Tables[0].Rows[0]["jeniskelaminanak2"].ToString();
+                ddljeniskelaminanak3.SelectedValue = ge.ListDataset.Tables[0].Rows[0]["jeniskelaminanak3"].ToString();
+                ddlstatusnikahanak1.SelectedValue = ge.ListDataset.Tables[0].Rows[0]["statusnikahanak1"].ToString();
+                ddlstatusnikahanak2.SelectedValue = ge.ListDataset.Tables[0].Rows[0]["statusnikahanak2"].ToString();
+                ddlstatusnikahanak3.SelectedValue = ge.ListDataset.Tables[0].Rows[0]["statusnikahanak3"].ToString();
+
+                txtplafonmax.Text = string.Format("{0:N0}", decimal.Parse(ge.ListDataset.Tables[0].Rows[0]["plafonmax"].ToString()));// string.Format("{0:N2}", Convert.ToInt32((ge.ListDataset.Tables[0].Rows[0]["PlafondMax"].ToString()).ToString().Replace(".00", "").Replace(",0000", "").Replace(",00", "")));
+                txtjangkawaktumax.Text = ge.ListDataset.Tables[0].Rows[0]["jangkawaktumax"].ToString();
+                txtrateasuransi.Text = ge.ListDataset.Tables[0].Rows[0]["RateAsuransi"].ToString();
+                txtratebungapinjaman.Text = ge.ListDataset.Tables[0].Rows[0]["RateBungaPinjaman"].ToString();
+
+
+                //txtjangkatahun.Text = ge.ListDataset.Tables[0].Rows[0]["JthTempoThn"].ToString();
+                //txtjangkawaktumax = ge.ListDataset.Tables[0].Rows[0]["JthTempoBln"].ToString();
+                txtangsuran.Text = string.Format("{0:N0}", decimal.Parse(ge.ListDataset.Tables[0].Rows[0]["angsuranrp"].ToString()));//Convert.ToInt32((ge.ListDataset.Tables[0].Rows[0]["angsuranrp"].ToString()).ToString().Replace(".00", "").Replace(",0000", "").Replace(",00", "")));
+                txtasuransi.Text = string.Format("{0:N0}", decimal.Parse(ge.ListDataset.Tables[0].Rows[0]["asuransirp"].ToString()));//Convert.ToInt32((ge.ListDataset.Tables[0].Rows[0]["asuransirp"].ToString()).ToString().Replace(".00", "").Replace(",0000", "").Replace(",00", "")));
+                txttotal.Text = string.Format("{0:N0}", decimal.Parse(ge.ListDataset.Tables[0].Rows[0]["totalrp"].ToString()));//Convert.ToInt32((ge.ListDataset.Tables[0].Rows[0]["totalrp"].ToString()).ToString().Replace(".00", "").Replace(",0000", "").Replace(",00", "")));
+                txtsisagaji.Text = string.Format("{0:N0}", decimal.Parse(ge.ListDataset.Tables[0].Rows[0]["sisagajirp"].ToString()));//Convert.ToInt32((ge.ListDataset.Tables[0].Rows[0]["sisagajirp"].ToString()).ToString().Replace(".00", "").Replace(",0000", "").Replace(",00", "")));
+                txtprovisi.Text = string.Format("{0:N0}", decimal.Parse(ge.ListDataset.Tables[0].Rows[0]["provisirp"].ToString()));//Convert.ToInt32((ge.ListDataset.Tables[0].Rows[0]["provisirp"].ToString()).ToString().Replace(".00", "").Replace(",0000", "").Replace(",00", "")));
+                txtkeanggotaan.Text = string.Format("{0:N0}", decimal.Parse(ge.ListDataset.Tables[0].Rows[0]["keanggotaan"].ToString()));//Convert.ToInt32((ge.ListDataset.Tables[0].Rows[0]["keanggotaan"].ToString()).ToString().Replace(".00", "").Replace(",0000", "").Replace(",00", "")));
+                txtmaterai.Text = string.Format("{0:N0}", decimal.Parse(ge.ListDataset.Tables[0].Rows[0]["materairp"].ToString()));//Convert.ToInt32((ge.ListDataset.Tables[0].Rows[0]["materairp"].ToString()).ToString().Replace(".00", "").Replace(",0000", "").Replace(",00", "")));
+                txtangsuranblokir.Text = string.Format("{0:N0}", decimal.Parse(ge.ListDataset.Tables[0].Rows[0]["angsuranblokirrp"].ToString()));//Convert.ToInt32((ge.ListDataset.Tables[0].Rows[0]["angsuranblokirrp"].ToString()).ToString().Replace(".00", "").Replace(",0000", "").Replace(",00", "")));
+                txtangsurandimuka.Text = string.Format("{0:N0}", decimal.Parse(ge.ListDataset.Tables[0].Rows[0]["angsurandimukaangsuranrp"].ToString()));//Convert.ToInt32((ge.ListDataset.Tables[0].Rows[0]["angsurandimukaangsuranrp"].ToString()).ToString().Replace(".00", "").Replace(",0000", "").Replace(",00", "")));
+                txtbiayaadmin.Text = string.Format("{0:N0}", decimal.Parse(ge.ListDataset.Tables[0].Rows[0]["biayaadminrp"].ToString()));//Convert.ToInt32((ge.ListDataset.Tables[0].Rows[0]["biayaadminrp"].ToString()).ToString().Replace(".00", "").Replace(",0000", "").Replace(",00", "")));
+                txtpelunasanRp.Text = string.Format("{0:N0}", decimal.Parse(ge.ListDataset.Tables[0].Rows[0]["pelunasanrp"].ToString()));// Convert.ToInt32((ge.ListDataset.Tables[0].Rows[0]["pelunasanrp"].ToString()).ToString().Replace(".00", "").Replace(",0000", "").Replace(",00", "")));
+                txtterimabersihrp.Text = string.Format("{0:N0}", decimal.Parse(ge.ListDataset.Tables[0].Rows[0]["terimabersihrp"].ToString()));// Convert.ToInt32((ge.ListDataset.Tables[0].Rows[0]["terimabersihrp"].ToString()).ToString().Replace(".00", "").Replace(",0000", "").Replace(",00", "")));
+                txtadminbank.Text = string.Format("{0:N0}", decimal.Parse(ge.ListDataset.Tables[0].Rows[0]["adminbankrp"].ToString())); //Convert.ToInt32((ge.ListDataset.Tables[0].Rows[0]["adminbankrp"].ToString()).ToString().Replace(".00", "").Replace(",0000", "").Replace(",00", "")));
+                txtpersenasuransi.Text = string.Format("{0:N2}", decimal.Parse(ge.ListDataset.Tables[0].Rows[0]["asuransipersen"].ToString()));
+                txtpsnangsuran.Text = string.Format("{0:N2}", decimal.Parse(ge.ListDataset.Tables[0].Rows[0]["angsuranpersen"].ToString()));
+                txtpersenprovisi.Text = string.Format("{0:N0}", decimal.Parse(ge.ListDataset.Tables[0].Rows[0]["provisipersen"].ToString())); //Convert.ToInt32((ge.ListDataset.Tables[0].Rows[0]["PersenProvisi"].ToString()).ToString().Replace(".00", "").Replace(",0000", "").Replace(",00", "")));
+                txttotalpersen.Text = string.Format("{0:N0}", decimal.Parse(ge.ListDataset.Tables[0].Rows[0]["sisagajipersen"].ToString())); // string.Format("{0:N2}", Convert.ToInt32((ge.ListDataset.Tables[0].Rows[0]["PersenSisaGaji"].ToString()).ToString().Replace(".00", "").Replace(",0000", "").Replace(",00", "")));
+                txtpersenadminbank.Text = string.Format("{0:N2}", decimal.Parse(ge.ListDataset.Tables[0].Rows[0]["adminbankpersen"].ToString())); //string.Format("{0:N2}", Convert.ToInt32((ge.ListDataset.Tables[0].Rows[0]["PersenAdminBank"].ToString()).ToString().Replace(".00", "").Replace(",0000", "").Replace(",00", "")));
+                txtsisagajipersen.Text = string.Format("{0:N0}", decimal.Parse(ge.ListDataset.Tables[0].Rows[0]["sisagajipersen"].ToString()));
+
+
+                txtprovisitfpsn.Text = string.Format("{0:N2}", decimal.Parse(ge.ListDataset.Tables[0].Rows[0]["psnprovisisd"].ToString()));
+                txtadminbanktfpsn.Text = string.Format("{0:N2}", decimal.Parse(ge.ListDataset.Tables[0].Rows[0]["adminbankpersensd"].ToString()));
+
+                txtangsuranblokirkali.Text = string.Format("{0:N0}", decimal.Parse(ge.ListDataset.Tables[0].Rows[0]["angsuranblokirkali"].ToString()));
+                txtangsurandimukakali.Text = string.Format("{0:N0}", decimal.Parse(ge.ListDataset.Tables[0].Rows[0]["angsurandimukaangsurankali"].ToString()));
+                txtangdimukaasuransikali.Text = string.Format("{0:N0}", decimal.Parse(ge.ListDataset.Tables[0].Rows[0]["angsurandimukaasuransikali"].ToString()));
+
+                txttgljatuhtempo.Text = string.Format("{0:dd/MM/yyyy}", DateTime.Parse(ge.ListDataset.Tables[0].Rows[0]["tgl_Jatuh_Tempo"].ToString()));// ge.ListDataset.Tables[0].Rows[0]["berlaku_sampai_dengan"].ToString();    
+
+                txtfoto1.Text = ge.ListDataset.Tables[0].Rows[0]["file_path1"].ToString();
+                txtfoto2.Text = ge.ListDataset.Tables[0].Rows[0]["file_path2"].ToString();
+                txtfoto3.Text = ge.ListDataset.Tables[0].Rows[0]["file_path3"].ToString();
+                txtfoto4.Text = ge.ListDataset.Tables[0].Rows[0]["file_path4"].ToString();
+                txtfoto5.Text = ge.ListDataset.Tables[0].Rows[0]["file_path5"].ToString();
+                txtfilename1.Text = ge.ListDataset.Tables[0].Rows[0]["file1"].ToString();
+                txtfilename2.Text = ge.ListDataset.Tables[0].Rows[0]["file2"].ToString();
+                txtfilename3.Text = ge.ListDataset.Tables[0].Rows[0]["file3"].ToString();
+                txtfilename4.Text = ge.ListDataset.Tables[0].Rows[0]["file4"].ToString();
+                txtfilename5.Text = ge.ListDataset.Tables[0].Rows[0]["file5"].ToString();
+                imgfoto1.ImageUrl = ge.ListDataset.Tables[0].Rows[0]["file_path1"].ToString();// + "?r=" + DateTime.Now.Ticks.ToString();
+                                                                                              //txtppathktppasangan.Text = ge.ListDataset.Tables[0].Rows[0]["file_pathktppasangan"].ToString();
+
+                imgfoto2.ImageUrl = ge.ListDataset.Tables[0].Rows[0]["file_path2"].ToString();// + "?r=" + DateTime.Now.Ticks.ToString();
+                                                                                              //txtppathktppasangan.Text = ge.ListDataset.Tables[0].Rows[0]["file_pathktppasangan"].ToString();
+
+                imgfoto3.ImageUrl = ge.ListDataset.Tables[0].Rows[0]["file_path3"].ToString();// + "?r=" + DateTime.Now.Ticks.ToString();
+                                                                                              //txtppathktppasangan.Text = ge.ListDataset.Tables[0].Rows[0]["file_pathktppasangan"].ToString();
+                imgfoto4.ImageUrl = ge.ListDataset.Tables[0].Rows[0]["file_path4"].ToString();// + "?r=" + DateTime.Now.Ticks.ToString();
+                                                                                              //txtppathktppasangan.Text = ge.ListDataset.Tables[0].Rows[0]["file_pathktppasangan"].ToString();
+                imgfoto5.ImageUrl = ge.ListDataset.Tables[0].Rows[0]["file_path5"].ToString();// + "?r=" + DateTime.Now.Ticks.ToString();
+
+
+                string folderPath = ge.ListDataset.Tables[0].Rows[0]["file_path_sumberdana"].ToString();
+
+                string encrypted = gb.Encrypt(folderPath);
+
+                string secureUrl = ResolveUrl("~/SecurePdf.ashx?f=" + encrypted);
+                txtPdfSumberDana.Text = ge.ListDataset.Tables[0].Rows[0]["file_sumberdana"].ToString();
+                txtPdfSumberDana.NavigateUrl = secureUrl;
+
+                txtPdfSumberDana.Attributes["onclick"] =
+                    "window.open(this.href, 'pdfWindow', 'toolbar=yes,scrollbars=yes,resizable=yes,width=900,height=850'); return false;";
+
+                string folderPath3 = ge.ListDataset.Tables[0].Rows[0]["file_path_sumberdana"].ToString();
+
+                string encrypted3 = gb.Encrypt(folderPath3);
+
+                string secureUrl3 = ResolveUrl("~/SecurePdf.ashx?f=" + encrypted3);
+                txtPdfSumberDana.Text = ge.ListDataset.Tables[0].Rows[0]["file_sumberdana"].ToString();
+                txtPdfSumberDana.NavigateUrl = secureUrl3;
+
+                txtPdfSumberDana.Attributes["onclick"] =
+                    "window.open(this.href, 'pdfWindow', 'toolbar=yes,scrollbars=yes,resizable=yes,width=900,height=850'); return false;";
+
+                var kodeasuransi = ge.ListDataset.Tables[0].Rows[0]["kodeasuransi"].ToString();
+
+                txtnamaasuransi.Text = ge.ListDataset.Tables[0].Rows[0]["namaasuransi"].ToString();
+                txtrateasuransipanggil.Text = string.Format("{0:N2}", decimal.Parse(ge.ListDataset.Tables[0].Rows[0]["rateasuransivrf"].ToString()));
+                txtpremiasuransi.Text = string.Format("{0:N2}", decimal.Parse(ge.ListDataset.Tables[0].Rows[0]["premigrossasuransi"].ToString()));
+                txtselisihasuransi.Text = string.Format("{0:N2}", decimal.Parse(ge.ListDataset.Tables[0].Rows[0]["selisihasuransivrf"].ToString()));
+
+                TxtNamaBankRekeningTransfer.Text = ge.ListDataset.Tables[0].Rows[0]["BankRekeningtrf"].ToString();
+                TxtNomorBankRekeningTransfer.Text = ge.ListDataset.Tables[0].Rows[0]["NoRekeningtrf"].ToString();
+                TxtAtasNamaBankRekeningTransfer.Text = ge.ListDataset.Tables[0].Rows[0]["NamaRekeningtrf"].ToString();
+                txtnamaBankkantorbayar.Text = ge.ListDataset.Tables[0].Rows[0]["BankRekeningKB"].ToString();
+                txtnorekeningkantorbayar.Text = ge.ListDataset.Tables[0].Rows[0]["NoRekeningKB"].ToString();
+                txtatasnamarekeningkantorbayar.Text = ge.ListDataset.Tables[0].Rows[0]["NamaRekeningKB"].ToString();
+
+
+                ddlkodeasuransi.Enabled = false;
+                txtnamaasuransi.Enabled = false;
+                txtrateasuransipanggil.Enabled = false;
+                txtpremiasuransi.Enabled = false;
+                txtselisihasuransi.Enabled = false;
+
+                DdlAngsurandimuka();
+                ddlmaterai.SelectedValue = kodematerai;
+                string provisi = ge.ListDataset.Tables[0].Rows[0]["provisi"]
+                                  .ToString()
+                                  .Replace(".", ",");
+
+                ddlprovisi.SelectedValue = provisi;
+                ddlangsurandimuka.SelectedValue = ge.ListDataset.Tables[0].Rows[0]["angsuranmukaangsuran"].ToString();
+                ddlangsurandimukablokir.SelectedValue = txtangsuranblokirkali.Text;
+                txtmateraipcs.Text = kodematerai;
+
+                if (AngsuranDimukaAsuransi == "0" || AngsuranDimukaAsuransi == "" || AngsuranDimukaAsuransi == "-")
+                {
+                    ddlangsurandimukaasuransi.SelectedValue = "0";
+                }
+                else
+                {
+                    ddlangsurandimukaasuransi.SelectedValue = AngsuranDimukaAsuransi;
+
+                }
+                if (ddldatasimulasi.SelectedValue == "0")
+                {
+
+                    simulasi.Visible = false;
+
+
+
+                }
+                else
+                {
+                    simulasi.Visible = true;
+                }
+
+                ddljangkawaktu.Items.Clear();
+                ddljangkawaktu.SelectedValue = null;
+                ddljangkawaktu.Text = null;
+
+
+                DefaultClass.Global.SqlHelper[] var1xx = new DefaultClass.Global.SqlHelper[4];
+                var1xx[0] = gb.CreateSPParameter("@STATE", ParameterDirection.Input, SqlDbType.VarChar, 50, "GETJANGKA", typeof(string));
+                var1xx[1] = gb.CreateSPParameter("@ErrMsg", ParameterDirection.Output, SqlDbType.VarChar, 8000, ParameterDirection.Output, typeof(string));
+                var1xx[2] = gb.CreateSPParameter("@kdpersh", ParameterDirection.Input, SqlDbType.VarChar, 10, SessKdpersh, typeof(string));
+                var1xx[3] = gb.CreateSPParameter("@bukti", ParameterDirection.Input, SqlDbType.VarChar, 30, ddlKantorBayar.SelectedValue, typeof(string));
+
+                gex.ListDataset = gbx.GetDataJustOutPut("KP_MASTER_PERMOHONAN_NEW", var1xx, "constrmf");
+
+                gex.ListDataset.Tables[0].DefaultView.Sort = "jangkabulan asc";
+
+                ddljangkawaktu.DataSource = gex.ListDataset.Tables[0].DefaultView.ToTable();
+                ddljangkawaktu.DataTextField = "jangkabulan";
+                ddljangkawaktu.DataValueField = "jangkabulan";
+                ddljangkawaktu.DataBind();
+
+                ddljangkawaktu.SelectedValue = rtjangkawaktu;
+
+                DefaultClass.Global.SqlHelper[] vart1 = new DefaultClass.Global.SqlHelper[3];
+                vart1[0] = gb.CreateSPParameter("@inisial", ParameterDirection.Input, SqlDbType.VarChar, 10, txtkodesimulasi.Text, typeof(string));
+                vart1[1] = gb.CreateSPParameter("@STATE", ParameterDirection.Input, SqlDbType.VarChar, 50, "MASTERASURANSI", typeof(string));
+                vart1[2] = gb.CreateSPParameter("@ErrMsg", ParameterDirection.Output, SqlDbType.VarChar, 8000, ParameterDirection.Output, typeof(string));
+
+                ge.ListDataset = gb.GetDataJustOutPut("KP_MASTER_PERMOHONAN_NEW", vart1, "constrmf");
+
+
+                ge.ListDataset.Tables[0].DefaultView.Sort = "KodeAsuransi asc";
+
+                ddlkodeasuransi.DataSource = ge.ListDataset.Tables[0].DefaultView.ToTable();
+                ddlkodeasuransi.DataTextField = "NamaAsuransi";
+                ddlkodeasuransi.DataValueField = "KodeAsuransi";
+                ddlkodeasuransi.DataBind();
+                ddlkodeasuransi.Items.Insert(0, new ListItem("Pilih Kode Asuransi", "-"));
+
+
+                ddlkodeasuransi.SelectedValue = kodeasuransi;
+
+                ge.ListDataset = gb.GetDataJustOutPut("KP_MASTER_PERMOHONAN_NEW", var, "constrmf");
+
+                DefaultClass.Global.SqlHelper[] varSD = new DefaultClass.Global.SqlHelper[10];
+                varSD[0] = gb.CreateSPParameter("@kdpersh", ParameterDirection.Input, SqlDbType.VarChar, 10, SessKdpersh, typeof(string));
+                varSD[1] = gb.CreateSPParameter("@jangka", ParameterDirection.Input, SqlDbType.Int, 0, int.Parse(ddljangkawaktu.SelectedValue), typeof(int));
+                varSD[2] = gb.CreateSPParameter("@statuspensiun", ParameterDirection.Input, SqlDbType.Int, 0, int.Parse(ddlpensiun.SelectedValue), typeof(int));
+                varSD[3] = gb.CreateSPParameter("@bukti", ParameterDirection.Input, SqlDbType.VarChar, 30, ddlsumberdana.SelectedValue, typeof(string));
+                varSD[4] = gb.CreateSPParameter("@program_pinj", ParameterDirection.Input, SqlDbType.VarChar, 30, ddlproduk.SelectedValue, typeof(string));
+                varSD[5] = gb.CreateSPParameter("@Kategori", ParameterDirection.Input, SqlDbType.VarChar, 1, ddlkategori.SelectedValue, typeof(string));
+                varSD[6] = gb.CreateSPParameter("@STATE", ParameterDirection.Input, SqlDbType.VarChar, 50, "SELECTBUNGASD", typeof(string));
+                varSD[7] = gb.CreateSPParameter("@ErrMsg", ParameterDirection.Output, SqlDbType.VarChar, 8000, ParameterDirection.Output, typeof(string));
+                varSD[8] = gb.CreateSPParameter("@plafon", ParameterDirection.Input, SqlDbType.Money, 0, txtplafon.Text, typeof(decimal));
+                varSD[9] = gb.CreateSPParameter("@umur", ParameterDirection.Input, SqlDbType.VarChar, 0, txtusiapinjaman.Text, typeof(string));
+                ge.ListDataset = gb.GetDataJustOutPut("KP_MASTER_PERMOHONAN_NEW", varSD, "constrmf");
+                float bungabank = 0;
+                decimal angsuranperbulanbank = 0;
+
+
+                if (ge.ListDataset.Tables[0].DefaultView.Count == 0)
+                {
+                    bungabank = 0;
+                    angsuranperbulanbank = 0;
+
+
+
+                }
+
+                else
+                {
+                    bungabank = float.Parse(ge.ListDataset.Tables[0].Rows[0]["rate"].ToString());
+                    //bungaEfektifOBS = float.Parse(ge.ListDataset.Tables[0].Rows[0]["bungaefektif1"].ToString());
+                    angsuranperbulanbank = decimal.Parse(ge.ListDataset.Tables[0].Rows[0]["Angsuranperbulanbank"].ToString());
+
+
+
+                }
+
+                txtbungabank.Text = string.Format("{0:N2}", bungabank);
+                txtangsuranperbulanbank.Text = string.Format("{0:N0}", angsuranperbulanbank);
+                txtselisihangsuran.Text = string.Format("{0:N0}", decimal.Parse(txtangsuran.Text) - angsuranperbulanbank);
+
+                bindGrdkartu(sender, e);
+                txtprovisitf_TextChanged(sender, e);
+                txtterimabersihtf.Text = string.Format("{0:N2}", decimal.Parse(TerimaBersihObs));
+                ScriptManager.RegisterStartupScript(this, this.GetType(), "Javascript", "javascript:jv_openModal_root();", true);
+
+
+                txtselisihrp.Text = string.Format("{0:N0}", decimal.Parse(txtprovisi.Text) - decimal.Parse(txtprovisitf.Text));
+                txttgltrn.Enabled = false;
+
+                btnCancel.Visible = false;
+                Btncancel1.Visible = true;
+
+                btnSimpan.Visible = false;
+
+
+                        Panel1.Visible = false;
+                        pnlHeader.Visible = false;
+                DefaultClass.Global.SqlHelper[] ParamPosting = new DefaultClass.Global.SqlHelper[4];
+                ParamPosting[0] = gb.CreateSPParameter("@nobukti", ParameterDirection.Input, SqlDbType.VarChar, 30, txtnobukti.Text, typeof(string));
+                ParamPosting[1] = gb.CreateSPParameter("@kdpersh", ParameterDirection.Input, SqlDbType.VarChar, 10, SessKdpersh, typeof(String));
+                ParamPosting[2] = gb.CreateSPParameter("@KodeCabang", ParameterDirection.Input, SqlDbType.VarChar, 10, SessBranchID, typeof(String));
+                ParamPosting[3] = gb.CreateSPParameter("@State", ParameterDirection.Input, SqlDbType.VarChar, 50, "CHECKPOSTING", typeof(String));
+                ge.ListDataset = gb.GetDataJustOutPut("MccCheckCabang", ParamPosting, "constrmf");
+                string pubposting = ge.ListDataset.Tables[0].Rows[0]["status"].ToString();
+                if (pubposting == "1")
+                {
+                    ScriptManager.RegisterStartupScript(this, this.GetType(), "Javascript", "javascript:SweetAlert('Transaksi Tersebut Sudah Diposting!');", true);
+                    btndelete.Visible = false;
+                }
+                else
+                {
+                    btndelete.Visible = true;
+                }
+
+
+
+            }
+        }
+        catch (Exception X)
+        {
+            ScriptManager.RegisterStartupScript(this, this.GetType(), "Javascript", "javascript:SweetAlert('" + X.Message.ToString() + "');", true);
+            gb.SaveErroLog(X.Message.ToString(), Path.GetFileName(Request.Path), SessLoginID, Server.MapPath("~/ErrorLog/" + "ErrorLog" + DateTime.Now.ToString("MM") + DateTime.Now.ToString("yyyy") + ".xml"));
+
+        }
+
+         break;
+
+
+            case "SETDEL":
+
+
+                break;
+            case "PDF":
+
+                try
+                {
+
+                    string nobukti;
+                    nobukti = ((Label)GRDatax.Rows[Convert.ToInt32(e.CommandArgument)].FindControl("lblnobukti")).Text;
+
+                    //hdnnourut.Text = ((Label)GRData.Rows[Convert.ToInt32(e.CommandArgument)].FindControl("lblnobukti")).Text;
+
+                    DefaultClass.Global.SqlHelper[] Paramsc = new DefaultClass.Global.SqlHelper[6];
+                    Paramsc[0] = gb.CreateSPParameter("@noBukti", ParameterDirection.Input, SqlDbType.VarChar, 50, nobukti, typeof(string));
+                    Paramsc[1] = gb.CreateSPParameter("@STATE", ParameterDirection.Input, SqlDbType.VarChar, 50, "ReportJournal", typeof(string));
+                    Paramsc[2] = gb.CreateSPParameter("@kodesumber", ParameterDirection.Input, SqlDbType.VarChar, 50, "KP", typeof(string));
+                    Paramsc[3] = gb.CreateSPParameter("@Kdpersh", ParameterDirection.Input, SqlDbType.VarChar, 10, SessKdpersh, typeof(string));
+                    Paramsc[4] = gb.CreateSPParameter("@KodeCabang", ParameterDirection.Input, SqlDbType.VarChar, 10, SessBranchID, typeof(string));
+                    Paramsc[5] = gb.CreateSPParameter("@ErrMsg", ParameterDirection.Output, SqlDbType.VarChar, 8000, ParameterDirection.Output, typeof(string));
+                    ge.ListDataTable = gb.GetDataJustOutPut("dbo.CL_Trn_SD_CAIR_SD", Paramsc, "constrmf").Tables[0];
+
+                    if (ge.ListDataTable.Rows.Count > 0)
+                    {
+
+
+                        rprt.Load(Server.MapPath("~/GL/Process/Report/GL.STD.RPT.010.rpt"));
+                        rprt.SetDataSource(ge.ListDataTable);
+                        Response.Buffer = false;
+                        // Clear the response content and headers
+                        Response.ClearContent();
+                        Response.ClearHeaders();
+                        Response.ContentType = "application/pdf";
+                        rprt.ExportToHttpResponse(ExportFormatType.PortableDocFormat, Response, false, "ExportedFile");
+
+
+                    }
+
+
+                }
+
+                catch (Exception X)
+                {
+
+                    if (X.Message != "Thread was being aborted.")
+                    {
+
+                        ScriptManager.RegisterStartupScript(this, this.GetType(), "Javascript", "javascript:SweetAlert('" + X.Message.ToString() + "');", true);
+                    }
+                    else
+                    {
+                        rprt.Close();
+                        rprt.Dispose();
+                    }
+
+
+                }
+
+                break;
+            //case "PDF1":
+
+            //    try
+            //    {
+
+            //        string nobukti,kodecabang;
+            //        nobukti = ((Label)GRData.Rows[Convert.ToInt32(e.CommandArgument)].FindControl("lblnobukti")).Text;
+            //        kodecabang = ((Label)GRData.Rows[Convert.ToInt32(e.CommandArgument)].FindControl("lblkodecabang")).Text;
+            //        //hdnnourut.Text = ((Label)GRData.Rows[Convert.ToInt32(e.CommandArgument)].FindControl("lblnobukti")).Text;
+
+            //        DefaultClass.Global.SqlHelper[] Paramsc = new DefaultClass.Global.SqlHelper[6];
+            //        Paramsc[0] = gb.CreateSPParameter("@noBukti", ParameterDirection.Input, SqlDbType.VarChar, 50, nobukti, typeof(string));
+            //        Paramsc[1] = gb.CreateSPParameter("@STATE", ParameterDirection.Input, SqlDbType.VarChar, 50, "ReportJournal", typeof(string));
+            //        Paramsc[2] = gb.CreateSPParameter("@kodesumber", ParameterDirection.Input, SqlDbType.VarChar, 50, kodesumber, typeof(string));
+            //        Paramsc[3] = gb.CreateSPParameter("@Kdpersh", ParameterDirection.Input, SqlDbType.VarChar, 10, SessKdpersh, typeof(string));
+            //        Paramsc[4] = gb.CreateSPParameter("@KodeCabang", ParameterDirection.Input, SqlDbType.VarChar, 10, kodecabang, typeof(string));
+            //        Paramsc[5] = gb.CreateSPParameter("@ErrMsg", ParameterDirection.Output, SqlDbType.VarChar, 8000, ParameterDirection.Output, typeof(string));
+            //        ge.ListDataTable = gb.GetDataJustOutPut("dbo.CL_Trn_AR_Saldo_Titipan", Paramsc, "constrmf").Tables[0];
+
+            //        if (ge.ListDataTable.Rows.Count > 0)
+            //        {
+
+
+            //            rprt.Load(Server.MapPath("~/GL/Process/Report/GL.STD.RPT.010.rpt"));
+            //            rprt.SetDataSource(ge.ListDataTable);
+            //            Response.Buffer = false;
+            //            // Clear the response content and headers
+            //            Response.ClearContent();
+            //            Response.ClearHeaders();
+            //            Response.ContentType = "application/pdf";
+            //            rprt.ExportToHttpResponse(ExportFormatType.PortableDocFormat, Response, false, "ExportedFile");
+
+
+            //        }
+
+
+            //    }
+
+            //    catch (Exception X)
+            //    {
+
+            //        if (X.Message != "Thread was being aborted.")
+            //        {
+
+            //            ScriptManager.RegisterStartupScript(this, this.GetType(), "Javascript", "javascript:SweetAlert('" + X.Message.ToString() + "');", true);
+            //        }
+            //        else
+            //        {
+            //            rprt.Close();
+            //            rprt.Dispose();
+            //        }
+
+
+            //    }
+
+            //    break;
+            case "SLIP":
+
+                try
+                {
+
+                    string nobukti;
+                    string typetrn;
+                    nobukti = ((Label)GRData.Rows[Convert.ToInt32(e.CommandArgument)].FindControl("lblnobukti")).Text;
+                    typetrn = "B";
+
+                    //hdnnourut.Text = ((Label)GRData.Rows[Convert.ToInt32(e.CommandArgument)].FindControl("lblnobukti")).Text;
+
+                    DefaultClass.Global.SqlHelper[] Paramsc = new DefaultClass.Global.SqlHelper[5];
+                    Paramsc[0] = gb.CreateSPParameter("@noBukti", ParameterDirection.Input, SqlDbType.VarChar, 50, nobukti, typeof(string));
+                    Paramsc[1] = gb.CreateSPParameter("@STATE", ParameterDirection.Input, SqlDbType.VarChar, 50, "SLIPAR", typeof(string));
+                    Paramsc[2] = gb.CreateSPParameter("@Kdpersh", ParameterDirection.Input, SqlDbType.VarChar, 10, SessKdpersh, typeof(string));
+                    Paramsc[3] = gb.CreateSPParameter("@KodeCabang", ParameterDirection.Input, SqlDbType.VarChar, 10, SessBranchID, typeof(string));
+                    //Paramsc[4] = gb.CreateSPParameter("@typetrn", ParameterDirection.Input, SqlDbType.VarChar, 10, typetrn, typeof(string));
+                    Paramsc[4] = gb.CreateSPParameter("@ErrMsg", ParameterDirection.Output, SqlDbType.VarChar, 8000, ParameterDirection.Output, typeof(string));
+                    ge.ListDataTable = gb.GetDataJustOutPut("dbo.CL_Trn_AR_Saldo_Titipan", Paramsc, "constrmf").Tables[0];
+
+                    if (ge.ListDataTable.Rows.Count > 0)
+                    {
+
+
+                        rprt.Load(Server.MapPath("~/CL/Report/Report/CL/CashAR.rpt"));
+                        rprt.SetDataSource(ge.ListDataTable);
+                        if (typetrn == "B")
+                        {
+                            rprt.SetParameterValue("Reportname", "Terima Cash Bank");
+                        }
+                        else
+                        {
+                            rprt.SetParameterValue("Reportname", "Keluar Cash Bank");
+                        }
+
+                        Response.Buffer = false;
+                        // Clear the response content and headers
+                        Response.ClearContent();
+                        Response.ClearHeaders();
+                        Response.ContentType = "application/pdf";
+                        rprt.ExportToHttpResponse(ExportFormatType.PortableDocFormat, Response, false, "ExportedFile");
+
+
+                    }
+
+
+                }
+
+                catch (Exception X)
+                {
+                    if (X.Message != "Thread was being aborted.")
+                    {
+                        ScriptManager.RegisterStartupScript(this, this.GetType(), "Javascript", "javascript:SweetAlert('" + X.Message.ToString() + "');", true);
+                    }
+                    else
+                    {
+                        rprt.Close();
+                        rprt.Dispose();
+                    }
+                }
+
+                break;
+        }
+    }
+    protected void btnAdd_Click(object sender, EventArgs e)
+    {
+        blnadd = 0;
+        //GRTP.Enabled = true;     
+        pnlHeader.Visible = false;
+
+
+        btndelete.Visible = false;
+        btnSimpan.Visible = true;
+        txtnobukti.Text = "";
+        PnlFront.Visible = true;
+
+        Pnlfooter4.Visible = true;
+        btnSimpan.Visible = false;
+        btnCancel.Visible = false;
+        Btncancel1.Visible = true;
+        ddlstatus_SelectedIndexChanged(sender, e);
+        //PnlFront.visible = true;
+        Panel1.Visible=false;
+
+    }
+
+    protected void ddlKdBank_filter_SelectedIndexChanged(object sender, EventArgs e)
+    {
+        DefaultClass.Global.SqlHelper[] var = new DefaultClass.Global.SqlHelper[6];
+        var[0] = gb.CreateSPParameter("@form", ParameterDirection.Input, SqlDbType.VarChar, 8, form, typeof(string));
+        var[1] = gb.CreateSPParameter("@STATE", ParameterDirection.Input, SqlDbType.VarChar, 50, "SELECT", typeof(string));
+        var[2] = gb.CreateSPParameter("@ErrMsg", ParameterDirection.Output, SqlDbType.VarChar, 8000, ParameterDirection.Output, typeof(string));
+        var[3] = gb.CreateSPParameter("@kodecabang", ParameterDirection.Input, SqlDbType.VarChar, 50, SessBranchID, typeof(string));
+        var[4] = gb.CreateSPParameter("@kdPersh", ParameterDirection.Input, SqlDbType.VarChar, 50, SessKdpersh, typeof(string));
+        var[5] = gb.CreateSPParameter("@kodelgn", ParameterDirection.Input, SqlDbType.VarChar, 50, ddlsumdanfilter.SelectedValue, typeof(string));
+
+        ge.ListDataset = gb.GetDataJustOutPut("CL_Trn_SD_CAIR_SD", var, "constrmf");
+
+        ge.ListDataset.Tables[0].DefaultView.Sort = "TglTrn desc";
+
+
+        GRDatax.DataSource = ge.ListDataset.Tables[0].DefaultView.ToTable();
+        GRDatax.DataBind();
+
+        GRDatax.UseAccessibleHeader = true;
+
+        GRDatax.HeaderRow.TableSection = TableRowSection.TableHeader;
+
+
+    }
 
     protected void btnSimpan_Click(object sender, EventArgs e)
     {
         try
         {
 
-
-            //if (string.IsNullOrEmpty(ddlKdBank.SelectedValue))
-            //{
-            //    ScriptManager.RegisterStartupScript(this, this.GetType(), "Javascript", "javascript:SweetAlert('Mohon pilih Kode Bank terlebih dahulu');", true);
-            //    ddlKdBank.Focus();
-            //    return;
-            //}
-            //else if (string.IsNullOrEmpty(txtbuktiTransfer.Text))
-            //{
-            //    ScriptManager.RegisterStartupScript(this, this.GetType(), "Javascript", "javascript:SweetAlert('Bukti Transfer Masih Kosong');", true);
-            //    txtbuktiTransfer.Focus();
-            //    return;
-            //}
-            //else
-            //{
-
            
 
-            DefaultClass.Global.SqlHelper[] var88 = new DefaultClass.Global.SqlHelper[18];
+            DefaultClass.Global.SqlHelper[] var88 = new DefaultClass.Global.SqlHelper[14];
+
             var88[0] = gb.CreateSPParameter("@userlogin", ParameterDirection.Input, SqlDbType.VarChar, 30, SessLoginID, typeof(string));
             var88[1] = gb.CreateSPParameter("@Kdpersh", ParameterDirection.Input, SqlDbType.VarChar, 10, SessKdpersh, typeof(string));
             var88[2] = gb.CreateSPParameter("@KodeCabang", ParameterDirection.Input, SqlDbType.VarChar, 10, Hdnkodecabang.Value, typeof(string));
-            var88[3] = gb.CreateSPParameter("@idPermohonan", ParameterDirection.Input, SqlDbType.VarChar, 30, txtidpermohonan.Text, typeof(string));
-            var88[4] = gb.CreateSPParameter("@no_nasabah", ParameterDirection.Input, SqlDbType.VarChar, 30, txtnoanggota.Text, typeof(string));
-            var88[5] = gb.CreateSPParameter("@Kodesumber", ParameterDirection.Input, SqlDbType.VarChar, 30, "KP", typeof(string));
-            var88[6] = gb.CreateSPParameter("@ErrMsg", ParameterDirection.Output, SqlDbType.VarChar, 8000, ParameterDirection.Output, typeof(string));
-            var88[7] = gb.CreateSPParameter("@AngsuranPerbulanSena", ParameterDirection.Input, SqlDbType.Money, 0, txtangsuran.Text, typeof(decimal));
-            var88[8] = gb.CreateSPParameter("@AngsuranPerbulanBank", ParameterDirection.Input, SqlDbType.Money, 0, txtangsuranperbulanbank.Text, typeof(string));
-            var88[9] = gb.CreateSPParameter("@BungaSena", ParameterDirection.Input, SqlDbType.Float, 0, float.Parse(txtratebungapinjaman.Text), typeof(float));
-            var88[10] = gb.CreateSPParameter("@BungaBank", ParameterDirection.Input, SqlDbType.Float, 0, float.Parse(txtbungabank.Text), typeof(float));
+            var88[3] = gb.CreateSPParameter("@no_nasabah", ParameterDirection.Input, SqlDbType.VarChar, 30, txtnoanggota.Text, typeof(string));
+            var88[4] = gb.CreateSPParameter("@Kodesumber", ParameterDirection.Input, SqlDbType.VarChar, 30, "KP", typeof(string));
+            var88[5] = gb.CreateSPParameter("@kodesumberdana", ParameterDirection.Input, SqlDbType.VarChar, 30, ddlsumberdana.SelectedValue, typeof(string));
+            var88[6] = gb.CreateSPParameter("@kodeasuransi", ParameterDirection.Input, SqlDbType.VarChar, 30, ddlkodeasuransi.SelectedValue, typeof(string));
+            var88[7] = gb.CreateSPParameter("@no_rekening_kredit", ParameterDirection.Input, SqlDbType.VarChar, 30, Hdnrekeningkredit.Value, typeof(string));
+            var88[8] = gb.CreateSPParameter("@no_rekening_kredit_nasabah", ParameterDirection.Input, SqlDbType.VarChar, 30, Hdnrekeningnasabah.Value, typeof(string));
+            var88[9] = gb.CreateSPParameter("@tgltrn", ParameterDirection.Input, SqlDbType.SmallDateTime, 0, txttgltrn.Text, typeof(DateTime));
+            var88[10] = gb.CreateSPParameter("@terimabersih", ParameterDirection.Input, SqlDbType.Decimal, 0, txtterimabersihrp.Text, typeof(decimal));
             var88[11] = gb.CreateSPParameter("@jangkasena", ParameterDirection.Input, SqlDbType.Int, 0, int.Parse(ddljangkawaktu.SelectedValue), typeof(int));
-            var88[12] = gb.CreateSPParameter("@kodebank", ParameterDirection.Input, SqlDbType.VarChar, 30, ddlKdBank.SelectedValue, typeof(string));
-            var88[13] = gb.CreateSPParameter("@tgltransfer", ParameterDirection.Input, SqlDbType.SmallDateTime, 0, txttgltransfer.Text, typeof(DateTime));
-            var88[14] = gb.CreateSPParameter("@no_rekening_kredit", ParameterDirection.Input, SqlDbType.VarChar, 30, Hdnrekeningkredit.Value, typeof(string));
-            var88[15] = gb.CreateSPParameter("@buktitransfer", ParameterDirection.Input, SqlDbType.VarChar, 30, txtbuktiTransfer.Text, typeof(string));
-            var88[16] = gb.CreateSPParameter("@no_rekening_kredit_nasabah", ParameterDirection.Input, SqlDbType.VarChar, 30, Hdnrekeningnasabah.Value, typeof(string));
-            var88[17] = gb.CreateSPParameter("@selisih", ParameterDirection.Input, SqlDbType.Float, 0, float.Parse(txtselisihrp.Text), typeof(float));
+            var88[12] = gb.CreateSPParameter("@usiaasuransi", ParameterDirection.Input, SqlDbType.Int, 0, int.Parse(txtusiaasuransi.Text), typeof(int));
+            var88[13] = gb.CreateSPParameter("@ErrMsg", ParameterDirection.Output, SqlDbType.VarChar, 8000, ParameterDirection.Output, typeof(string));
 
-
-
-                //CL_Trn_PROSESS_DOKUMENT_Cair_SumberDana
-                ge.ListDataset = gb.GetDataJustOutPut("CL_Trn_PROSESS_DOKUMENT_Cair_SumberDana", var88, "constrmf");
-               // ge.ListDataset = gb.GetDataJustOutPut("CL_Trn_KP_Insert_Cair_Kresun_SumberDana", var88, "constrmf");
-
-
-
+            ge.ListDataset = gb.GetDataJustOutPut("CL_Trn_PROSESS_DOKUMENT_Cair_SumberDana_001", var88, "constrmf");
+   
             if (ge.ListDataset.Tables[0].Rows[0][0].ToString().Contains("Success"))
             {
 
@@ -231,7 +1131,8 @@ public partial class AR_Process_PencairanKreditSumberDana: System.Web.UI.Page
 
                 pnlUpdAsuransi.Visible = false;
                 btnCancel.Visible = false;
-
+                Pnldata1.Visible = false;
+                Pnlfooter4.Visible = false;
 
                 ddlstatus_SelectedIndexChanged(sender, e);
                 ddlkodeasuransi.SelectedValue = "-";
@@ -241,6 +1142,11 @@ public partial class AR_Process_PencairanKreditSumberDana: System.Web.UI.Page
                 txtnamaasuransi.Text = "";
                 txtselisihasuransi.Text = "0";
                 txtfocus.Focus();
+                Pnlfooter4.Visible = true;
+                btnSimpan.Visible = false;
+                Btncancel1.Visible = true;
+             
+
 
 
 
@@ -2716,6 +3622,7 @@ public partial class AR_Process_PencairanKreditSumberDana: System.Web.UI.Page
                     string kodematerai = "";
                     string AngsuranDimukaAsuransi = "";
                     string kodecabangx = "";
+                    string TerimaBersihObs = "";
                     //string register
                     HDNoNasabah.Value = ((Label)GRData.Rows[Convert.ToInt32(e.CommandArgument)].FindControl("lblnonasabah")).Text;
 
@@ -2760,6 +3667,13 @@ public partial class AR_Process_PencairanKreditSumberDana: System.Web.UI.Page
                     btnCancel.Visible = true;
                     // PNLKARTU.Visible = true;
                     Button2.Visible = false;
+                    Pnldata1.Visible = true;
+                    Pnlfooter4.Visible = true;
+                    btnSimpan.Visible = true;
+                    btnCancel.Visible = true;
+                    btndelete.Visible = false;
+                    Btncancel1.Visible = false;
+
 
                     //ddldatasimulasi.SelectedValue = "B";
                     //ddllistsimulasi.SelectedValue = "-";
@@ -2983,7 +3897,7 @@ public partial class AR_Process_PencairanKreditSumberDana: System.Web.UI.Page
                         txtgajibersih.Text = string.Format("{0:N2}", decimal.Parse(ge.ListDataset.Tables[0].Rows[0]["gajibersih"].ToString()));
 
 
-
+                        TerimaBersihObs = string.Format("{0:N2}", decimal.Parse(ge.ListDataset.Tables[0].Rows[0]["terimabersihsumberdana"].ToString()));
 
 
 
@@ -3256,9 +4170,10 @@ public partial class AR_Process_PencairanKreditSumberDana: System.Web.UI.Page
 
                         bindGrdkartu(sender, e);
                         txtprovisitf_TextChanged(sender, e);
+                        txtterimabersihtf.Text = string.Format("{0:N2}", decimal.Parse(TerimaBersihObs));
                         ScriptManager.RegisterStartupScript(this, this.GetType(), "Javascript", "javascript:jv_openModal_root();", true);
 
-
+            
                         txtselisihrp.Text = string.Format("{0:N0}", decimal.Parse(txtprovisi.Text) - decimal.Parse(txtprovisitf.Text));
 
                     }
@@ -3281,27 +4196,66 @@ public partial class AR_Process_PencairanKreditSumberDana: System.Web.UI.Page
     {
         try
         {
-            decimal xprovisi = 0, xadminbank = 0, xterimabersih = 0, xasuransi = 0, xangsuranblokir = 0, xangsurandimukaasuransirp = 0;
+            decimal xprovisi = 0, xadminbank = 0, xadminbanknasabah = 0, xterimabersih = 0, xasuransi = 0, xangsuranblokir = 0, xterimabersihnasabah = 0, xtakeover = 0, xangsurandimukaasuransirp = 0, tabungan = 0, xasuransibank = 0, xgraceperiode = 0;
 
-            xprovisi = decimal.Parse(txtplafon.Text) * (decimal.Parse(txtprovisitfpsn.Text) / 100);
-            xadminbank = decimal.Parse(txtplafon.Text) * (decimal.Parse(txtadminbanktfpsn.Text) / 100);
-            xasuransi = decimal.Parse(txtasuransi.Text);
-            xangsuranblokir = decimal.Parse(txtangsuranblokir.Text);
-            xangsurandimukaasuransirp = decimal.Parse(txtangsurandimuka.Text);
-            if (ddlsumberdana.SelectedValue == "A009")
+
+            DefaultClass.Global.SqlHelper[] var1xx = new DefaultClass.Global.SqlHelper[4];
+            var1xx[0] = gb.CreateSPParameter("@STATE", ParameterDirection.Input, SqlDbType.VarChar, 50, "SELECTDATA", typeof(string));
+            var1xx[1] = gb.CreateSPParameter("@ErrMsg", ParameterDirection.Output, SqlDbType.VarChar, 8000, ParameterDirection.Output, typeof(string));
+            var1xx[2] = gb.CreateSPParameter("@kdpersh", ParameterDirection.Input, SqlDbType.VarChar, 10, SessKdpersh, typeof(string));
+            var1xx[3] = gb.CreateSPParameter("@Kodesumberdana", ParameterDirection.Input, SqlDbType.VarChar, 30, ddlsumberdana.SelectedValue, typeof(string));
+
+            gex.ListDataset = gbx.GetDataJustOutPut("SD_PROVISI", var1xx, "constrmf");
+            if (gex.ListDataset.Tables[0].Rows.Count > 0)
             {
-                xterimabersih = decimal.Parse(txtplafon.Text) - (xadminbank + xasuransi + xangsuranblokir + xangsurandimukaasuransirp);
+                txtprovisitfpsn.Text = gex.ListDataset.Tables[0].Rows[0]["psnprovisi"].ToString();
+                txtadminbanktfpsn.Text = gex.ListDataset.Tables[0].Rows[0]["psnadmin"].ToString();
 
+
+                xprovisi = decimal.Parse(txtplafon.Text) * (decimal.Parse(txtprovisitfpsn.Text) / 100);
+                xadminbank = decimal.Parse(txtplafon.Text) * (decimal.Parse(txtadminbanktfpsn.Text) / 100);
+                xasuransi = decimal.Parse(txtasuransi.Text);
+                xangsuranblokir = decimal.Parse(txtangsuranblokir.Text);
+                xangsurandimukaasuransirp = decimal.Parse(txtangsurandimuka.Text);
+                xgraceperiode = decimal.Parse(txtgraceperiode.Text);
+                xasuransibank = decimal.Parse(txtpremiasuransi.Text);
+                tabungan = decimal.Parse(gex.ListDataset.Tables[0].Rows[0]["NilaiTabungan"].ToString());
+                xterimabersihnasabah = decimal.Parse(txtterimabersihrp.Text);
+                xtakeover = decimal.Parse(txtpelunasan.Text);
+                xadminbanknasabah = decimal.Parse(txtadminbank.Text);
+
+                if (ddlsumberdana.SelectedValue == "A009")
+                {
+                    xterimabersih = decimal.Parse(txtplafon.Text) - (xadminbanknasabah + xasuransi + xangsuranblokir + xangsurandimukaasuransirp + tabungan + xgraceperiode);
+                    //    lblInfo.Text = "Plafon - (Admin Bank + Asuransi Nasabah + Angsuran Blokir + Angsuran Dimuka + Tabungan)";
+
+
+                }
+                else if (ddlsumberdana.SelectedValue == "A071")
+                {
+                    xterimabersih = decimal.Parse(txtplafon.Text) - (xadminbank + xasuransi + xangsuranblokir + xangsurandimukaasuransirp + tabungan + xgraceperiode);
+                    //    lblInfo.Text = "Plafon - (Admin Bank + Asuransi Nasabah + Angsuran Blokir + Angsuran Dimuka + Tabungan)";
+
+
+                }
+                else if (ddlKantorBayar.SelectedValue == "A063")
+                {
+
+                    xterimabersih = decimal.Parse(txtplafon.Text) - (xprovisi + xadminbank + tabungan);
+                    //    lblInfo.Attributes["data-bs-title"] = "Plafon - (Provisi Bank + Admin Bank  + Tabungan + Premi Asuransi)";
+
+                }
+                else
+                {
+                    xterimabersih = decimal.Parse(txtplafon.Text) - (xprovisi + xadminbank + tabungan);
+                    //   lblInfo.Attributes["data-bs-title"] = "Plafon - (Provisi Bank + Admin Bank  + Tabungan + Premi Asuransi)";
+
+                }
+                txtprovisitf.Text = string.Format("{0:N0}", xprovisi);
+                txtadminbanktf.Text = string.Format("{0:N0}", xadminbank);
+                txtTabungan.Text = string.Format("{0:N0}", tabungan);
+                txtterimabersihtf.Text = string.Format("{0:N0}", xterimabersih);
             }
-            else
-            {
-                xterimabersih = decimal.Parse(txtplafon.Text) - (xprovisi + xadminbank);
-            }
-            txtprovisitf.Text = string.Format("{0:N0}", xprovisi);
-            txtadminbanktf.Text = string.Format("{0:N0}", xadminbank);
-            txtterimabersihtf.Text = string.Format("{0:N0}", xterimabersih);
-
-
         }
         catch (Exception ex)
         {
@@ -3309,6 +4263,7 @@ public partial class AR_Process_PencairanKreditSumberDana: System.Web.UI.Page
             gb.SaveErroLog(ex.Message.ToString(), Path.GetFileName(Request.Path), SessLoginID, Server.MapPath("~/ErrorLog/" + "ErrorLog" + DateTime.Now.ToString("MM") + DateTime.Now.ToString("yyyy") + ".xml"));
         }
     }
+
 
 
     public static double PMT(float yearlyInterestRate, int totalNumberOfMonths, double loanAmount)
@@ -4379,6 +5334,115 @@ public partial class AR_Process_PencairanKreditSumberDana: System.Web.UI.Page
         //ddljaminan.Items.Insert(0, new ListItem("Pilih Jaminan", "-"));
 
     }
+    protected void btnCancel1_Click(object sender, EventArgs e)
+    {
+        //        Response.Redirect(Request.Url.AbsoluteUri);
+
+        ScriptManager.RegisterStartupScript(
+            this,
+            this.GetType(),
+            "redirect",
+            "window.location.href='PencairanKreditSumberDana.aspx';",
+            true
+        );
+
+    }
+    protected void btndelete_click(object sender, EventArgs e)
+    {
+        try
+        {
+
+
+
+            DefaultClass.Global.SqlHelper[] var88 = new DefaultClass.Global.SqlHelper[15];
+
+            var88[0] = gb.CreateSPParameter("@userlogin", ParameterDirection.Input, SqlDbType.VarChar, 30, SessLoginID, typeof(string));
+            var88[1] = gb.CreateSPParameter("@Kdpersh", ParameterDirection.Input, SqlDbType.VarChar, 10, SessKdpersh, typeof(string));
+            var88[2] = gb.CreateSPParameter("@KodeCabang", ParameterDirection.Input, SqlDbType.VarChar, 10, Hdnkodecabang.Value, typeof(string));
+            var88[3] = gb.CreateSPParameter("@no_nasabah", ParameterDirection.Input, SqlDbType.VarChar, 30, txtnoanggota.Text, typeof(string));
+            var88[4] = gb.CreateSPParameter("@Kodesumber", ParameterDirection.Input, SqlDbType.VarChar, 30, "KP", typeof(string));
+            var88[5] = gb.CreateSPParameter("@kodesumberdana", ParameterDirection.Input, SqlDbType.VarChar, 30, ddlsumberdana.SelectedValue, typeof(string));
+            var88[6] = gb.CreateSPParameter("@kodeasuransi", ParameterDirection.Input, SqlDbType.VarChar, 30, ddlkodeasuransi.SelectedValue, typeof(string));
+            var88[7] = gb.CreateSPParameter("@no_rekening_kredit", ParameterDirection.Input, SqlDbType.VarChar, 30, Hdnrekeningkredit.Value, typeof(string));
+            var88[8] = gb.CreateSPParameter("@no_rekening_kredit_nasabah", ParameterDirection.Input, SqlDbType.VarChar, 30, Hdnrekeningnasabah.Value, typeof(string));
+            var88[9] = gb.CreateSPParameter("@tgltrn", ParameterDirection.Input, SqlDbType.SmallDateTime, 0, txttgltrn.Text, typeof(DateTime));
+            var88[10] = gb.CreateSPParameter("@terimabersih", ParameterDirection.Input, SqlDbType.Decimal, 0, txtterimabersihrp.Text, typeof(decimal));
+            var88[11] = gb.CreateSPParameter("@jangkasena", ParameterDirection.Input, SqlDbType.Int, 0, int.Parse(ddljangkawaktu.SelectedValue), typeof(int));
+            var88[12] = gb.CreateSPParameter("@usiaasuransi", ParameterDirection.Input, SqlDbType.Int, 0, int.Parse(txtusiaasuransi.Text), typeof(int));
+            var88[13] = gb.CreateSPParameter("@ErrMsg", ParameterDirection.Output, SqlDbType.VarChar, 8000, ParameterDirection.Output, typeof(string));
+            var88[14] = gb.CreateSPParameter("@nobukti", ParameterDirection.Input, SqlDbType.VarChar, 30,txtnobukti.Text, typeof(string));
+            ge.ListDataset = gb.GetDataJustOutPut("CL_Trn_PROSESS_DOKUMENT_Cair_SumberDana_Delete_001", var88, "constrmf");
+
+            if (ge.ListDataset.Tables[0].Rows[0][0].ToString().Contains("Success"))
+            {
+
+                //ScriptManager.RegisterStartupScript(this, this.GetType(), "Javascript", "javascript:Alert('Pembatalan Permohonan Done!','You successfully save this Project','top-right','success','1');", true);
+                pnladd.Visible = false;
+                pnlIdentitas.Visible = false;
+                PnlFront.Visible = false;
+
+                //pnlPengajuan.Visible = false;
+                PNLKELUARGA.Visible = false;
+                btnSimpan.Visible = false;
+                PNLKARTU.Visible = false;
+
+
+                pnlAlasanTolak.Visible = false;
+
+                Pnlpenerima.Visible = false;
+                Pnlsimulasi.Visible = false;
+                PnlSKPensiun.Visible = false;
+                pnlpinjaman.Visible = false;
+
+                pnlUpdAsuransi.Visible = false;
+                btnCancel.Visible = false;
+                Pnldata1.Visible = false;
+                Pnlfooter4.Visible = false;
+
+                ddlstatus_SelectedIndexChanged(sender, e);
+                ddlkodeasuransi.SelectedValue = "-";
+                txtalasantolak.Text = "";
+                txtpremiasuransi.Text = "0";
+                txtrateasuransi.Text = "0";
+                txtnamaasuransi.Text = "";
+                txtselisihasuransi.Text = "0";
+                txtfocus.Focus();
+                Pnlfooter4.Visible = false;
+                btnSimpan.Visible = false;
+                Btncancel1.Visible = false;
+        
+                pnlHeader.Visible = true;
+                Panel1.Visible = true;
+                BindGridEntityx();
+
+
+
+
+            }
+
+            else
+            {
+
+                ScriptManager.RegisterStartupScript(this, this.GetType(), "Javascript", "javascript:SweetAlert('" + ge.ListDataset.Tables[0].Rows[0][0].ToString() + "');", true);
+                gb.SaveErroLog(ge.ListDataset.Tables[0].Rows[0][0].ToString(), Path.GetFileName(Request.Path), SessLoginID, Server.MapPath("~/ErrorLog/" + "ErrorLog" + DateTime.Now.ToString("MM") + DateTime.Now.ToString("yyyy") + ".xml"));
+
+
+
+            }
+            //}
+
+        }
+        catch (Exception X)
+        {
+            ScriptManager.RegisterStartupScript(this, this.GetType(), "Javascript", "javascript:SweetAlert('" + X.Message.ToString() + "');", true);
+            gb.SaveErroLog(X.Message.ToString(), Path.GetFileName(Request.Path), SessLoginID, Server.MapPath("~/ErrorLog/" + "ErrorLog" + DateTime.Now.ToString("MM") + DateTime.Now.ToString("yyyy") + ".xml"));
+
+        }
+
+
+    }
+
+
     protected void ddlkodeasuransi_SelectedIndexChanged(object sender, EventArgs e)
     {
 
@@ -4426,11 +5490,30 @@ public partial class AR_Process_PencairanKreditSumberDana: System.Web.UI.Page
 
 
     }
+    protected void txtdate_TextChanged(object sender, System.EventArgs e)
+    {
+        DefaultClass.Global.SqlHelper[] varT = new DefaultClass.Global.SqlHelper[4];
+        varT[0] = gb.CreateSPParameter("@Anydate", ParameterDirection.Input, SqlDbType.SmallDateTime, 40, txttgltrn.Text, typeof(DateTime));
+        varT[1] = gb.CreateSPParameter("@module", ParameterDirection.Input, SqlDbType.VarChar, 40, "GL", typeof(string));
+        varT[2] = gb.CreateSPParameter("@kdpersh", ParameterDirection.Input, SqlDbType.VarChar, 10, SessKdpersh, typeof(String));
+        varT[3] = gb.CreateSPParameter("@KodeCabang", ParameterDirection.Input, SqlDbType.VarChar, 10, SessBranchID, typeof(String));
+        ge.ListDataset = gb.GetDataJustOutPut("MccCheckTglTrn", varT, "constrmf");
+
+        string xstatus = ge.ListDataset.Tables[0].Rows[0]["status"].ToString();
+        DateTime xtanggal = DateTime.Parse(ge.ListDataset.Tables[0].Rows[0]["tanggal"].ToString());
+        if (xstatus == "1")
+        {
+            ScriptManager.RegisterStartupScript(this, this.GetType(), "Javascript", "javascript:Alertfailed('Cek Tanggal!','Date diluar fiskal Bulan ini!','success','true');", true);
+            txttgltrn.Text = xtanggal.ToString("dd-MM-yyyy");
+
+        }
+
+    }
     protected void btnSimpanTolakan_Click(object sender, EventArgs e)
     {
         try
         {
-            btnSimpanTolakan.Enabled = false;
+            
             DefaultClass.Global.SqlHelper[] var88 = new DefaultClass.Global.SqlHelper[9];
             var88[0] = gb.CreateSPParameter("@userlogin", ParameterDirection.Input, SqlDbType.VarChar, 50, SessLoginID, typeof(string));
             var88[1] = gb.CreateSPParameter("@alasan_tolak", ParameterDirection.Input, SqlDbType.VarChar, 50, txtalasantolak.Text, typeof(string));

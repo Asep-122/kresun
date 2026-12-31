@@ -827,7 +827,7 @@
                                                         </div>
                                                         <div class="form-group col-md-4">
                                                             <asp:Label ID="lblgajipokok" runat="server" class="col-form-label">Gaji Pokok</asp:Label>
-                                                            <asp:TextBox ID="txtgajipokok" CssClass="form-control" runat="server" Text="0,00" onkeyup="javascript:this.value=Comma(this.value);" onblur="checkTextField1(this);" onkeypress="return isnumerickey(event);"></asp:TextBox>
+                                                            <asp:TextBox ID="txtgajipokok" CssClass="form-control" AutoPostBack="true" runat="server" Text="0,00" onkeyup="javascript:this.value=Comma(this.value);" onblur="checkTextField1(this);" onkeypress="return isnumerickey(event);" OnTextChanged="Data_Formula"></asp:TextBox>
                                                         </div>
                                                     </div>
 

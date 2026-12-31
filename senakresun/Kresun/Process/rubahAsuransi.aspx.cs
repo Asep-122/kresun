@@ -189,15 +189,17 @@ public partial class Kresun_Process_rubahAsuransi : System.Web.UI.Page
         ge.ListDataset = gb.GetDataJustOutPut("KP_CHANGE_ASURANSI", var, "constrmf");
         if (ge.ListDataset.Tables[0].Rows.Count > 0)
         {
-
+            txtrateasuransiBaru.Enabled = true;
+            txtjumlahasuransiBaru.Enabled = true;
             txtnamaasuransibaru.Text = ge.ListDataset.Tables[0].Rows[0]["NamaAsuransi"].ToString();
             ddlcrcasuransibaru.SelectedValue = ge.ListDataset.Tables[0].Rows[0]["KodeCrc"].ToString();
             txtrateasuransiBaru.Text = string.Format("{0:N4}", decimal.Parse(ge.ListDataset.Tables[0].Rows[0]["rate"].ToString()));
             txtjumlahasuransiBaru.Text = string.Format("{0:N2}", decimal.Parse(ge.ListDataset.Tables[0].Rows[0]["jumlah"].ToString()));
             txtkursasuransibaru.Text = string.Format("{0:N2}", decimal.Parse(ge.ListDataset.Tables[0].Rows[0]["kurs"].ToString()));
+            ddlkoperasibaru.Enabled = true;
 
 
-           
+
 
         }
         else
@@ -334,7 +336,7 @@ public partial class Kresun_Process_rubahAsuransi : System.Web.UI.Page
                     txtkursasuransilama.Text = ((Label)GRData.Rows[Convert.ToInt32(e.CommandArgument)].FindControl("lblKursLama")).Text;
                     txtrateasuransilama.Text = ((Label)GRData.Rows[Convert.ToInt32(e.CommandArgument)].FindControl("lblrateLama")).Text;
                     txtjumlahasuransilama.Text = ((Label)GRData.Rows[Convert.ToInt32(e.CommandArgument)].FindControl("lbljumlahLama")).Text;
-
+    
                     ddlasuransibaru.SelectedValue = ((Label)GRData.Rows[Convert.ToInt32(e.CommandArgument)].FindControl("lblKodeAsuransiBaru")).Text;
                     txtnamaasuransibaru.Text = ((Label)GRData.Rows[Convert.ToInt32(e.CommandArgument)].FindControl("lblNamaAsuransiBaru")).Text;
                     ddlcrcasuransibaru.SelectedValue = ((Label)GRData.Rows[Convert.ToInt32(e.CommandArgument)].FindControl("lblkodecrcbaru")).Text;
@@ -347,6 +349,7 @@ public partial class Kresun_Process_rubahAsuransi : System.Web.UI.Page
 
                     statusclosing = ((Label)GRData.Rows[Convert.ToInt32(e.CommandArgument)].FindControl("lblTutupBukuFlag")).Text;
                     statusposting = ((Label)GRData.Rows[Convert.ToInt32(e.CommandArgument)].FindControl("lblHapusFlag")).Text;
+                    ddlkoperasilama.SelectedValue = ((Label)GRData.Rows[Convert.ToInt32(e.CommandArgument)].FindControl("lblKoperasi")).Text;
                     btnSimpan.Visible = false;
                     btndelete.Visible = true;
 
@@ -712,13 +715,13 @@ public partial class Kresun_Process_rubahAsuransi : System.Web.UI.Page
            if (txtnobukti.Text == "")
             {
                     State = "INSERT";
-            }
+            }   
            else
                 {
                     State = "UPDATE";
                 }
 
-                    DefaultClass.Global.SqlHelper[] Params = new DefaultClass.Global.SqlHelper[31];
+                    DefaultClass.Global.SqlHelper[] Params = new DefaultClass.Global.SqlHelper[34];
 
 
 
@@ -753,6 +756,9 @@ public partial class Kresun_Process_rubahAsuransi : System.Web.UI.Page
                     Params[28] = gb.CreateSPParameter("@STATE", ParameterDirection.Input, SqlDbType.VarChar, 10, State, typeof(string));
                     Params[29] = gb.CreateSPParameter("@keterangan", ParameterDirection.Input, SqlDbType.VarChar, 150, txtKeterangan.Text, typeof(string));
                     Params[30] = gb.CreateSPParameter("@Nobukti", ParameterDirection.Input, SqlDbType.VarChar, 30, txtnobukti.Text, typeof(string));
+                    Params[31] = gb.CreateSPParameter("@Nopolis", ParameterDirection.Input, SqlDbType.VarChar, 30, txtNoPolis.Text, typeof(string));
+                    Params[32] = gb.CreateSPParameter("@NoReference", ParameterDirection.Input, SqlDbType.VarChar, 100, txtNoReference.Text, typeof(string));
+                    Params[33] = gb.CreateSPParameter("@KoperasiBaru", ParameterDirection.Input, SqlDbType.VarChar, 100, ddlkoperasibaru.SelectedValue, typeof(string));
                     ge.ListDataset = gb.GetDataJustOutPut("KP_CHANGE_ASURANSI", Params, "constrmf");
                     if (ge.ListDataset.Tables[0].Rows[0][0].ToString().Contains("Closing"))
                     {
@@ -854,7 +860,7 @@ public partial class Kresun_Process_rubahAsuransi : System.Web.UI.Page
             txtplafon.Text = string.Format("{0:N2}", decimal.Parse(ge.ListDataset.Tables[0].Rows[0]["plafon"].ToString()));
             txtrateuniversal.Text = string.Format("{0:N2}", decimal.Parse(ge.ListDataset.Tables[0].Rows[0]["rateasuransiuniversal"].ToString()));
             txtjumlahuniversal.Text = string.Format("{0:N2}", decimal.Parse(ge.ListDataset.Tables[0].Rows[0]["jumlahrate"].ToString()));
-
+            
 
             txtkodeasuransilama.Text = ge.ListDataset.Tables[0].Rows[0]["kodeasuransi"].ToString();
             txtrateasuransilama.Text = string.Format("{0:N4}", decimal.Parse(ge.ListDataset.Tables[0].Rows[0]["RateAsuransi"].ToString())); 
@@ -863,10 +869,9 @@ public partial class Kresun_Process_rubahAsuransi : System.Web.UI.Page
             ddlkodecrcasuransilama.SelectedValue = ge.ListDataset.Tables[0].Rows[0]["KodeCrc"].ToString();
             txtkursasuransilama.Text = ge.ListDataset.Tables[0].Rows[0]["kurs"].ToString();
 
+            ddlkoperasibaru.SelectedValue = ge.ListDataset.Tables[0].Rows[0]["koperasi"].ToString();
 
-
-           
-            btnSimpan.Visible = true;
+                btnSimpan.Visible = true;
 
          
             txttgltrn.Enabled = true;
@@ -956,11 +961,29 @@ public partial class Kresun_Process_rubahAsuransi : System.Web.UI.Page
 
     }
 
+    protected void txtrateasuransiBaru_TextChanged(object sender, EventArgs e)
+    {
+        if (decimal.Parse(txtrateasuransiBaru.Text) > 0)
+        {
+            decimal plafon = decimal.Parse(
+                txtplafon.Text,
+                NumberStyles.Number,
+                new CultureInfo("id-ID")
+            );
 
+            decimal rate = decimal.Parse(
+                txtrateasuransiBaru.Text,
+                CultureInfo.InvariantCulture
+            );
 
+            decimal hasil = plafon * rate / 100m;
 
+            txtjumlahasuransiBaru.Text = hasil.ToString(
+                "N2",
+                new CultureInfo("id-ID")
+            );
 
-
-
-
+        }
+            
+    }
 }

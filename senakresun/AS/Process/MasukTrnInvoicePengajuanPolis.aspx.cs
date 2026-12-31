@@ -170,6 +170,31 @@ public partial class AS_Process_MasukTrnInvoicePengajuanPolis : System.Web.UI.Pa
     {
         txtkursbank.Text = ddlkursbank.SelectedValue;
     }
+
+
+    protected void sessionState()
+    {
+
+        GRTP.UseAccessibleHeader = true;
+        GRTP.HeaderRow.TableSection = TableRowSection.TableHeader;
+
+        ScriptManager.RegisterStartupScript(
+            this,
+            GetType(),
+            "SetPage",
+                @"
+                Sys.Application.add_load(function () {
+                    var table = $('#GRTP').DataTable();
+
+                    var page = sessionStorage.getItem('grtp_page');
+
+                    if (page !== null) {
+                        table.page(parseInt(page)).draw(false);
+                    }
+                });
+                ",
+        true);
+    }
     protected void ddlKdBank_SelectedIndexChanged(object sender, EventArgs e)
     {
         var bank = ddlKdBank.SelectedValue;
@@ -1109,6 +1134,7 @@ public partial class AS_Process_MasukTrnInvoicePengajuanPolis : System.Web.UI.Pa
         GRTP.UseAccessibleHeader = true;
         GRTP.HeaderRow.TableSection = TableRowSection.TableHeader;
         subgridbayar_Click();
+        //  sessionState();
 
     }
     private void subgridbayar_Click()

@@ -207,6 +207,23 @@
                     });
             }
         }
+        function AlertSuccess(h, t, p, i, fr) {
+            console.log(fr)
+            setTimeout(function () {
+
+
+                Swal.fire({
+                    title: h,
+                    text: t,
+                    icon: "success"
+                }).then((result) => {
+                    if (fr === 'true') {
+                        window.location.href = "PencairanKreditSumberDana.aspx"
+                    }
+                });;
+            }, 100);
+
+        }
 
           function sweetAlertsave(btnSimpan,errMsg) {
             if (btnSimpan.dataset.confirmed) {
@@ -483,6 +500,13 @@
                 autoclose: true,
                 todayHighlight: true
             });
+
+            $('#txttgltrn').datepicker({
+                format: 'dd-MM-yyyy',
+                autoclose: true,
+                todayHighlight: true
+            });
+            
             
             $('.selectpicker').selectpicker();
 
@@ -556,10 +580,145 @@
                     </div>
                 </div>
                  <!-- Panel Filter -->
-            
-              
-                 <!-- Panel Front -->
-        <asp:Panel ID="PnlFront" runat="server">
+                                <asp:Panel ID="pnlHeader" runat="server">
+                        <div class="row">
+                            <div class="col-12">
+                                <div class="card-box table-responsive">
+                                    <!--  <h4 class="m-t-0 header-title">Header</h4>-->
+                                    <asp:Button ID="btnAdd" class="btn btn-success waves-light text-white" runat="server" Text="Add Kode Transaksi" OnClick="btnAdd_Click"  />
+                                </div>
+                            </div>
+                        </div>
+                    </asp:Panel>
+                    <!-- Panel Front -->
+                    <asp:Panel ID="Panel1" runat="server" >
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="card-box">
+
+                                    <h4 class="m-t-0 header-title">Transaksi Pencairan Kredit Sumber Dana</h4>
+                                     <div class="form-row">
+
+                                                    <div class="form-group col-md-4">
+                                                        <label for="inputCity" class="col-form-label">Filter Sumber Dana</label>
+                                                    <asp:DropDownList ID="ddlsumdanfilter" CssClass="selectpicker show-tick" runat="server" data-style="btn-custom" AutoPostBack="true" Width="400" OnSelectedIndexChanged="ddlKdBank_filter_SelectedIndexChanged"></asp:DropDownList>
+                                                    </div>
+                                                    
+                                                </div>
+                                    <div class="form-row">
+                                        <div class="form-group" style="width: 100%;">
+
+                                            <asp:GridView ID="GRDatax" runat="server" ShowFooter="true" CssClass="table table-bordered table-striped table-hover js-basic-example dataTable" ShowHeaderWhenEmpty="True" OnRowCommand="GRDatax_RowCommand" OnRowDataBound="GRDatax_RowDataBound" AutoGenerateColumns="False" Width="625px">
+                                                <Columns>
+
+                                                    <asp:TemplateField HeaderText="No Bukti">
+                                                        <ItemTemplate>
+                                                            <asp:Label ID="lblnobukti" runat="server" Text='<%#DataBinder.Eval(Container.DataItem, "nobukti")%>'></asp:Label>
+                                                        </ItemTemplate>
+                                                        <HeaderStyle Height="30px" CssClass="align-center"></HeaderStyle>
+                                                        <ItemStyle HorizontalAlign="Center"></ItemStyle>
+                                                    </asp:TemplateField>
+                                                    <asp:TemplateField HeaderText="No Rekening">
+                                                        <ItemTemplate>
+                                                            <asp:Label ID="lblnorekeningnasabah" runat="server" Text='<%#DataBinder.Eval(Container.DataItem, "Norekening")%>'></asp:Label>
+                                                        </ItemTemplate>
+                                                        <HeaderStyle Height="30px" CssClass="align-center"></HeaderStyle>
+                                                        <ItemStyle HorizontalAlign="Left"></ItemStyle>
+                                                    </asp:TemplateField>
+                                                    <asp:TemplateField HeaderText="Tanggal Transaksi">
+                                                        <ItemTemplate>
+                                                            <asp:Label ID="lbltglTrn" runat="server" Text='<%#DataBinder.Eval(Container.DataItem, "tgltrn","{0:dd-MM-yyyy}")%>'></asp:Label>
+                                                        </ItemTemplate>
+                                                        <HeaderStyle Height="30px" CssClass="align-center"></HeaderStyle>
+                                                        <ItemStyle HorizontalAlign="Left"></ItemStyle>
+                                                    </asp:TemplateField>
+                                                    <asp:TemplateField HeaderText="Nama Customer">
+                                                        <ItemTemplate>
+                                                            <asp:Label ID="lblNmLgn" runat="server" Text='<%#DataBinder.Eval(Container.DataItem, "namanasabah")%>'></asp:Label>
+                                                        </ItemTemplate>
+                                                         <FooterTemplate>
+                                                           
+                                                              <span style="display:block; padding:0; text-align: left"><asp:Label ID="lblssumtarget" Text="Total :" runat="server" Font-Bold="true" /> </span>
+                                                                </FooterTemplate>
+                                                        <HeaderStyle Height="30px" CssClass="align-center"></HeaderStyle>
+                                                        <ItemStyle HorizontalAlign="Left"></ItemStyle>
+
+                                                    </asp:TemplateField>
+                                                    
+                                                      <asp:TemplateField HeaderText="Nama Sumdan">
+                                                        <ItemTemplate>
+                                                            <asp:Label ID="lblsumdan" CssClass="" runat="server" Text='<%#Eval("namasumberdana")%>'></asp:Label>
+                                                        </ItemTemplate>
+                                                    </asp:TemplateField>
+                                                    <asp:TemplateField HeaderText="Plafon">
+                                                        <ItemTemplate>
+                                                            <asp:Label ID="lblddlkelipatan" CssClass="" runat="server" Text='<%#Eval("Plafon","{0:N2}")%>'></asp:Label>
+                                                        </ItemTemplate>
+                                                    </asp:TemplateField>
+                                                    <asp:TemplateField HeaderText="Jumlah">
+                                                        <ItemTemplate>
+                                                            <asp:Label ID="lblddlpembayaran" CssClass="" runat="server" Text='<%#Eval("JumlahTrn","{0:N0}")%>'></asp:Label>
+                                                        </ItemTemplate>
+                                                           <FooterTemplate>
+                                                               <span style="display:block; padding:0; text-align: left"><asp:Label ID="lblsumcair" runat="server" Font-Bold="true" /> </span>
+                                                                  
+                                                                </FooterTemplate>
+                                                                <HeaderStyle Height="30px" CssClass="align-center"></HeaderStyle>
+                                                                <ItemStyle HorizontalAlign="Right"></ItemStyle>
+                                                    </asp:TemplateField>
+                                                    
+                                                    <asp:TemplateField HeaderText="User Entry ">
+                                                        <ItemTemplate>
+                                                            <asp:Label ID="lbluserentry" runat="server" Text='<%#DataBinder.Eval(Container.DataItem, "Kodeuser")%>'></asp:Label>
+                                                        </ItemTemplate>
+                                                        <HeaderStyle Height="30px" CssClass="align-center"></HeaderStyle>
+                                                        <ItemStyle HorizontalAlign="Left"></ItemStyle>
+                                                    </asp:TemplateField>
+                                                    <asp:TemplateField HeaderText="Entry date">
+                                                        <ItemTemplate>
+                                                            <asp:Label ID="lbltglentrydate" runat="server" Text='<%#DataBinder.Eval(Container.DataItem, "TglEntry","{0:dd-MM-yyyy}")%>'></asp:Label>
+                                                        </ItemTemplate>
+                                                        <HeaderStyle Height="30px" CssClass="align-center"></HeaderStyle>
+                                                        <ItemStyle HorizontalAlign="Left"></ItemStyle>
+                                                    </asp:TemplateField>
+
+
+                                                 
+                                                    <asp:TemplateField HeaderText="Cabang">
+                                                        <ItemTemplate>
+                                                             <asp:Label ID="lblnamacabang"  CssClass="" runat="server" Text='<%#Eval("cabang_nama")%>'></asp:Label>
+                                                            <asp:Label ID="lblkodecabang" Visible="false" CssClass="" runat="server" Text='<%#Eval("kodecabangf")%>'></asp:Label>
+                                                                <asp:Label ID="lblRegister" Visible="false" CssClass="" runat="server" Text='<%#Eval("Idpermohonan")%>'></asp:Label>
+                                                               <asp:Label ID="lblnonasabah" Visible="false" CssClass="" runat="server" Text='<%#Eval("no_nasabah")%>'></asp:Label>
+                                                             <asp:Label ID="lblnorekening" Visible="false" CssClass="" runat="server" Text='<%#Eval("norekeningsd")%>'></asp:Label>
+                                                        </ItemTemplate>
+                                                    </asp:TemplateField>
+                                                   
+
+                                                    <asp:TemplateField HeaderText="Action">
+                                                        <HeaderStyle CssClass="align-center" Width="10%"></HeaderStyle>
+                                                        <ItemStyle HorizontalAlign="Right"></ItemStyle>
+                                                        <ItemTemplate>
+                                                            <asp:LinkButton ID="btnedit" runat="server" data-toggle="tooltip" data-placement="left" OnClientClick="return sweetAlertConfirm(this,'Apakah anda yakin ingin menghapus data ini ?');" title="Delete" CommandName="SET" CommandArgument="<%# ((GridViewRow) Container).RowIndex %>"> <i class="fa fa-edit"></i></asp:LinkButton>
+                                                            <asp:LinkButton ID="BtnSlip" Visible="false" runat="server" CausesValidation="True" UseSubmitBehavior="False" data-toggle="tooltip" data-placement="left" title="Slip" CommandName="SLIP" CommandArgument="<%# ((GridViewRow) Container).RowIndex %>"> <i class="mdi mdi-printer-3d"></i></asp:LinkButton>
+                                                            <asp:LinkButton ID="BtnPDF" runat="server" CausesValidation="True" UseSubmitBehavior="False" data-toggle="tooltip" data-placement="left" title="Pusat" CommandName="PDF" CommandArgument="<%# ((GridViewRow) Container).RowIndex %>"> <i class="mdi mdi-printer-3d"></i></asp:LinkButton>
+                                                            <%--<asp:LinkButton ID="BtnPDF1" runat="server" CausesValidation="True" UseSubmitBehavior="False" data-toggle="tooltip" data-placement="left" title="Cabang" CommandName="PDF1" CommandArgument="<%# ((GridViewRow) Container).RowIndex %>"> <i class="mdi mdi-printer-3d"></i></asp:LinkButton>--%>
+                                                        </ItemTemplate>
+                                                    </asp:TemplateField>
+                                                </Columns>
+                                            </asp:GridView>
+
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+
+                    </asp:Panel>
+
+
+                 <asp:Panel ID="PnlFront" Visible="false"  runat="server">
             <div class="row">
                     <div class="col-md-12">
                         <div class="card-box">
@@ -695,6 +854,9 @@
                 </div>
 
         </asp:Panel>
+              
+                 <!-- Panel Front -->
+        
                  <!-- Panel Edit -->
              <asp:Panel ID="pnladd" Visible="false" runat="server">
               <div class="row">
@@ -2969,6 +3131,16 @@
                                                                         <%--<asp:TextBox ID="TextBox1" CssClass="form-control" required="required" runat="server" MaxLength="20" Enabled ="false" Text="Gaji Pokok/Bln" OnTextChanged="TextBox6_TextChanged" ></asp:TextBox>--%> 
                                                                 </div>
                                                             </div>
+
+                                                               <div class ="form-row">
+                                                                 <div class="col-md-4">
+                                                                     <p class="form-control">Tabungan Rp</p>
+                                                                         <%--<asp:TextBox ID="TextBox1" CssClass="form-control" required="required" runat="server" MaxLength="20" Enabled ="false" Text="Gaji Pokok/Bln" OnTextChanged="TextBox6_TextChanged" ></asp:TextBox>--%> 
+                                                                   </div>
+                                                                    <div class="col-md-4">
+                                                                          <asp:TextBox ID="txtTabungan" Enabled="false" CssClass="form-control"  runat="server" text="0,00"  onkeyup="javascript:this.value=Comma(this.value);" onblur="checkTextField1(this);" onkeypress="return isnumerickey(event);" ></asp:TextBox> 
+                                                                    </div>
+                                                                 </div>
                                               
                                                              <div class ="form-row">
                                                                 <div class="col-md-4">
@@ -2980,7 +3152,7 @@
                                                                 </div>
                                                                
                                                             </div>
-                                                                <div class ="form-row">
+                                                                <div class ="form-row" style="display:none;">
                                                                 <div class="col-md-4">
                                                                     <p class="form-control">Selisih Provisi Rp</p>
                                                                         <%--<asp:TextBox ID="TextBox1" CssClass="form-control" required="required" runat="server" MaxLength="20" Enabled ="false" Text="Gaji Pokok/Bln" OnTextChanged="TextBox6_TextChanged" ></asp:TextBox>--%> 
@@ -3023,7 +3195,7 @@
                                                                 </div>
                                                                 <div class="col-md-6">
 
-                                                                     <asp:DropDownList ID="ddlKdBank" CssClass="selectpicker show-tick" runat="server" data-style="btn-custom" ></asp:DropDownList> 
+                                                                     <asp:DropDownList ID="ddlKdBank" Enabled="false" CssClass="selectpicker show-tick" runat="server" data-style="btn-custom" ></asp:DropDownList> 
                                                                 </div>
                                                             </div>
 
@@ -3034,7 +3206,7 @@
                                                                 </div>
                                                                 <div class="col-md-6">
 
-                                                                      <asp:TextBox ID="txttgltransfer" TextMode="DateTime"  CssClass="form-control" MaxLength="100" runat="server"></asp:TextBox>
+                                                                      <asp:TextBox ID="txttgltransfer" Enabled="false" TextMode="DateTime"  CssClass="form-control" MaxLength="100" runat="server"></asp:TextBox>
                                                                 </div>
                                                             </div>
 
@@ -3046,7 +3218,7 @@
                                                                 </div>
                                                                 <div class="col-md-6">
 
-                                                                       <asp:TextBox CssClass="form-control" ID="txtbuktiTransfer" text="0" MaxLength="30"  runat="server" ></asp:TextBox> 
+                                                                       <asp:TextBox CssClass="form-control" ID="txtbuktiTransfer" Enabled="false" text="0" MaxLength="30"  runat="server" ></asp:TextBox> 
                                                                 </div>
                                                             </div>
 
@@ -3085,7 +3257,7 @@
                                                                 </div>
                                                                 <div class="col-md-6">
 
-                                                                        <asp:TextBox CssClass="form-control" ID="TxtNamaBankRekeningTransfer" text="-" MaxLength="50"  runat="server" ></asp:TextBox> 
+                                                                        <asp:TextBox CssClass="form-control" Enabled="false" ID="TxtNamaBankRekeningTransfer" text="-" MaxLength="50"  runat="server" ></asp:TextBox> 
                                                                 </div>
                                                             </div>
 
@@ -3096,7 +3268,7 @@
                                                                 </div>
                                                                 <div class="col-md-6">
 
-                                                                      <asp:TextBox CssClass="form-control" ID="TxtNomorBankRekeningTransfer" text="-" MaxLength="50"  runat="server" ></asp:TextBox> 
+                                                                      <asp:TextBox CssClass="form-control" Enabled="false" ID="TxtNomorBankRekeningTransfer" text="-" MaxLength="50"  runat="server" ></asp:TextBox> 
                                                                 </div>
                                                             </div>
 
@@ -3106,7 +3278,7 @@
                                                                         <%--<asp:TextBox ID="TextBox6" CssClass="form-control" required="required" runat="server" MaxLength="20" Enabled ="false" Text="Tunjangan Makan" OnTextChanged="TextBox6_TextChanged" ></asp:TextBox>--%> 
                                                                 </div>
                                                                 <div class="col-md-6">
-                                                                    <asp:TextBox CssClass="form-control" ID="TxtAtasNamaBankRekeningTransfer" text="-" MaxLength="50"  runat="server" ></asp:TextBox> 
+                                                                    <asp:TextBox CssClass="form-control" Enabled="false" ID="TxtAtasNamaBankRekeningTransfer" text="-" MaxLength="50"  runat="server" ></asp:TextBox> 
 
                                                                      
                                                                 </div>
@@ -3136,7 +3308,7 @@
                                                                 </div>
                                                                 <div class="col-md-6">
 
-                                                                        <asp:TextBox CssClass="form-control" ID="txtnamaBankkantorbayar" text="-" MaxLength="50"  runat="server" ></asp:TextBox> 
+                                                                        <asp:TextBox CssClass="form-control" Enabled="false" ID="txtnamaBankkantorbayar" text="-" MaxLength="50"  runat="server" ></asp:TextBox> 
                                                                 </div>
                                                             </div>
 
@@ -3147,7 +3319,7 @@
                                                                 </div>
                                                                 <div class="col-md-6">
 
-                                                                      <asp:TextBox CssClass="form-control" ID="txtnorekeningkantorbayar" text="-" MaxLength="50"  runat="server" ></asp:TextBox> 
+                                                                      <asp:TextBox CssClass="form-control" Enabled="false" ID="txtnorekeningkantorbayar" text="-" MaxLength="50"  runat="server" ></asp:TextBox> 
                                                                 </div>
                                                             </div>
 
@@ -3157,7 +3329,7 @@
                                                                         <%--<asp:TextBox ID="TextBox6" CssClass="form-control" required="required" runat="server" MaxLength="20" Enabled ="false" Text="Tunjangan Makan" OnTextChanged="TextBox6_TextChanged" ></asp:TextBox>--%> 
                                                                 </div>
                                                                 <div class="col-md-6">
-                                                                    <asp:TextBox CssClass="form-control" ID="txtatasnamarekeningkantorbayar" text="-" MaxLength="50"  runat="server" ></asp:TextBox> 
+                                                                    <asp:TextBox CssClass="form-control" Enabled="false" ID="txtatasnamarekeningkantorbayar" text="-" MaxLength="50"  runat="server" ></asp:TextBox> 
 
                                                                      
                                                                 </div>
@@ -3179,7 +3351,7 @@
 
 
                                              
-                                                     <asp:TextBox ID="txtalasantolak" CssClass="form-control" TextMode="MultiLine"  MaxLength='200' onkeyDown="checkTextAreaMaxLength(this,event,'200');"   Rows="4" runat="server" ></asp:TextBox> 
+                                                     <asp:TextBox ID="txtalasantolak" CssClass="form-control" Enabled="false" TextMode="MultiLine"  MaxLength='200' onkeyDown="checkTextAreaMaxLength(this,event,'200');"   Rows="4" runat="server" ></asp:TextBox> 
 
                                                              
 
@@ -3206,22 +3378,7 @@
                                          </div>        
                       
                      
-                                            <div class="hidden-print mt-4">
-                                                <div class="float-left mb-2"> 
-                                                    <div class="button-list"> 
-                                                       <asp:Button ID="btnCancel" class="btn btn-success waves-light text-white" runat="server" type="button" Text="BACK" OnClick="btnCancel_Click" />
-                                                         <asp:Button ID="btnSimpan" align="right" CssClass="btn btn-success waves-light text-white" runat="server" Text="PROSESS SUMBER DANA" OnClick="btnSimpan_Click"   OnClientClick="return sweetAlertsave(this,'Apakah anda yakin ingin Proses Terima Dari Sumber Dana data ini ?');" />
-                                                        </div> 
-                                                 </div> 
-                                                 <div class="float-right mb-2 "> 
-                                                   
-                                                        <div class="button-list"> 
-                                                       
-                                                          <asp:Button ID="btnSimpanTolakan" Visible="false" align="right" class="btn btn-success waves-light text-white" runat="server" Text="Batalkan Antrian Pencairan" OnClick="btnSimpanTolakan_Click"   OnClientClick="return sweetAlerttolak(this,'Apakah anda yakin ingin Batalkan Antrian Pencairan data ini ?');"/> 
-                                                     
-                                                        </div>
-                                                    </div>
-                                            </div> 
+                                             
 
                 </span></span> 
                     
@@ -3229,7 +3386,75 @@
 
             
              
-             
+                  
+                    <asp:Panel ID="Pnldata1" Visible="false" runat="server">
+                        <div class="row clearfix">
+                            <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                                <div class="row">
+
+                                    <div class="col-lg-6">
+                                        <div class="col-lg-12">
+                                            <div class="card-box ribbon-box">
+                                                <div class="ribbon ribbon-custom">Entry Data</div>
+                                                  <p class="text-muted font-14 m-b-30"></p>
+                                              
+                                                <asp:HiddenField ID="HDNoRekening" runat="server" />
+                                             
+                                                 <asp:HiddenField ID="hdncustomer" runat="server" />
+
+
+                                            
+
+
+                                                 <div class="form-row">
+                                                      <div class="form-group col-md-3">
+                                                      <label for="inputpid" class="col-form-label">No. Bukti</label>
+                                                   <asp:TextBox ID="txtnobukti" CssClass="form-control" runat="server" MaxLength="50" ReadOnly="true"></asp:TextBox>
+                                                    </div>
+
+                                                    <div class="form-group col-md-3">
+                                                      <label for="inputpid" class="col-form-label">Tanggal Transaksi</label>
+                                                    <asp:TextBox ID="txttgltrn" CssClass="form-control" required="required" runat="server" MaxLength="10" AutoPostBack="true" OnTextChanged="txtdate_TextChanged"></asp:TextBox>
+                                                    </div>
+                                                 
+                                                </div>
+                                                                                               
+                                               
+
+                                                
+                                                
+                                                
+
+                                                
+                                            </div>
+                                        </div>
+                                    </div>
+
+
+
+                                    
+
+
+                                </div>
+
+                            </div>
+                        </div>
+                    </asp:Panel>
+               
+                    <asp:Panel ID="Pnlfooter4" Visible="false" runat="server">
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="card-box">
+                                    <div class="card-box table-responsive">
+                                        <asp:Button ID="btnCancel" class="btn btn-success waves-light text-white" runat="server" type="button" Text="BACK" OnClick="btnCancel_Click" />
+                                                         <asp:Button ID="btnSimpan" align="right" CssClass="btn btn-success waves-light text-white" runat="server" Text="PROSESS SUMBER DANA" OnClick="btnSimpan_Click"   OnClientClick="return sweetAlertsave(this,'Apakah anda yakin ingin Proses Terima Dari Sumber Dana data ini ?');" />
+                                        <asp:Button ID="btndelete" OnClientClick="return sweetAlertsave(this,'Apakah anda yakin ingin menghapus data ini ?');" CssClass="btn btn-success waves-light text-white" runat="server" Text="Delete" OnClick="btndelete_click" Enabled="true" />
+                                        <asp:Button ID="Btncancel1" runat="server" CssClass="btn btn-success waves-light text-white" OnClick="btnCancel1_Click" Text="Close" Width="65px" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </asp:Panel>
                            
 
                
@@ -3256,8 +3481,11 @@
              <Triggers>  
                 <%--<asp:PostBackTrigger ControlID="btnSearch" />--%>
                 <%--<asp:PostBackTrigger ControlID="BtnTarik" />--%>                
-                <asp:PostBackTrigger ControlID="GRData" />               
+                <asp:PostBackTrigger ControlID="GRData" />    
+                 <asp:PostBackTrigger ControlID="GRDatax" />  
                 <asp:PostBackTrigger ControlID="btnCancel" />
+                  <asp:PostBackTrigger ControlID="btndelete" />
+                 
                
                 <asp:PostBackTrigger ControlID="ddlstatusrumah" />
                 <asp:PostBackTrigger ControlID="ddlstatuskawinupload" />

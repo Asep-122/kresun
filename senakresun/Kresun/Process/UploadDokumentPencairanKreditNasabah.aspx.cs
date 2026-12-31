@@ -144,6 +144,13 @@ public partial class AR_Process_UploadDokumentPencairanKreditNasabah : System.We
                     ge.ListDataset = gb.GetDataJustOutPut("KP_MASTER_PERMOHONAN_NEW", var1, "constrmf");
                     if (ge.ListDataset.Tables[0].Rows.Count > 0)
                     {
+
+
+
+                        txtPdf1.NavigateUrl = ResolveUrl(ge.ListDataset.Tables[0].Rows[0]["file_path1"].ToString());
+                        txtPdf2.NavigateUrl = ResolveUrl(ge.ListDataset.Tables[0].Rows[0]["file_path2"].ToString());
+                        txtPdf3.NavigateUrl = ResolveUrl(ge.ListDataset.Tables[0].Rows[0]["file_path3"].ToString());
+
                         txtPdf1.Text = ge.ListDataset.Tables[0].Rows[0]["file_path1"].ToString();
                         txtfilename1.Text = ge.ListDataset.Tables[0].Rows[0]["file1"].ToString();
                         txtPdf2.Text = ge.ListDataset.Tables[0].Rows[0]["file_path2"].ToString();
@@ -221,6 +228,7 @@ public partial class AR_Process_UploadDokumentPencairanKreditNasabah : System.We
             File.Move(compressedFile, uploadedFile);
 
             txtPdf1.Text = "~/Files/Kresun/FilePencairan/" + namafileJaminan + ".pdf";
+            txtPdf1.NavigateUrl = ResolveUrl("~/Files/Kresun/FilePencairan/" + namafileJaminan + ".pdf");
             ScriptManager.RegisterStartupScript(this, this.GetType(),
             "scrollToImage",
             "setTimeout(function(){ document.getElementById('" + txtPdf1.ClientID + "').scrollIntoView({behavior: 'auto'}); }, 150);",
@@ -282,6 +290,7 @@ public partial class AR_Process_UploadDokumentPencairanKreditNasabah : System.We
             File.Move(compressedFile, uploadedFile);
 
             txtPdf2.Text = "~/Files/Kresun/FilePencairan/" + namafileJaminan + ".pdf";
+            txtPdf2.NavigateUrl = ResolveUrl("~/Files/Kresun/FilePencairan/" + namafileJaminan + ".pdf");
             ScriptManager.RegisterStartupScript(this, this.GetType(),
             "scrollToImage",
             "setTimeout(function(){ document.getElementById('" + txtPdf2.ClientID + "').scrollIntoView({behavior: 'auto'}); }, 150);",
@@ -343,6 +352,7 @@ public partial class AR_Process_UploadDokumentPencairanKreditNasabah : System.We
             File.Move(compressedFile, uploadedFile);
 
             txtPdf3.Text = "~/Files/Kresun/FilePencairan/" + namafileJaminan + ".pdf";
+            txtPdf3.NavigateUrl = ResolveUrl("~/Files/Kresun/FilePencairan/" + namafileJaminan + ".pdf");
             ScriptManager.RegisterStartupScript(this, this.GetType(),
             "scrollToImage",
             "setTimeout(function(){ document.getElementById('" + txtPdf3.ClientID + "').scrollIntoView({behavior: 'auto'}); }, 150);",

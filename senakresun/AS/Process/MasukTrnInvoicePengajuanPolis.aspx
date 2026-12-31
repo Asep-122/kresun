@@ -308,6 +308,7 @@ function sweetAlertsave(btnSimpan,errMsg) {
         } 
         $(document).ready(InIEvent);
         function InIEvent() {
+
             $("div").remove(".tooltip");
             $.getScript("../assets/js/jquery.core.js");
 
@@ -353,18 +354,9 @@ function sweetAlertsave(btnSimpan,errMsg) {
                     }],
                     ordering: [[0, 'asc']],
                     "scrollX": true,
+                    paging: false,
                     retrieve: true
 
-                });
-                var tableX = $('#GRTP').dataTable({
-                    "order": [],
-                    "columnDefs": [{
-                        "targets": 'no-sort',
-                        "orderable": false,
-                    }],
-                    ordering: [[0, 'asc']],
-                    "scrollX": true,
-                    retrieve: true
 
                 });
                         var tableX = $('#Grduangmuka').dataTable({
@@ -379,7 +371,19 @@ function sweetAlertsave(btnSimpan,errMsg) {
 
                 });
 
+                Sys.Application.add_load(function () {
+                    console.log("add_load dipanggil");
+                    restorePageDT();
+
+                });
+
+                function restorePageDT() {
+                    sessionStorage.removeItem("grtp_page");
+                }
+
             });
+
+
 
             $(".dataTables_scrollHeadInner").css({ "width": "100%" });
 
