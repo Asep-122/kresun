@@ -592,7 +592,6 @@ public partial class KP_Process_Deviasi : System.Web.UI.Page
             ge.ListDataset = gb.GetDataJustOutPut("KP_Deviasi", x, "constrmf");
 
             DataView dv = ge.ListDataset.Tables[0].DefaultView;
-            dv.Sort = "CreateDate desc";
 
             DataTable dt = dv.ToTable();
                 

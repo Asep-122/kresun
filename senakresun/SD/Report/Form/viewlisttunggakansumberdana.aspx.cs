@@ -259,7 +259,7 @@ public partial class Report_viewlisttunggakansumberdana : System.Web.UI.Page
                 varx[8] = gb.CreateSPParameter("@ProgramPinjaman", ParameterDirection.Input, SqlDbType.VarChar, 30, ddlprogrampinjaman.SelectedValue, typeof(string));
                 varx[9] = gb.CreateSPParameter("@ProdukGroup", ParameterDirection.Input, SqlDbType.VarChar, 30, ddlgroupPinjaman.SelectedValue, typeof(string));
                 varx[10] = gb.CreateSPParameter("@Produkkategori", ParameterDirection.Input, SqlDbType.VarChar, 30, ddlkategori.SelectedValue, typeof(string));
-                dt2.ListDataset = gb.GetDataJustOutPut("SD_TUNGGAKAN_NASABAH", varx, "constrmf");
+                dt2.ListDataset = gb.GetDataJustOutPut("SD_TUNGGAKAN_SUMBERDANA", varx, "constrmf");
                 if (dt2.ListDataset.Tables[0].Rows.Count > 0)
                 {
 
@@ -997,7 +997,7 @@ public partial class Report_viewlisttunggakansumberdana : System.Web.UI.Page
                 varx[8] = gb.CreateSPParameter("@ProgramPinjaman", ParameterDirection.Input, SqlDbType.VarChar, 30, ddlprogrampinjaman.SelectedValue, typeof(string));
                 varx[9] = gb.CreateSPParameter("@ProdukGroup", ParameterDirection.Input, SqlDbType.VarChar, 30, ddlgroupPinjaman.SelectedValue, typeof(string));
                 varx[10] = gb.CreateSPParameter("@Produkkategori", ParameterDirection.Input, SqlDbType.VarChar, 30, ddlkategori.SelectedValue, typeof(string));
-                dt2.ListDataset = gb.GetDataJustOutPut("SD_TUNGGAKAN_NASABAH", varx, "constrmf");
+                dt2.ListDataset = gb.GetDataJustOutPut("SD_TUNGGAKAN_SUMBERDANA", varx, "constrmf");
                 if (dt2.ListDataset.Tables[0].Rows.Count > 0)
                 {
                     string name;
@@ -1506,7 +1506,7 @@ public partial class Report_viewlisttunggakansumberdana : System.Web.UI.Page
                         varx[5] = gb.CreateSPParameter("@kodeproduk", ParameterDirection.Input, SqlDbType.VarChar, 50, ddlproduk.SelectedValue, typeof(string));
                         varx[6] = gb.CreateSPParameter("@ErrMsg", ParameterDirection.Output, SqlDbType.VarChar, 8000, ParameterDirection.Output, typeof(string));
                         varx[7] = gb.CreateSPParameter("@marketing2", ParameterDirection.Input, SqlDbType.VarChar, 30, ddlmarketing2.SelectedValue, typeof(string));
-                        dt2.ListDataset = gb.GetDataJustOutPut("SD_TUNGGAKAN_NASABAH", varx, "constrmf");
+                        dt2.ListDataset = gb.GetDataJustOutPut("SD_TUNGGAKAN_SUMBERDANA", varx, "constrmf");
                         if (dt2.ListDataset.Tables[0].Rows.Count > 0)
                         {
 
@@ -2064,7 +2064,7 @@ public partial class Report_viewlisttunggakansumberdana : System.Web.UI.Page
                 varx[8] = gb.CreateSPParameter("@ProgramPinjaman", ParameterDirection.Input, SqlDbType.VarChar, 30, ddlprogrampinjaman.SelectedValue, typeof(string));
                 varx[9] = gb.CreateSPParameter("@ProdukGroup", ParameterDirection.Input, SqlDbType.VarChar, 30, ddlgroupPinjaman.SelectedValue, typeof(string));
                 varx[10] = gb.CreateSPParameter("@Produkkategori", ParameterDirection.Input, SqlDbType.VarChar, 30, ddlkategori.SelectedValue, typeof(string));
-                ge.ListDataset = gb.GetDataJustOutPut("SD_TUNGGAKAN_NASABAH", varx, "constrmf");
+                ge.ListDataset = gb.GetDataJustOutPut("SD_TUNGGAKAN_SUMBERDANA", varx, "constrmf");
 
                 //ge.ListDataset.Tables[0].DefaultView.Sort = "tgl_due ASC";
 
@@ -2099,7 +2099,7 @@ public partial class Report_viewlisttunggakansumberdana : System.Web.UI.Page
                 varx[8] = gb.CreateSPParameter("@ProgramPinjaman", ParameterDirection.Input, SqlDbType.VarChar, 30, ddlprogrampinjaman.SelectedValue, typeof(string));
                 varx[9] = gb.CreateSPParameter("@ProdukGroup", ParameterDirection.Input, SqlDbType.VarChar, 30, ddlgroupPinjaman.SelectedValue, typeof(string));
                 varx[10] = gb.CreateSPParameter("@Produkkategori", ParameterDirection.Input, SqlDbType.VarChar, 30, ddlkategori.SelectedValue, typeof(string));
-                ge.ListDataset = gb.GetDataJustOutPut("SD_TUNGGAKAN_NASABAH", varx, "constrmf");
+                ge.ListDataset = gb.GetDataJustOutPut("SD_TUNGGAKAN_SUMBERDANA", varx, "constrmf");
                 //ge.ListDataset.Tables[0].DefaultView.Sort = "status_wo,ao asc";
 
 
